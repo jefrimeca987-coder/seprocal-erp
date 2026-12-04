@@ -1,0 +1,425 @@
+<!doctype html><html lang="es"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><script>/* Dentro del portal: toma el tema de la página principal */if(window.parent!==window){document.documentElement.classList.add("embebido");try{var t=window.parent.document.documentElement.getAttribute("data-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}}</script>
+<title>Control de Solicitudes de Pedido</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: banda blanca con logo y filtros (como Costo horario) · 5 tarjetas · 4 gráficos (clic = filtra) · búsquedas · detalle por línea · cómo se calcula
+   Paleta del logo Seprocal: ámbar y naranja de las montañas + gris carbón del texto; verde/rojo solo para estados */
+:root{
+  --bg:#f3f2ef; --panel:#ffffff; --soft:#f8f7f4; --ink:#2f302c; --muted:#6b6c66; --line:#e4e2dc; --line-strong:#cbcbc4;
+  --char:#55554e; --char-ink:#ffffff;                       /* gris del texto "Seprocal" */
+  --orange:#f08818; --orange-ink:#a85a08; --accent-soft:#fff1dc;
+  --ok:#3f8a4a; --ok-soft:#e6f1e5; --bad:#c8372d; --bad-soft:#fbe5e1;
+  --warn:#f5b21b; --emer:#d4611c;                             /* Normal = ámbar · Emergencia = naranja quemado */
+  --info:#8f8e86; --info2:#b5b3ab; --grey:#d6d4cc;            /* estados intermedios en grises cálidos */
+  --a1:#f5c242; --a2:#f0951f; --a3:#d9672a; --a4:#b23b2c;     /* antigüedad del atraso: de ámbar a rojo */
+  /* encabezado igual al de Costo horario */
+  --band:#ffffff; --band-ink:#2f302c; --band-ink-2:#666862; --band-ctl:#f6f6f3; --band-ctl-line:#cbcbc4; --band-sep:#cbcbc4;
+  --brand-1:#f8b820; --brand-2:#f08818; --logo-plate:#ffffff;
+  --f-head:"IBM Plex Sans",Tahoma,"Segoe UI",system-ui,sans-serif;
+  --f:Tahoma,Verdana,"Segoe UI",Geneva,sans-serif; --r:8px; --gap:14px;
+  --shadow:0 1px 2px rgb(60 50 30 / .06),0 2px 8px rgb(60 50 30 / .05);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#171716; --panel:#21211f; --soft:#2a2a27; --ink:#ecebe6; --muted:#aaa9a1; --line:#34332f; --line-strong:#45443e;
+  --char:#3d3d38; --char-ink:#f3f2ee; --orange:#ff9f3a; --orange-ink:#ffbf6e; --accent-soft:#3a2c16;
+  --ok:#5cbf6c; --ok-soft:#1e3322; --bad:#f06b5f; --bad-soft:#3b211e;
+  --warn:#f2be3a; --emer:#ef7a32; --info:#8f8e86; --info2:#6a6962; --grey:#4a4944;
+  --a1:#f2c650; --a2:#f39a2a; --a3:#e2702e; --a4:#d0503a; --shadow:none;
+  --band:#1d1d1a; --band-ink:#ededE8; --band-ink-2:#bdbdb5; --band-ctl:#262622; --band-ctl-line:#45443e; --band-sep:#403f3a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#171716; --panel:#21211f; --soft:#2a2a27; --ink:#ecebe6; --muted:#aaa9a1; --line:#34332f; --line-strong:#45443e;
+  --char:#3d3d38; --char-ink:#f3f2ee; --orange:#ff9f3a; --orange-ink:#ffbf6e; --accent-soft:#3a2c16;
+  --ok:#5cbf6c; --ok-soft:#1e3322; --bad:#f06b5f; --bad-soft:#3b211e;
+  --warn:#f2be3a; --emer:#ef7a32; --info:#8f8e86; --info2:#6a6962; --grey:#4a4944;
+  --a1:#f2c650; --a2:#f39a2a; --a3:#e2702e; --a4:#d0503a; --shadow:none;
+  --band:#1d1d1a; --band-ink:#ededE8; --band-ink-2:#bdbdb5; --band-ctl:#262622; --band-ctl-line:#45443e; --band-sep:#403f3a; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 var(--f)}
+button,input,select{font-family:var(--f)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.wrap{max-width:1560px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* encabezado: mismo modelo que Costo horario (banda blanca, logo | título, filtros a la derecha, franja naranja) */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
+header.band{background:var(--band);color:var(--band-ink);font-family:var(--f-head);border-bottom:4px solid transparent;border-image:linear-gradient(90deg,var(--brand-1),var(--brand-2)) 1}
+.head{padding-block:18px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:18px;min-width:0}
+.logo{flex:0 0 auto;background:var(--logo-plate);border-radius:8px;padding:4px 6px;line-height:0}
+.logo img{height:64px;width:auto;display:block}
+.brand-sep{width:1px;align-self:stretch;background:var(--band-sep)}
+.eyebrow{margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--band-ink-2)}
+h1{margin:0;font-size:26px;font-weight:600;line-height:1.2;text-wrap:balance}
+.filters{display:flex;flex-wrap:wrap;gap:12px}
+.filters>label,.filters .fl{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--band-ink-2)}
+/* Mes: selección múltiple (lista desplegable con casillas) */
+.ms{position:relative}
+.ms-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;min-width:180px;width:100%;padding:0 12px;border-radius:6px;border:1px solid var(--band-ctl-line);background:var(--band-ctl);color:var(--band-ink);font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.ms-btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-btn::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.ms-btn[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:4px}
+.ms-pop{position:absolute;z-index:30;top:calc(100% + 4px);left:0;min-width:100%;width:max-content;max-width:min(300px,calc(100vw - 32px));max-height:340px;overflow-y:auto;background:var(--band);color:var(--band-ink);border:1px solid var(--band-ctl-line);border-radius:6px;box-shadow:0 6px 20px rgb(0 0 0 / .18);padding:6px}
+.ms-pop label{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:4px;font-size:14px;cursor:pointer;min-height:36px;white-space:nowrap}
+.ms-pop label:hover{background:var(--band-ctl)}
+.ms-pop input{width:16px;height:16px;accent-color:var(--brand-2);margin:0}
+.ms-pop .all{border-bottom:1px solid var(--band-ctl-line);border-radius:4px 4px 0 0;margin-bottom:4px;font-weight:600}
+.filters select{height:44px;min-width:150px;padding:0 12px;border-radius:6px;border:1px solid var(--band-ctl-line);background:var(--band-ctl);color:var(--band-ink);font:inherit;font-size:14px}
+
+main.wrap{padding-block:16px 22px;display:flex;flex-direction:column;gap:var(--gap)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);min-width:0}
+
+/* tarjetas */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--gap)}
+.tile{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);min-width:0}
+.tile svg{width:48px;height:48px;flex:none;padding:10px;border-radius:50%;background:var(--accent-soft);color:var(--orange-ink)}
+.tile .t{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.tile>div{min-width:0}
+.tile .v{font-size:30px;font-weight:700;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.tile .s{font-size:12px;color:var(--muted)}
+.t4 svg{background:var(--ok-soft);color:var(--ok)}
+.t5 svg{background:var(--bad-soft);color:var(--bad)}
+.t5 .v{color:var(--bad)}
+
+/* gráficos */
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:var(--gap)}
+.chart{padding:12px 14px 12px;display:flex;flex-direction:column;gap:6px}
+.chart h2{margin:0;font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
+.chart h2::before,.bar h2::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--orange);flex:none}
+.chart .hint{margin:0;font-size:11.5px;color:var(--muted)}
+.chart svg{display:block;width:100%;height:auto;max-width:100%}
+.chart svg text{fill:var(--ink);font-family:var(--f)}
+.donut-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.donut-row svg{width:150px;flex:none}
+.legend{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.legend.h{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 14px}
+.lg{display:flex;align-items:center;gap:7px;border:0;background:none;color:var(--ink);cursor:pointer;padding:3px 4px;border-radius:4px;font-size:12px;text-align:left;min-height:26px}
+.lg:hover{background:var(--soft)}
+.lg i{width:10px;height:10px;border-radius:50%;flex:none}
+.lg b{margin-left:auto;padding-left:8px;font-variant-numeric:tabular-nums}
+.lg.off{opacity:.4}
+.seg{cursor:pointer}
+.seg.off{opacity:.25}
+.seg:hover{opacity:.85}
+
+/* barra de búsqueda */
+.bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 18px;padding:12px 16px}
+.bar h2{margin:0 auto 0 0;font-size:14px;font-weight:700;color:var(--ink);align-self:center;display:flex;align-items:center;gap:8px}
+.bar label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);flex:1 1 170px;max-width:240px}
+.bar input{height:36px;padding:0 10px;border-radius:5px;border:1px solid var(--line-strong);background:var(--soft);color:var(--ink);font-size:13.5px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--orange);background:var(--soft);color:var(--ink);border-radius:999px;padding:4px 6px 4px 12px;font-size:12.5px}
+.chip button{border:0;background:var(--orange);color:#ffffff;border-radius:50%;width:22px;height:22px;cursor:pointer;line-height:1;font-size:14px}
+
+/* tabla */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:1280px;font-size:12px}
+thead th{position:sticky;top:0;background:var(--char);color:var(--char-ink);font-weight:700;text-align:left;padding:0;white-space:nowrap;border-bottom:3px solid var(--orange)}
+thead th button{all:unset;display:block;padding:8px 8px;cursor:pointer;width:100%;box-sizing:border-box}
+thead th button:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+thead th.n button{text-align:right}
+tbody td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--soft)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.prod{min-width:240px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-weight:700;font-size:11.5px;white-space:nowrap}
+.pE{background:var(--ok-soft);color:var(--ok)}.pA{background:var(--bad-soft);color:var(--bad)}.pC{background:var(--accent-soft);color:var(--orange-ink)}.pP{background:var(--soft);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.late{color:var(--bad);font-weight:700}.early{color:var(--ok)}
+tfoot td{padding:8px;font-weight:700;border-top:2px solid var(--line-strong)}
+.more{display:flex;justify-content:center;padding:12px}
+.btn{border:1px solid var(--line-strong);background:var(--soft);color:var(--ink);border-radius:5px;padding:8px 14px;cursor:pointer;font-size:13px;min-height:36px}
+.btn:hover{border-color:var(--orange)}
+
+details.how{padding:12px 16px}
+details.how summary{cursor:pointer;font-weight:700}
+details.how ul{margin:8px 0 0;padding-left:18px;max-width:900px;display:grid;gap:4px;color:var(--muted)}
+details.how b{color:var(--ink)}
+footer{padding-block:0 24px;font-size:12px;color:var(--muted)}
+.msg{padding:20px;text-align:center;color:var(--muted)}
+@media (max-width:520px){.logo img{height:48px}.brand-sep{display:none}.brand{flex-wrap:wrap;gap:10px}h1{font-size:21px}.filters>label,.filters .fl{flex:1 1 140px}.ms-btn{min-width:0}.filters select{min-width:0;width:100%}.bar label{max-width:none}}
+</style>
+</head><body>
+<header class="band">
+  <div class="wrap head">
+    <div class="brand">
+      <div class="logo"><img src="logo.png" alt="Operaciones Seprocal" width="92" height="64"></div>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <div style="min-width:0">
+        <p class="eyebrow" id="corte">Control de solicitudes de pedido · Equipos Trackless</p>
+        <h1 id="titulo">Control de solicitudes de pedido</h1>
+      </div>
+    </div>
+    <div class="filters">
+      <div class="fl"><span id="l-mes">Mes</span>
+        <div class="ms" id="ms-mes">
+          <button type="button" class="ms-btn" id="f-mes" aria-haspopup="true" aria-expanded="false" aria-controls="ms-pop" aria-labelledby="l-mes f-mes-t"><span id="f-mes-t">Todos los meses</span></button>
+          <div class="ms-pop" id="ms-pop" role="group" aria-label="Meses del pedido" hidden></div>
+        </div>
+      </div>
+      <label for="f-obra">Proyecto<select id="f-obra"></select></label>
+      <label for="f-prio">Prioridad<select id="f-prio"><option value="">Todas</option><option value="N">Normal</option><option value="E">Emergencia</option></select></label>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section class="tiles" aria-label="Resumen">
+    <div class="tile t1"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h6l5 22h20l5-15H13"/><circle cx="18" cy="38" r="3"/><circle cx="32" cy="38" r="3"/></svg><div><div class="t" id="k-sol-t">Solicitudes de compra</div><div class="v" id="k-sol">–</div><div class="s" id="k-sol-s">&nbsp;</div></div></div>
+    <div class="tile t2"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="6" width="26" height="34" rx="2"/><path d="M8 12v30h24"/><path d="M18 16h14M18 23h14M18 30h9"/></svg><div><div class="t" id="k-sku-t">SKU's de compra</div><div class="v" id="k-sku">–</div><div class="s" id="k-sku-s">&nbsp;</div></div></div>
+    <div class="tile t3"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h22l8 8v32H10z"/><path d="M32 4v8h8"/><path d="M16 22h18M16 29h18M16 36h11"/></svg><div><div class="t" id="k-oc-t">Órdenes de compra</div><div class="v" id="k-oc">–</div><div class="s" id="k-oc-s">&nbsp;</div></div></div>
+    <div class="tile t4"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h26v20H3zM29 18h8l7 7v7H29z"/><circle cx="11" cy="36" r="4"/><circle cx="36" cy="36" r="4"/><path d="M10 21l4 4 8-8"/></svg><div><div class="t" id="k-ent-t">Líneas entregadas</div><div class="v" id="k-ent">–</div><div class="s" id="k-ent-s">&nbsp;</div></div></div>
+    <div class="tile t5"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="21" cy="22" r="16"/><path d="M21 12v10l6 4"/><path d="M36 30l8 14H28z"/><path d="M36 35v4"/></svg><div><div class="t">Líneas atrasadas</div><div class="v" id="k-atr">–</div><div class="s" id="k-atr-s">&nbsp;</div></div></div>
+  </section>
+
+  <section class="charts" aria-label="Gráficos">
+    <div class="card chart"><h2>Estado de solicitudes</h2><p class="hint">Pedidos, cada uno en un solo estado</p><div class="donut-row" id="c-sol"></div></div>
+    <div class="card chart"><h2 id="c-oc-t">Estado de órdenes de compra</h2><p class="hint">Líneas · plazo OC: Normal 14 d, Emergencia 4 d</p><div class="donut-row" id="c-oc"></div></div>
+    <div class="card chart"><h2>Tipo de pedido</h2><p class="hint">Pedidos por mes de aprobación</p><div id="c-tipo"></div></div>
+    <div class="card chart"><h2>Órdenes atrasadas por antigüedad</h2><p class="hint">Líneas con OC sin ingreso, días pasados de la fecha comprometida</p><div id="c-ant"></div></div>
+  </section>
+
+  <section class="card">
+    <div class="bar">
+      <h2>Detalle de las solicitudes y órdenes</h2>
+      <label for="s-eq">Equipo<input id="s-eq" type="search" placeholder="Ej. SCO-316" autocomplete="off"></label>
+      <label for="s-cod"><span id="s-cod-t">Código o producto</span><input id="s-cod" type="search" placeholder="Ej. EQM0006531 o filtro" autocomplete="off"></label>
+      <label for="s-ped">Solicitud, OC o ingreso<input id="s-ped" type="search" placeholder="Ej. 021-02076 o N° ingreso" autocomplete="off"></label>
+      <div class="chips" id="chips" hidden></div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr id="thead"></tr></thead>
+      <tbody id="tbody"></tbody>
+      <tfoot><tr><td colspan="14" id="tfoot"></td></tr></tfoot>
+    </table></div>
+    <div class="more" id="more" hidden><button class="btn" type="button" id="more-btn">Mostrar 200 líneas más</button></div>
+  </section>
+
+  <details class="card how">
+    <summary>Cómo se calcula</summary>
+    <ul>
+      <li id="how-mod" hidden><b>Servicios:</b> solo los códigos OSE y SME (líneas Servicio diversos y Servicios mantto. equipos), con los mismos demás filtros y reglas que Control de compras. "Atendida" = el servicio tiene N° de ingreso (conformidad) en el SIG.</li>
+      <li><b>Fuente:</b> Sábana de Órdenes de Compra del SIG, descargada cada día. Solo las áreas de mantenimiento, sin servicios, sin pedidos "Orden - Obra", sin líneas anuladas ni terminadas y sin cantidad 0 (mismos filtros del PBI).</li>
+      <li><b>Solicitudes:</b> pedidos distintos. <b>SKU's:</b> líneas de pedido (abajo, los códigos distintos). <b>Órdenes de compra:</b> OC distintas (abajo, las líneas que tienen OC).</li>
+      <li><b>Estado de la línea:</b> Pendiente = sin OC · Entregada = tiene N° de ingreso · Atrasada = tiene OC, sin ingreso y la fecha comprometida ya pasó · En proceso = el resto. Una línea sin fecha comprometida no se marca atrasada.</li>
+      <li><b>Atraso (días):</b> positivo = llegó o va tarde, negativo = llegó antes, 0 = el mismo día. Entregada: fecha de ingreso − fecha comprometida. Atrasada: fecha de corte − fecha comprometida.</li>
+      <li><b>Atraso OC:</b> días pasados del plazo para emitir la OC (Normal 14 días, Emergencia 4 días desde la autorización 3) en líneas autorizadas que aún no tienen OC.</li>
+      <li><b>Estado de solicitudes:</b> si las líneas de un pedido tienen estados distintos, el pedido toma el menos avanzado; así cada pedido cuenta una sola vez.</li>
+      <li>Clic en una porción o barra filtra todo el reporte; vuelve a hacer clic o usa la ✕ para quitar el filtro.</li>
+    </ul>
+  </details>
+</main>
+<footer class="wrap" id="pie"></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const nf=new Intl.NumberFormat("es-PE");
+const fmt=n=>nf.format(n);
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const MESL=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const ST={P:"Pendiente",E:"Entregada",A:"Atrasada",C:"En proceso"};
+/* la misma página sirve a dos módulos del portal: compras/ y servicios/ (lo confirma datos.json → "modulo") */
+const MODS={
+  compras:{doc:"Control de compras",eyebrow:"Control de solicitudes de pedido",sol:"Solicitudes de compra",ocChart:"Estado de órdenes de compra",sku:"SKU's de compra",oc:"Órdenes de compra",ent:"Líneas entregadas",est:"Entregada",cod:"Código o producto",prod:"Producto",ph:"Ej. EQM0006531 o filtro"},
+  servicios:{doc:"Control de servicios",eyebrow:"Control de servicios",sol:"Solicitudes de servicio",ocChart:"Estado de órdenes de servicio",sku:"Servicios solicitados",oc:"Órdenes de servicio",ent:"Líneas atendidas",est:"Atendida",cod:"Código o servicio",prod:"Servicio",ph:"Ej. SME0000123 o reparación"}};
+let MOD=/\/servicios\//.test(location.pathname)?"servicios":"compras";
+function aplicarModulo(){
+  const T=MODS[MOD];document.title=T.doc;ST.E=T.est;
+  $("#k-sol-t").textContent=T.sol;$("#c-oc-t").textContent=T.ocChart;$("#k-sku-t").textContent=T.sku;$("#k-oc-t").textContent=T.oc;$("#k-ent-t").textContent=T.ent;
+  $("#s-cod-t").textContent=T.cod;$("#s-cod").placeholder=T.ph;$("#how-mod").hidden=MOD!=="servicios";
+  COLS.find(c=>c.k==="prod").l=T.prod;
+}
+const CO={O:"Con OC",V:"Sin OC · vencida",T:"Sin OC · en plazo",S:"Sin aprobación 3",N:"Prioridad no definida"};
+const CO_C={O:"--ok",V:"--bad",T:"--warn",S:"--info",N:"--grey"};
+const EP_ORD=["Pedido Atendido","Pedido Autorizado","Autorizacion 3","Autorizacion 2","Autorizacion 1","Pendiente"];
+const EP_C={"Pedido Atendido":"--ok","Pedido Autorizado":"--warn","Autorizacion 3":"--info","Autorizacion 2":"--info","Autorizacion 1":"--info2","Pendiente":"--grey"};
+const ANT=["1 - 7 días","8 - 15 días","16 - 30 días","> 30 días"];
+const antOf=d=>d<=7?0:d<=15?1:d<=30?2:3;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+let D,R=[],BASE=0,CORTE=0,LIM=200;
+const F={obra:"",mes:new Set(),prio:"",eq:"",cod:"",ped:"",sel:null,sort:{k:"fa",d:-1}};
+try{const s=JSON.parse(localStorage.getItem("compras-f")||"{}");if(s.obra)F.obra=s.obra}catch(e){}
+
+const date=d=>{if(d==null)return"";const x=new Date(BASE+d*864e5);return`${x.getUTCDate()}/${String(x.getUTCMonth()+1).padStart(2,"0")}/${String(x.getUTCFullYear()).slice(2)}`};
+const ym=d=>{if(d==null)return null;const x=new Date(BASE+d*864e5);return x.getUTCFullYear()*100+x.getUTCMonth()};
+
+fetch("datos.json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(init).catch(e=>{
+  $("#corte").textContent="No se pudieron cargar los datos.";
+  $("#tbody").innerHTML=`<tr><td colspan="14" class="msg">No se pudo leer datos.json (${esc(e.message)}). Vuelve a abrir el reporte desde el menú.</td></tr>`;
+});
+
+function init(d){
+  D=d;BASE=Date.parse(d.base+"T00:00:00Z");CORTE=d.corte;if(MODS[d.modulo])MOD=d.modulo;aplicarModulo();
+  R=d.filas.map(s=>{const a=s.split("|"),n=i=>a[i]===""?null:+a[i],ci=+a[5];
+    return{p:d.pedido[+a[0]],pr:a[1],fp:n(2),fa:n(3),eq:d.equipo[+a[4]],cod:d.codigo[ci],prod:d.producto[d.codProd[ci]],prov:d.proveedor[+a[6]],oc:d.orden[+a[7]],fe:n(8),fi:n(9),st:a[10],at:n(11),co:a[12],ao:+a[13],ep:d.estadoPedido[+a[14]],ob:d.obra[+a[15]],ni:a[16]||""}});
+  R.forEach(r=>{r.mp=ym(r.fp);r.ma=ym(r.fa);r.ant=r.st==="A"&&r.at!=null?antOf(r.at):null;r.q=(r.cod+" "+r.prod).toUpperCase();r.qp=(r.p+" "+r.oc+" "+r.ni).toUpperCase()});
+  $("#corte").textContent=`${MODS[MOD].eyebrow} · Equipos Trackless · actualizado ${d.generado.slice(8,10)}/${d.generado.slice(5,7)}/${d.generado.slice(0,4)} ${d.generado.slice(11,16)}`;
+  $("#corte").title=`Sábana del SIG · actualizado ${d.generado.replace("T"," ")}`;
+  const obras={};R.forEach(r=>obras[r.ob]=(obras[r.ob]||0)+1);
+  const lista=Object.keys(obras).sort();
+  if(!F.obra||(F.obra!=="*"&&!obras[F.obra]))F.obra=obras.TICLIO?"TICLIO":"*";
+  $("#f-obra").innerHTML=`<option value="*">Todos (${fmt(R.length)} líneas)</option>`+lista.map(o=>`<option value="${esc(o)}">${esc(o)} (${fmt(obras[o])})</option>`).join("");
+  $("#f-obra").value=F.obra;
+  fillMes();
+  $("#f-obra").addEventListener("change",e=>{F.obra=e.target.value;F.sel=null;try{localStorage.setItem("compras-f",JSON.stringify({obra:F.obra}))}catch(x){}fillMes();draw()});
+  const pop=$("#ms-pop"),btn=$("#f-mes"),abrir=o=>{pop.hidden=!o;btn.setAttribute("aria-expanded",String(o))};
+  btn.addEventListener("click",()=>abrir(pop.hidden));
+  document.addEventListener("click",e=>{if(!pop.hidden&&!$("#ms-mes").contains(e.target))abrir(false)});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden){abrir(false);btn.focus()}});
+  pop.addEventListener("change",e=>{const v=e.target.value;if(v==="*")F.mes.clear();else{const k=+v;if(e.target.checked)F.mes.add(k);else F.mes.delete(k)}F.sel=null;LIM=200;renderMes();draw()});
+  $("#f-prio").addEventListener("change",e=>{F.prio=e.target.value;F.sel=null;draw()});
+  let t;[["#s-eq","eq"],["#s-cod","cod"],["#s-ped","ped"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{clearTimeout(t);t=setTimeout(()=>{F[k]=e.target.value.trim().toUpperCase();LIM=200;draw()},180)}));
+  $("#more-btn").addEventListener("click",()=>{LIM+=200;drawTable(cur)});
+  draw();
+}
+function fillMes(){
+  const m={};R.forEach(r=>{if((F.obra==="*"||r.ob===F.obra)&&r.mp!=null)m[r.mp]=(m[r.mp]||0)+1});
+  MESES=Object.keys(m).map(Number).sort((a,b)=>b-a);
+  [...F.mes].forEach(k=>{if(!m[k])F.mes.delete(k)});
+  renderMes();
+}
+let MESES=[];
+const mesTxt=k=>`${MESL[k%100]} ${Math.floor(k/100)}`;
+function renderMes(){
+  const sel=MESES.filter(k=>F.mes.has(k));
+  $("#ms-pop").innerHTML=`<label class="all"><input type="checkbox" value="*"${sel.length?"":" checked"}>Todos los meses</label>`
+    +MESES.map(k=>`<label><input type="checkbox" value="${k}"${F.mes.has(k)?" checked":""}>${mesTxt(k)}</label>`).join("");
+  const t=!sel.length?"Todos los meses":sel.length===1?mesTxt(sel[0]):sel.length<=3?sel.slice().sort((a,b)=>a-b).map(k=>MES[k%100]).join(", "):`${sel.length} meses`;
+  $("#f-mes-t").textContent=t.charAt(0).toUpperCase()+t.slice(1);
+}
+
+/* filtro por clic en gráficos */
+const SEL={
+  ep:v=>({lab:"Estado de solicitud: "+v,t:r=>r.ep===v}),
+  co:v=>({lab:"Estado de OC: "+CO[v],t:r=>r.co===v}),
+  tipo:v=>({lab:`Tipo: ${v.pr==="E"?"Emergencia":"Normal"} · aprobado en ${MESL[v.m%100]}`,t:r=>r.ma===v.m&&r.pr===v.pr}),
+  ant:v=>({lab:"Atrasadas "+ANT[v],t:r=>r.ant===v}),
+};
+function pick(k,v){const same=F.sel&&F.sel.k===k&&JSON.stringify(F.sel.v)===JSON.stringify(v);F.sel=same?null:{k,v,...SEL[k](v)};LIM=200;draw()}
+
+let cur=[];
+function base(){
+  const todos=!F.mes.size;
+  return R.filter(r=>(F.obra==="*"||r.ob===F.obra)&&(todos||F.mes.has(r.mp))&&(!F.prio||r.pr===F.prio)
+    &&(!F.eq||r.eq.toUpperCase().includes(F.eq))&&(!F.cod||r.q.includes(F.cod))&&(!F.ped||r.qp.includes(F.ped)));
+}
+function draw(){
+  const b=base();cur=F.sel?b.filter(F.sel.t):b;
+  tiles(cur);donutSol(cur);donutOC(cur);barsTipo(cur);barsAnt(cur);
+  const ch=$("#chips");ch.hidden=!F.sel;ch.innerHTML=F.sel?`<span class="chip">${esc(F.sel.lab)}<button type="button" aria-label="Quitar filtro" id="chip-x">✕</button></span>`:"";
+  if(F.sel)$("#chip-x").addEventListener("click",()=>{F.sel=null;draw()});
+  drawTable(cur);
+}
+function tiles(rs){
+  const ped=new Set(),cod=new Set(),oc=new Set(),ocA=new Set();let conOC=0,ent=0,atr=0;
+  rs.forEach(r=>{ped.add(r.p);cod.add(r.cod);if(r.oc){conOC++;oc.add(r.oc)}if(r.st==="E")ent++;if(r.st==="A"){atr++;ocA.add(r.oc)}});
+  $("#k-sol").textContent=fmt(ped.size);$("#k-sol-s").textContent=`${fmt(rs.length)} líneas de pedido`;
+  $("#k-sku").textContent=fmt(rs.length);$("#k-sku-s").textContent=`${fmt(cod.size)} códigos distintos`;
+  $("#k-oc").textContent=fmt(oc.size);$("#k-oc-s").textContent=`${fmt(conOC)} líneas con OC`;
+  $("#k-ent").textContent=fmt(ent);$("#k-ent-s").textContent=conOC?`${Math.round(ent/conOC*100)} % de las líneas con OC`:" ";
+  $("#k-atr").textContent=fmt(atr);$("#k-atr-s").textContent=atr?`en ${fmt(ocA.size)} OC`:"sin atrasos";
+  $("#titulo").textContent=`${F.obra==="*"?"Todos los proyectos":F.obra} · ${fmt(ped.size)} solicitudes · ${fmt(atr)} atrasada${atr===1?"":"s"}`;
+}
+
+/* dona */
+function arc(r0,r1,a0,a1){
+  const p=(r,a)=>[(100+r*Math.sin(a)).toFixed(2),(100-r*Math.cos(a)).toFixed(2)];
+  if(a1-a0>=2*Math.PI-1e-6)a1=a0+2*Math.PI-1e-4;
+  const L=a1-a0>Math.PI?1:0,[x0,y0]=p(r1,a0),[x1,y1]=p(r1,a1),[x2,y2]=p(r0,a1),[x3,y3]=p(r0,a0);
+  return`M${x0} ${y0}A${r1} ${r1} 0 ${L} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${L} 0 ${x3} ${y3}Z`;
+}
+function donut(el,items,total,k,center){
+  let a=0,svg=`<svg viewBox="0 0 200 200" role="img" aria-label="${esc(center)}">`;
+  const sum=items.reduce((s,i)=>s+i.n,0)||1;
+  items.forEach(it=>{if(!it.n)return;const a1=a+it.n/sum*2*Math.PI,off=F.sel&&F.sel.k===k&&F.sel.v!==it.v?" off":"";
+    svg+=`<path class="seg${off}" data-v="${esc(it.v)}" d="${arc(56,92,a,a1)}" fill="${css(it.c)}"><title>${esc(it.l)}: ${fmt(it.n)}</title></path>`;
+    if(it.n/sum>.06){const m=(a+a1)/2;svg+=`<text x="${100+74*Math.sin(m)}" y="${100-74*Math.cos(m)+4}" text-anchor="middle" font-size="12" font-weight="700" style="fill:${["--warn","--grey","--info2"].includes(it.c)?"#2f302c":"#ffffff"};pointer-events:none">${fmt(it.n)}</text>`}
+    a=a1});
+  svg+=`<text x="100" y="98" text-anchor="middle" font-size="26" font-weight="700">${fmt(total)}</text><text x="100" y="118" text-anchor="middle" font-size="11" style="fill:var(--muted)">${esc(center)}</text></svg>`;
+  const lg=`<div class="legend">`+items.map(it=>`<button type="button" class="lg${F.sel&&F.sel.k===k&&F.sel.v!==it.v?" off":""}" data-v="${esc(it.v)}"><i style="background:${css(it.c)}"></i>${esc(it.l)}<b>${fmt(it.n)}</b></button>`).join("")+`</div>`;
+  el.innerHTML=svg+lg;
+  el.querySelectorAll("[data-v]").forEach(x=>x.addEventListener("click",()=>pick(k,x.dataset.v)));
+}
+function donutSol(rs){
+  const m={};rs.forEach(r=>{(m[r.ep]=m[r.ep]||new Set()).add(r.p)});
+  const ks=Object.keys(m).sort((a,b)=>(EP_ORD.indexOf(a)+99)%99-(EP_ORD.indexOf(b)+99)%99);
+  const items=ks.map(v=>({v,l:v.replace("Autorizacion","Autorización"),n:m[v].size,c:EP_C[v]||"--grey"}));
+  donut($("#c-sol"),items,new Set(rs.map(r=>r.p)).size,"ep","pedidos");
+}
+function donutOC(rs){
+  const m={};rs.forEach(r=>m[r.co]=(m[r.co]||0)+1);
+  const items=["O","V","T","S","N"].filter(v=>m[v]).map(v=>({v,l:CO[v],n:m[v],c:CO_C[v]}));
+  donut($("#c-oc"),items,rs.length,"co","líneas");
+}
+
+/* barras */
+function bars(el,cats,series,k,valOf,sinLeyenda){
+  const W=320,H=190,ml=6,mr=6,mt=16,mb=34,n=cats.length||1,step=(W-ml-mr)/n,bw=Math.min(46,step*.62);
+  const tot=cats.map(c=>series.reduce((s,se)=>s+se.vals[c.i],0)),max=Math.max(1,...tot);
+  const y=v=>(H-mb-mt)*v/max;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img"><line x1="${ml}" x2="${W-mr}" y1="${H-mb}" y2="${H-mb}" stroke="${css("--line-strong")}"/>`;
+  cats.forEach((c,ci)=>{let yy=H-mb;const x=ml+step*ci+(step-bw)/2;
+    series.forEach(se=>{const v=se.vals[c.i];if(!v)return;const h=Math.max(1,y(v)),val=valOf(c,se),off=F.sel&&F.sel.k===k&&JSON.stringify(F.sel.v)!==JSON.stringify(val)?" off":"";
+      yy-=h;s+=`<rect class="seg${off}" data-v='${esc(JSON.stringify(val))}' x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${css(se.c)}"><title>${esc(c.l)} · ${esc(se.l)}: ${fmt(v)}</title></rect>`;
+      if(h>=14)s+=`<text x="${(x+bw/2).toFixed(1)}" y="${(yy+h/2+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" style="fill:${se.ti||"#ffffff"};pointer-events:none">${fmt(v)}</text>`});
+    if(tot[ci])s+=`<text x="${(x+bw/2).toFixed(1)}" y="${(yy-4).toFixed(1)}" text-anchor="middle" font-size="10.5" style="fill:var(--muted)">${series.length>1&&!sinLeyenda?fmt(tot[ci]):""}</text>`;
+    s+=`<text x="${(ml+step*ci+step/2).toFixed(1)}" y="${H-mb+15}" text-anchor="middle" font-size="${n>8?9.5:11}">${esc(c.l)}</text>`});
+  if(!cats.length)s+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="12" style="fill:var(--muted)">Sin datos con estos filtros</text>`;
+  s+=`</svg>`;
+  el.innerHTML=s+(series.length>1&&!sinLeyenda?`<div class="legend h">`+series.map(se=>`<span class="lg" style="cursor:default"><i style="background:${css(se.c)}"></i>${esc(se.l)}</span>`).join("")+`</div>`:"");
+  el.querySelectorAll("rect[data-v]").forEach(x=>x.addEventListener("click",()=>pick(k,JSON.parse(x.dataset.v))));
+}
+function barsTipo(rs){
+  const m={};rs.forEach(r=>{if(r.ma==null||r.pr==="R")return;const o=m[r.ma]=m[r.ma]||{N:new Set(),E:new Set()};o[r.pr].add(r.p)});
+  const ks=Object.keys(m).map(Number).sort((a,b)=>a-b);
+  const cats=ks.map((k,i)=>({i,k,l:MES[k%100]}));
+  bars($("#c-tipo"),cats,[{l:"Normal",c:"--warn",ti:"#2f302c",vals:ks.map(k=>m[k].N.size)},{l:"Emergencia",c:"--emer",vals:ks.map(k=>m[k].E.size)}],"tipo",(c,se)=>({m:c.k,pr:se.l==="Normal"?"N":"E"}));
+}
+function barsAnt(rs){
+  const v=[0,0,0,0];rs.forEach(r=>{if(r.ant!=null)v[r.ant]++});
+  /* una serie por tramo para pintar cada barra con su tono (ámbar → rojo según la antigüedad) */
+  bars($("#c-ant"),ANT.map((l,i)=>({i,l})),ANT.map((l,i)=>({l,c:"--a"+(i+1),ti:i===0?"#2f302c":"#ffffff",vals:v.map((x,j)=>j===i?x:0)})),"ant",c=>c.i,true);
+}
+
+/* tabla */
+const COLS=[
+  {k:"p",l:"N° Pedido"},{k:"pr",l:"Prioridad"},{k:"fa",l:"Fecha apr.",d:1},{k:"eq",l:"Equipo"},{k:"cod",l:"Código"},{k:"prod",l:"Producto"},
+  {k:"prov",l:"Proveedor"},{k:"oc",l:"N° OC"},{k:"fe",l:"Fecha comp.",d:1},{k:"ni",l:"N° Ingreso"},{k:"fi",l:"Fecha ing.",d:1},{k:"st",l:"Estado"},{k:"at",l:"Atraso (d)",n:1},{k:"ao",l:"Atraso OC (d)",n:1}];
+function drawTable(rs){
+  const {k,d}=F.sort;
+  $("#thead").innerHTML=COLS.map(c=>`<th class="${c.n?"n":""}" aria-sort="${c.k===k?(d>0?"ascending":"descending"):"none"}"><button type="button" data-k="${c.k}">${c.l}${c.k===k?(d>0?" ▲":" ▼"):""}</button></th>`).join("");
+  $("#thead").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const kk=b.dataset.k;F.sort=F.sort.k===kk?{k:kk,d:-F.sort.d}:{k:kk,d:COLS.find(c=>c.k===kk).n?-1:1};drawTable(cur)}));
+  const s=rs.slice().sort((a,b)=>{const x=a[k],y=b[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return(x<y?-1:x>y?1:0)*d||(a.p<b.p?-1:1)});
+  const vis=s.slice(0,LIM);
+  $("#tbody").innerHTML=vis.length?vis.map(r=>`<tr><td class="d">${esc(r.p)}</td><td>${r.pr==="E"?"EMERGENCIA":r.pr==="N"?"NORMAL":"REGULARIZACIÓN"}</td><td class="d">${date(r.fa)}</td><td class="d">${esc(r.eq)}</td><td class="d">${esc(r.cod)}</td><td class="prod">${esc(r.prod)}</td><td>${esc(r.prov)}</td><td class="d">${esc(r.oc)}</td><td class="d">${date(r.fe)}</td><td class="d">${esc(r.ni)}</td><td class="d">${date(r.fi)}</td><td><span class="pill p${r.st}">${ST[r.st]}</span></td><td class="n ${r.at>0?"late":r.at<0?"early":""}">${r.at==null?"":r.at>0?"+"+r.at:r.at}</td><td class="n ${r.ao>0?"late":""}">${r.ao||""}</td></tr>`).join("")
+    :`<tr><td colspan="14" class="msg">Ninguna línea coincide con los filtros. Borra una búsqueda o cambia el proyecto o el mes.</td></tr>`;
+  const atr=rs.filter(r=>r.st==="A").length;
+  $("#tfoot").textContent=`Total: ${fmt(rs.length)} líneas · ${fmt(new Set(rs.map(r=>r.p)).size)} pedidos · ${fmt(atr)} atrasadas`+(rs.length>vis.length?` · mostrando ${fmt(vis.length)}`:"");
+  $("#more").hidden=rs.length<=vis.length;
+}
+</script>
+
+<div id="sitio-nuevo" hidden style="position:fixed;right:16px;bottom:16px;z-index:50;background:#3E4039;color:#fff;
+  border-left:4px solid #F18F1C;border-radius:10px;padding:10px 14px;font:13px Tahoma,Verdana,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)">
+  Hay datos nuevos del SIG.
+  <button type="button" onclick="location.reload()" style="margin-left:8px;font:inherit;font-weight:600;background:#F18F1C;color:#fff;border:0;border-radius:6px;padding:5px 10px;cursor:pointer">Actualizar</button>
+</div>
+<script>
+(function () {
+  let primera = null;
+  async function revisar() {
+    try {
+      const m = await (await fetch('meta.json', { cache: 'no-cache' })).json();
+      if (primera === null) primera = m.actualizado;
+      else if (m.actualizado !== primera) document.getElementById('sitio-nuevo').hidden = false;
+    } catch (e) { /* sin red: se vuelve a intentar */ }
+  }
+  revisar();
+  setInterval(revisar, 5 * 60 * 1000);
+})();
+</script>
+</body></html>

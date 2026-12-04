@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2024-10-31", "0020020236", "VER0001200", "ELEMENTO AIRE", "17801E0220.", "FILTROS", "VER - FILTROS COMBUSTIBLE, AIRE, ACEITE", 1.0, "UNI", 44.61, "SALIDA CONSUMO LIMA", "", "LIMA - COSTOS LIGEROS", "ALMACEN LIMA", "CONGA CARRASCO, JUAN", "", "", "MANTENIMIENTO PARA EL CAMION BLANCO HINO-500 CON N° DE PLACA BKP-943", "JSOTO"],
+["2024-10-31", "0020020236", "VER0001199", "ELEMENTO AIRE", "17801E0210.", "FILTROS", "VER - FILTROS COMBUSTIBLE, AIRE, ACEITE", 1.0, "UNI", 40.49, "SALIDA CONSUMO LIMA", "", "LIMA - COSTOS LIGEROS", "ALMACEN LIMA", "CONGA CARRASCO, JUAN", "", "", "MANTENIMIENTO PARA EL CAMION BLANCO HINO-500 CON N° DE PLACA BKP-943", "JSOTO"]
+]}

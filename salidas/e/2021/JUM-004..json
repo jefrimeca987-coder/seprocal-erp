@@ -1,0 +1,5 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2021-11-26", "0020010773", "EQM0012405", "SPACER", "", "REPUESTOS", "NO DEFINIDO", 2.0, "UNI", 20.0, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "GUZMAN POMA GIOVANNY JHONNY", "", "", "", "JZARABIA"],
+["2021-11-26", "0020010773", "EQM0012404", "SPACER", "", "REPUESTOS", "NO DEFINIDO", 2.0, "UNI", 30.0, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "GUZMAN POMA GIOVANNY JHONNY", "", "", "", "JZARABIA"],
+["2021-04-23", "0020008106", "VER0000232", "PERNO M8 X 20 - C/ARAND. PLANA, PRESION Y TUERCA", "", "REPUESTOS", "NO DEFINIDO", 4.0, "UNI", 0.45, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "JZARABIA"]
+]}

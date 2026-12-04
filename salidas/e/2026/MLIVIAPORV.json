@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2026-08-13", "0100120075", "GGC0000011", "AGUA DE MESA X 20 LTS", "", "POR DEFINIR", "GGC - AGUA MINERAL, BEBIDAS, GALLETAS, ENERGIZANTES", 1.0, "CAJ", 5.04, "SALIDA POR CONSUMO", "", "PORV - S.I.V. - MANTTO REPUESTOS TRACK", "PORVENIR", "PAITA MENDOZA ANGEL TEODORO", "", "006-20168", "", "DCUADROS"]
+]}

@@ -1,0 +1,5 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2022-01-26", "0370009032", "VER0000459", "FILTRO DE AIRE A/C HILUX 2016", "87139-0K070", "FILTROS", "VER - FILTROS COMBUSTIBLE, AIRE, ACEITE", 1.0, "UNI", 49.88, "SALIDA POR CONSUMO", "", "MARSA - MANTTO LIGEROS", "MARSA", "CASALLO CERRON ZOSIMO", "", "", "", "OTOLENTINO"],
+["2022-01-26", "0370009032", "VER0000414", "FILTRO DE AIRE HILUX 2016", "17801-0L040", "FILTROS", "VER - FILTROS COMBUSTIBLE, AIRE, ACEITE", 1.0, "UNI", 33.93, "SALIDA POR CONSUMO", "", "MARSA - MANTTO LIGEROS", "MARSA", "CASALLO CERRON ZOSIMO", "", "", "", "OTOLENTINO"],
+["2022-01-26", "0370009032", "VER0000215", "PQT DE MUELLE COMPLETO (5 HOJAS)", "", "REPUESTOS", "NO DEFINIDO", 1.0, "PQT", 112.99, "SALIDA POR CONSUMO", "", "MARSA - MANTTO LIGEROS", "MARSA", "CASALLO CERRON ZOSIMO", "", "", "", "OTOLENTINO"]
+]}

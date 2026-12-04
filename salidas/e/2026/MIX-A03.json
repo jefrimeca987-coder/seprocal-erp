@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2026-11-02", "0370070207", "EQM0017419", "FAJA DE AIRE ACONDICIONADO | AVX13X1050", "025.0042.0010", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 68.8, "SALIDA POR CONSUMO", "", "MARSA - EXC3220 - CD SEG", "MARSA", "CARHUAS TICALVILCA SAUL", "", "016-20099", "por condicion de trabajo", "JEFLOGMAR"]
+]}

@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2021-07-07", "0020009028", "SEG0000387", "GUANTE DE JEBE LONA SHOWA 377 T/M", "", "POR DEFINIR", "SEG - LINEA MANO", 1.0, "PAR", 4.94, "SALIDA CONSUMO LIMA", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "ARONE SAYAS JHONY WILLIAM", "", "", "", "NSALAS"],
+["2021-07-07", "0020009028", "SEG0000223", "MAMELUCO DESCARTABLE TIVEK T. L", "", "POR DEFINIR", "SEG - ROPA DE TRABAJO", 1.0, "UNI", 2.0, "SALIDA CONSUMO LIMA", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "ARONE SAYAS JHONY WILLIAM", "", "", "", "NSALAS"]
+]}

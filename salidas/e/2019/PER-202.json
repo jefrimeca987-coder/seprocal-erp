@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2019-11-28", "0020002032", "EQM0001574", "SPLINE SHANK | 86605920 | 0410 10886 | REP.OEM", "0410 10886", "REPUESTOS", "", 1.0, "UNI", 621.87, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"]
+]}

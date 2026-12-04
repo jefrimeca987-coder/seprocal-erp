@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2022-08-01", "0020014123", "EQM0014843", "FARO NORDIC 12-24 V", "", "REPUESTOS", "", 4.0, "UNI", 1040.8, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "REGULARIZACION", "JZARABIA"]
+]}

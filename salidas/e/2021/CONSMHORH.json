@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2021-08-11", "0070004224", "MAT0000770", "CINTA AISLANTE 3/4\" 3M 1700 C/AMARILLO", "", "CONSUMIBLES Y MATERIALES", "MAT - OTROS MATERIALES", 1.0, "UNI", 1.01, "SALIDA POR CONSUMO", "", "CMH - VER - MANTTO TREPADORES", "HORIZONTE", "AQUINO QUINTANA JUNIOR CHRISTIAN", "", "", "", "LOGIHORI"],
+["2021-08-11", "0070004224", "HM00000446", "CUCHILLA PICO DE LORO", "", "POR DEFINIR", "HM - HERRAMIENTAS VARIAS, MANUALES, ELECTORNICAS, NEUMATICAS, OTROS", 1.0, "UNI", 5.99, "SALIDA POR CONSUMO", "", "CMH - VER - MANTTO TREPADORES", "HORIZONTE", "AQUINO QUINTANA JUNIOR CHRISTIAN", "", "", "", "LOGIHORI"]
+]}

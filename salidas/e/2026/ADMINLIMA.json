@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2026-12-01", "0810000008", "GGC0000896", "TONER BROTHER DCP L2540DW /DR-2340", "", "POR DEFINIR", "GGC - EQUIPOS DE COMPUTO Y AFINES, TV, VENTILADORES, AIRE ACONDICIONADO", 1.0, "UNI", 67.8, "CONSUMO TI", "", "LIMA - GASTOS ADM", "ALMACEN TI", "", "", "", "SAN FRANCISCO - CAMBIO DE TONER // SN: 1250063894", "JPALACIOS"],
+["2026-12-01", "0810000007", "GGC0003004", "DISCO DURO 1TB", "", "POR DEFINIR", "GGC - UTILES DE ESCRITORIO Y SUMINISTROS DE COMPUTO", 1.0, "UNI", 146.89, "CONSUMO TI", "", "LIMA - GASTOS ADM", "ALMACEN TI", "DEUDOR DIANDERAS JEFRI MARTIN", "", "", "SAN FRANCISCO - AUMENTO DE CAPACIDAD - EQUIPO LAPTOP JEFRI DEUDOR / MANTENIMIENTO", "JPALACIOS"]
+]}

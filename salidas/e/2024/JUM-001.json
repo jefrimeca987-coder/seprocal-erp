@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2024-10-04", "0480000676", "EQM0004920", "LOCK NUT", "0291 1128 25", "REPUESTOS", "", 20.0, "UNI", 17.6, "SALIDA TRANSF. ENTRE ALMACENES", "", "PORV - D.E. - MANTTO REPUESTOS TRACK", "INMOVILIZADOS LIMA", "PIERANTONNY BERONIO VASQUEZ", "", "", "EQM0004920 = JUM-006 EQM0004920 = JUM-005", "JSOTO"],
+["2024-10-04", "0480000676", "EQM0001859", "FILTRO DE ACEITE DE TRANSMISION | 060006878 | 6060016687 | PT9482-MPG", "5112 2878 58", "FILTROS", "EQM - FILTROS COMBUSTIBLE, AIRE, ACEITE", 1.0, "UNI", 55.0, "SALIDA TRANSF. ENTRE ALMACENES", "", "PORV - D.E. - MANTTO REPUESTOS TRACK", "INMOVILIZADOS LIMA", "PIERANTONNY BERONIO VASQUEZ", "", "", "EQM0004920 = JUM-006 EQM0004920 = JUM-005", "JSOTO"]
+]}
