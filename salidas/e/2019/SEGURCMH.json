@@ -1,0 +1,5 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2019-03-25", "0070000736", "MAT0000770", "CINTA AISLANTE 3/4\" 3M 1700 C/AMARILLO", "", "CONSUMIBLES Y MATERIALES", "MAT - OTROS MATERIALES", 4.0, "UNI", 4.05, "SALIDA POR CONSUMO", "", "CMH - VER - CD OPER", "HORIZONTE", "RIOS YACHA ABNER ELIEL", "", "", "", "LOGIHORI"],
+["2019-03-25", "0070000736", "EQM0000396", "TUBO DE AGUA - ®", "RNC-1574A", "REPUESTOS", "", 2.0, "UNI", 38.0, "SALIDA POR CONSUMO", "", "CMH - VER - CD OPER", "HORIZONTE", "RIOS YACHA ABNER ELIEL", "", "", "", "LOGIHORI"],
+["2019-03-25", "0070000736", "EQM0000184", "O-RING 40X7 - GRUESO", "", "CONSUMIBLES Y MATERIALES", "NO DEFINIDO", 20.0, "UNI", 3.2, "SALIDA POR CONSUMO", "", "CMH - VER - CD OPER", "HORIZONTE", "RIOS YACHA ABNER ELIEL", "", "", "", "LOGIHORI"]
+]}

@@ -1,0 +1,946 @@
+<!doctype html><html lang="es"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><script>/* Dentro del portal ERP: toma el tema y la descarga de PDF de la página principal */if(window.parent!==window){document.documentElement.classList.add("embebido");try{var t=window.parent.document.documentElement.getAttribute("data-theme");if(t)document.documentElement.setAttribute("data-theme",t);if(!window.claude&&window.parent.claude)window.claude=window.parent.claude}catch(e){}}</script></head><body>
+<title>Costo Horario de Mantenimiento</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: cabecera blanca con logo Seprocal, filtros y pestañas sobre franja naranja; Resumen y Por equipo debajo. */
+:root {
+  --bg: #f2f2ef;
+  --surface: #ffffff;
+  --ink: #23241f;
+  --ink-2: #55564f;
+  --muted: #676862;
+  --line: #e3e3de;
+  --line-strong: #cbcbc4;
+  --band: #ffffff;
+  --band-ink: #2f302c;
+  --band-ink-2: #666862;
+  --band-ctl: #f6f6f3;
+  --band-ctl-line: #cbcbc4;
+  --brand-1: #f8b820;
+  --brand-2: #f08818;
+  --logo-plate: #ffffff;
+  --accent: #d9730d;
+  --accent-soft: #fdebd3;
+  --tip-bg: #2f302c;
+  --tip-ink: #ffffff;
+  --ppto: #55564f;
+  --prom: #000000;
+  --bad: #c2312f;
+  --good: #1e7b34;
+  --warn-bg: #fff4e2;
+  --warn-line: #f0c27f;
+  --warn-ink: #7a4300;
+  --bar: #e0851a;
+  --bar-bg: #ecebe6;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+  --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s8: #e34948; --s0: #9aa2ad;
+  --font-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-code: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141412; --surface: #1d1d1a; --ink: #ededE8; --ink-2: #bdbdb5; --muted: #9a9a92;
+    --line: #2e2e2a; --line-strong: #403f3a; --band: #1d1d1a; --band-ink: #ededE8; --band-ink-2: #bdbdb5;
+    --band-ctl: #262622; --band-ctl-line: #45443e; --accent: #f5a33a; --accent-soft: #3a2a14; --ppto: #bdbdb5; --prom: #f2f2ee;
+    --tip-bg: #3a3a35; --tip-ink: #ffffff;
+    --bad: #f06b67; --good: #4cc46a; --warn-bg: #33270f; --warn-line: #7a5a1f; --warn-ink: #f3cf8f;
+    --bar: #f5a33a; --bar-bg: #2e2e2a;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767; --s0: #6c7480;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141412; --surface: #1d1d1a; --ink: #ededE8; --ink-2: #bdbdb5; --muted: #9a9a92;
+  --line: #2e2e2a; --line-strong: #403f3a; --band: #1d1d1a; --band-ink: #ededE8; --band-ink-2: #bdbdb5;
+  --band-ctl: #262622; --band-ctl-line: #45443e; --accent: #f5a33a; --accent-soft: #3a2a14; --ppto: #bdbdb5; --prom: #f2f2ee;
+  --tip-bg: #3a3a35; --tip-ink: #ffffff;
+  --bad: #f06b67; --good: #4cc46a; --warn-bg: #33270f; --warn-line: #7a5a1f; --warn-ink: #f3cf8f;
+  --bar: #f5a33a; --bar-bg: #2e2e2a;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767; --s0: #6c7480;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 14px; line-height: 1.45; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band); }
+.wrap { max-width: 1400px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header.band { background: var(--band); color: var(--band-ink); border-bottom: 4px solid transparent; border-image: linear-gradient(90deg, var(--brand-1), var(--brand-2)) 1; }
+.head { padding-block: 18px 0; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.logo { flex: 0 0 auto; background: var(--logo-plate); border-radius: 8px; padding: 4px 6px; line-height: 0; }
+.logo img { height: 64px; width: auto; display: block; }
+.brand-sep { width: 1px; align-self: stretch; background: var(--line-strong); }
+.eyebrow { margin: 0 0 4px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--band-ink-2); }
+h1 { margin: 0; font-size: 26px; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; }
+.filters label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--band-ink-2); }
+.filters select { height: 44px; min-width: 150px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--band-ctl-line); background: var(--band-ctl); color: var(--band-ink); font: inherit; font-size: 14px; }
+.tabs { display: flex; gap: 4px; padding-top: 14px; }
+.tabs button { appearance: none; border: 0; background: none; color: var(--band-ink-2); font: inherit; font-size: 14px; font-weight: 500; padding: 10px 14px 12px; min-height: 44px; cursor: pointer; border-bottom: 3px solid transparent; }
+.tabs button[aria-selected="true"] { color: var(--band-ink); border-bottom-color: var(--accent); }
+.tabs button:hover { color: var(--band-ink); }
+.tabs { align-items: center; }
+.tabs .pdf-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 1px solid var(--band-ctl-line); border-radius: 6px; background: var(--band-ctl); color: var(--band-ink); font-size: 13px; }
+.tabs .pdf-btn:hover { border-color: var(--accent); }
+.tabs .pdf-btn:disabled { opacity: .6; cursor: progress; }
+.pdf-msg { font-size: 12px; color: var(--band-ink-2); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main.wrap { padding-block: 20px 40px; display: flex; flex-direction: column; gap: 20px; }
+.alert { display: flex; gap: 10px; align-items: flex-start; background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink); border-radius: 8px; padding: 12px 16px; }
+.alert svg { flex: 0 0 auto; margin-top: 1px; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.kpi { background: var(--surface); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.kpi .lbl { font-size: 13px; color: var(--muted); }
+.kpi .val { font-size: 28px; font-weight: 600; line-height: 1.15; }
+.kpi .sub { font-size: 13px; color: var(--ink-2); }
+.kpi.flag { box-shadow: inset 0 3px 0 var(--bad); }
+
+.row { display: flex; flex-wrap: wrap; gap: 20px; }
+.card { background: var(--surface); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.card h2 { margin: 0; font-size: 16px; font-weight: 600; text-wrap: balance; }
+.card .note { margin: 0; font-size: 13px; color: var(--muted); }
+.card-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.grow-3 { flex: 3 1 620px; }
+.grow-2 { flex: 2 1 380px; }
+.grow-1 { flex: 1 1 380px; }
+.half { flex: 1 1 0; min-width: min(100%, 380px); }   /* dos tarjetas exactamente a la mitad */
+
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dash { width: 18px; height: 0; border-top: 2px dashed var(--ppto); display: inline-block; }
+.prom { width: 18px; height: 0; border-top: 2px solid var(--prom); display: inline-block; }.solid { width: 18px; height: 0; border-top: 2px solid var(--accent); display: inline-block; }
+.blk { width: 12px; height: 10px; border-radius: 2px; background: var(--bar); display: inline-block; }
+
+.chart { position: relative; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { font-family: var(--font-ui); }
+.tip { position: absolute; pointer-events: none; background: var(--tip-bg); color: var(--tip-ink); font-size: 12px; line-height: 1.4; padding: 8px 10px; border-radius: 6px; white-space: nowrap; z-index: 2; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.tip b { font-weight: 600; }
+
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
+.seg button { appearance: none; border: 0; background: var(--surface); color: var(--ink-2); font: inherit; font-size: 13px; padding: 0 14px; min-height: 36px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line-strong); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 500; font-size: 12px; color: var(--muted); padding: 8px 8px; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+td.r, th.r { text-align: right; }
+tr.total td { font-weight: 600; border-bottom: 0; border-top: 1px solid var(--line-strong); }
+th button.sort { appearance: none; border: 0; background: none; font: inherit; color: inherit; padding: 0; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
+th button.sort[data-on="1"] { color: var(--ink); font-weight: 600; }
+.over { color: var(--bad); font-weight: 500; white-space: nowrap; }
+.under { color: var(--good); font-weight: 500; white-space: nowrap; }
+.mut { color: var(--muted); }.code { font-family: var(--font-code); font-size: 12.5px; }
+.sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 0; }
+
+div.eqs { max-height: 460px; }
+.items, .eqs { max-height: 640px; overflow: auto; border-top: 1px solid var(--line-strong); }
+.items table { min-width: 860px; }
+.eqs table { min-width: 900px; }
+.items thead th, .eqs thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+.items tr.g td { background: var(--bg); font-weight: 600; padding-top: 10px; }
+.items tr.g .meta { font-weight: 400; color: var(--ink-2); margin-left: 10px; }
+.eqs tbody tr { cursor: pointer; }
+.eqs tbody tr:hover td { background: var(--bg); }
+.eqs tbody tr[aria-selected="true"] td { background: var(--accent-soft); }
+.eqs tbody tr[aria-selected="true"] td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.hbar { display: flex; align-items: center; gap: 8px; }
+.hbar b { min-width: 58px; text-align: right; font-weight: 600; }
+.hbar .t { flex: 1; min-width: 60px; height: 8px; border-radius: 4px; background: var(--bar-bg); }
+.hbar .f { height: 8px; border-radius: 4px; background: var(--bar); }
+.hbar .f.ok { background: var(--good); }
+.hbar .f.bad { background: var(--bad); }
+.hbar .v { min-width: 150px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.hbar .v.ok { color: var(--good); font-weight: 600; }
+.hbar .v.bad { color: var(--bad); font-weight: 600; }
+.empty { padding: 28px; text-align: center; color: var(--muted); }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; color: var(--ink-2); }
+.facts b { color: var(--ink); font-weight: 600; }
+footer.wrap { padding-block: 0 32px; font-size: 12px; color: var(--muted); }
+@media (max-width: 520px) { .logo img { height: 48px; } .brand-sep { display: none; } .brand { flex-wrap: wrap; gap: 10px; } h1 { font-size: 21px; } .kpi .val { font-size: 24px; } .filters select { min-width: 0; width: 100%; } .filters label { flex: 1 1 140px; } }
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="head">
+      <div class="brand">
+        <div class="logo"><img src="logo.png" alt="Operaciones Seprocal"></div>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <div style="min-width:0">
+          <p class="eyebrow" id="eyebrow">Costo horario de mantenimiento</p>
+          <h1 id="titulo">Costo horario de mantenimiento</h1>
+        </div>
+      </div>
+      <div class="filters">
+        <label for="f-mes">Mes<select id="f-mes"></select></label>
+        <label for="f-obra">Proyecto<select id="f-obra"></select></label>
+        <label for="f-flota">Flota<select id="f-flota"></select></label>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Vistas">
+      <button role="tab" id="tab-resumen" aria-controls="v-resumen" aria-selected="true">Resumen</button>
+      <button role="tab" id="tab-equipos" aria-controls="v-equipos" aria-selected="false">Por equipo</button>
+      <button type="button" class="pdf-btn" id="btn-pdf" title="Descarga en PDF la pestaña visible con los filtros aplicados">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span id="btn-pdf-txt">Exportar PDF</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="v-resumen" role="tabpanel" aria-labelledby="tab-resumen">
+  <div class="alert" id="alerta" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"></path><path d="M12 10v5"></path><path d="M12 18h.01"></path></svg>
+    <span id="alerta-txt"></span>
+  </div>
+
+  <section class="kpis" id="kpis" aria-label="Indicadores del periodo"></section>
+
+  <section class="card" aria-labelledby="h-curva">
+    <h2 id="h-curva">Curva S · gasto acumulado</h2>
+    <div class="legend"><span><i class="solid"></i>Gasto real acumulado</span><span><i class="dash"></i>PPTO acumulado</span></div>
+    <div class="chart" id="curva"></div>
+    <p class="note" id="curva-nota"></p>
+  </section>
+
+  <div class="row">
+    <section class="card half" aria-labelledby="h-disp">
+      <h2 id="h-disp">Costo horario por equipo según antigüedad</h2>
+      <div class="legend" id="leg-disp"></div>
+      <div class="chart" id="disp"></div>
+      <p class="note">Escala logarítmica. Pasa el cursor sobre un punto para ver el detalle; haz clic para abrirlo en Por equipo.</p>
+    </section>
+    <section class="card half" aria-labelledby="h-tend">
+      <h2 id="h-tend">Tendencia · US$/h real vs PPTO</h2>
+      <div class="legend"><span><i class="solid"></i>Real</span><span><i class="dash"></i>PPTO</span><span><i class="prom"></i>Promedio PPTO</span></div>
+      <div class="chart" id="tend"></div>
+      <p class="note" id="tend-nota"></p>
+    </section>
+  </div>
+
+  <div class="row">
+    <section class="card grow-3" aria-labelledby="h-flota">
+      <h2 id="h-flota">Costo horario por flota</h2>
+      <div class="scroll" id="t-flota"></div>
+    </section>
+    <section class="card grow-2" aria-labelledby="h-grupo">
+      <h2 id="h-grupo">Costo horario por grupo</h2>
+      <div class="scroll" id="t-grupo"></div>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="h-items">
+    <h2 id="h-items">Equipos sobre PPTO y sus repuestos de mayor costo</h2>
+    <p class="note">Por equipo, los 2 productos de mayor costo del mes. Horas entre cambios = lectura diaria del horómetro del componente en el último cambio menos la del cambio anterior; con * es el primer cambio registrado desde 2019 y cuentan las horas acumuladas del equipo con ese horómetro. Si el cambio anterior es de antes de 2026 (historial de salidas), no hay lectura diaria de horómetro y las horas se proyectan: días entre cambios × horas promedio por día calendario del equipo (≈ N h proy.). La barra es el % de la vida útil alcanzada: verde ≥ 85%, ámbar 50–85%, rojo &lt; 50%. El horómetro y la vida útil se pueden fijar en Vida_Util_Componentes.xlsx; pasa el cursor para ver el horómetro usado y de dónde sale la vida útil.</p>
+    <div class="items" id="t-items"></div>
+  </section>
+</main>
+
+<main class="wrap" id="v-equipos" role="tabpanel" aria-labelledby="tab-equipos" hidden>
+  <section class="card" aria-labelledby="h-eqcurva">
+    <h2 id="h-eqcurva">Curva S · gasto acumulado</h2>
+    <div class="legend"><span><i class="solid"></i>Gasto real acumulado</span><span><i class="dash"></i>PPTO acumulado</span></div>
+    <div class="chart" id="eq-curva"></div>
+    <p class="note" id="eq-curva-nota"></p>
+  </section>
+  <section class="card" aria-labelledby="h-eq">
+    <div class="card-head">
+      <h2 id="h-eq">Equipo</h2>
+      <div class="facts" id="eq-facts"></div>
+    </div>
+    <div class="row">
+      <div class="grow-1" style="min-width:0; display:flex; flex-direction:column; gap:10px">
+        <div class="legend"><span><i class="solid"></i>Real US$/h</span><span><i class="dash"></i>PPTO US$/h</span><span><i class="prom"></i>Promedio PPTO</span></div>
+        <div class="chart" id="eq-tend"></div>
+      </div>
+      <div class="grow-1" style="min-width:0; display:flex; flex-direction:column; gap:10px">
+        <div class="legend"><span><i class="blk"></i>Costo real US$</span><span><i class="dash"></i>PPTO US$</span><span><i class="prom"></i>Promedio PPTO</span></div>
+        <div class="chart" id="eq-bar"></div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="h-eqs">
+    <div class="card-head">
+      <h2 id="h-eqs">Costo por equipo</h2>
+      <div class="seg" role="group" aria-label="Periodo">
+        <button id="p-mes" aria-pressed="true">Mes</button>
+        <button id="p-anio" aria-pressed="false">Acumulado del año</button>
+      </div>
+    </div>
+    <p class="note" id="eqs-nota">Haz clic en un equipo para ver su tendencia.</p>
+    <div class="eqs" id="t-eqs"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-eqdv">
+    <h2 id="h-eqdv">10 mayores desvíos</h2>
+    <p class="note" id="eqdv-nota">Equipos con mayor costo sobre su PPTO (US$). Haz clic en un equipo para ver su detalle.</p>
+    <div class="scroll" id="t-eqdv"></div>
+  </section>
+
+  <div class="row">
+    <section class="card" style="flex:1 1 100%" aria-labelledby="h-eqg">
+      <h2 id="h-eqg">Desvío por grupo</h2>
+      <div class="scroll" id="t-eqg"></div>
+    </section>
+    <section class="card" style="flex:1 1 100%" aria-labelledby="h-eqtop">
+      <h2 id="h-eqtop">10 costos más altos</h2>
+      <p class="note">Horas entre cambios = lectura diaria del horómetro del componente en el último cambio menos la del cambio anterior; con * es el primer cambio registrado desde 2019 y cuentan las horas acumuladas del equipo con ese horómetro. Si el cambio anterior es de antes de 2026 (historial de salidas), las horas se proyectan con las horas promedio por día calendario del equipo (≈ N h proy.). Las vidas útiles con fuente «Histórico» salen de los cambios del repuesto en la flota desde 2019 (salidas de almacén, por código o N° de parte). La barra es el % de la vida útil alcanzada: verde ≥ 85%, ámbar 50–85%, rojo &lt; 50%. El horómetro y la vida útil se pueden fijar en Vida_Util_Componentes.xlsx; pasa el cursor para ver el horómetro usado y de dónde sale la vida útil.</p>
+      <div class="scroll" id="t-eqtop"></div>
+    </section>
+  </div>
+</main>
+<footer class="wrap" id="pie"></footer>
+
+<script>
+const D = (() => { const get = f => { const x = new XMLHttpRequest(); x.open("GET", f, false); x.send(); return x.status === 200 ? JSON.parse(x.responseText) : {}; }; return Object.assign(get("datos.json"), get("vida.json")); })();
+// Versión web: el detalle por producto viene compacto (tp/tn) y se expande aquí al formato de la versión completa
+if (D.tp) {
+  const EQL = Object.keys(D.equipos), base = Date.parse(D.f0 + "T00:00:00Z");
+  const iso = n => new Date(base + n * 864e5).toISOString().slice(0, 10);
+  D.it = {}; D.fx = {}; D.prod = {};
+  for (const [cod, nom] of D.tn) D.prod[cod] = nom;
+  for (const [ei, ci, v, f] of D.tp) {
+    const eq = EQL[ei], cod = D.tn[ci][0];
+    for (let j = 0; j < v.length; j += 3) {
+      const m = D.meses[v[j]];
+      ((D.it[m] = D.it[m] || {})[eq] = D.it[m][eq] || []).push([cod, v[j + 1], v[j + 2]]);
+    }
+    (D.fx[eq] = D.fx[eq] || {})[cod] = f.map(iso);
+  }
+  // Top 2 productos del mes por equipo (tabla "Equipos sobre PPTO"), con la misma regla que dashboard_datos.py
+  const horas = {};
+  for (const m of D.meses) for (const r of D.datos[m]) horas[r[0] + "|" + m] = r[2];
+  for (const m of D.meses) {
+    const d = new Date(+m.slice(0, 4), +m.slice(5), 0), fin = m + "-" + String(d.getDate()).padStart(2, "0");
+    for (const r of D.datos[m]) {
+      const its = ((D.it[m] || {})[r[0]] || []).slice().sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 2);
+      r[5] = its.map(([cod, c, q]) => {
+        const fs = (D.fx[r[0]][cod] || []).filter(x => x <= fin), ult = fs[fs.length - 1] || null, prev = fs.length > 1 ? fs[fs.length - 2] : null;
+        const h = prev ? Math.round(D.meses.filter(mm => prev < mm + "-01" && mm + "-01" <= ult).reduce((s, mm) => s + (horas[r[0] + "|" + mm] || 0), 0) * 10) / 10 : null;
+        return [cod, D.prod[cod], c, q, ult, prev, h];
+      });
+    }
+  }
+}
+const OBRAS_EXCLUIDAS = new Set(["LIMA - TALLER"]);
+const G = D.grupos, E = D.equipos, MESES = D.meses;
+const NOMBRE_MES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const CORTO = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Set","Oct","Nov","Dic"];
+const ANIO = new Date().getFullYear();
+// Antigüedad: el año de fabricación cuenta como año 1 (no 0)
+const edadDe = anio => ANIO - anio + 1;
+const SVGNS = "http://www.w3.org/2000/svg";
+const sum = a => a.reduce((x, y) => x + y, 0);
+
+// Colores fijos por flota: las 8 de mayor costo anual; el resto "Otras flotas".
+const costoFlota = {};
+for (const m of MESES) for (const r of D.datos[m]) { const f = E[r[0]][0]; costoFlota[f] = (costoFlota[f] || 0) + sum(r[3]); }
+const FLOTAS = Object.keys(costoFlota).sort((a, b) => costoFlota[b] - costoFlota[a]);
+const SLOT = {}; FLOTAS.forEach((f, i) => { SLOT[f] = i < 8 ? i + 1 : 0; });
+const col = f => `var(--s${SLOT[f] ?? 0})`;
+
+const nf0 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const usd = v => "$" + nf0.format(v);
+const usdh = v => "$" + nf1.format(v);
+const k = v => Math.abs(v) >= 1000 ? "$" + nf1.format(v / 1000) + "k" : usd(v);
+const pct = v => (v >= 0 ? "+" : "−") + nf1.format(Math.abs(v * 100)) + "%";
+const fecha = s => s ? s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4) : "-";
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const nomMes = m => NOMBRE_MES[+m.slice(5) - 1] + " " + m.slice(0, 4);
+const corto = m => CORTO[+m.slice(5) - 1];
+
+function desvio(real, pp) {
+  if (!pp) return '<span class="mut">Sin PPTO</span>';
+  const d = real - pp, cls = d > 0 ? "over" : "under", fl = d > 0 ? "▲" : "▼";
+  return `<span class="${cls}"><span aria-hidden="true">${fl}</span> ${d >= 0 ? "+" : "−"}$${nf1.format(Math.abs(d))} (${pct(d / pp)})</span>`;
+}
+
+// ---------- Estado, filtros y pestañas ----------
+const st = { mes: MESES.length > 1 ? MESES[MESES.length - 2] : MESES[0], obra: "MARSA", flota: "", vista: "resumen", periodo: "mes", eq: "", ord: "c", dir: -1 };
+const VISTAS = ["resumen", "equipos"];
+try { Object.assign(st, JSON.parse(localStorage.getItem("costoHorarioFiltros") || "{}")); } catch (e) {}
+if (!MESES.includes(st.mes)) st.mes = MESES[MESES.length - 1];
+if (VISTAS.includes(location.hash.slice(1))) st.vista = location.hash.slice(1);
+const $ = id => document.getElementById(id);
+const guardar = () => { try { localStorage.setItem("costoHorarioFiltros", JSON.stringify(st)); } catch (e) {} };
+const mesesHasta = () => MESES.slice(0, MESES.indexOf(st.mes) + 1);
+
+function opciones(sel, items, valor) {
+  sel.innerHTML = items.map(([v, t]) => `<option value="${esc(v)}"${v === valor ? " selected" : ""}>${esc(t)}</option>`).join("");
+}
+function llenarFiltros() {
+  opciones($("f-mes"), MESES.map((m, i) => [m, nomMes(m) + (i === MESES.length - 1 ? " (en curso)" : "")]), st.mes);
+  const obras = [...new Set(D.datos[st.mes].map(r => r[1]).filter(o => o && !OBRAS_EXCLUIDAS.has(o)))].sort();
+  if (st.obra && !obras.includes(st.obra)) st.obra = "";
+  opciones($("f-obra"), [["", "Todos"], ...obras.map(o => [o, o])], st.obra);
+  const flotas = [...new Set(D.datos[st.mes].filter(r => r[1] && !OBRAS_EXCLUIDAS.has(r[1]) && (!st.obra || r[1] === st.obra)).map(r => E[r[0]][0]))].sort();
+  if (st.flota && !flotas.includes(st.flota)) st.flota = "";
+  opciones($("f-flota"), [["", "Todas"], ...flotas.map(f => [f, f])], st.flota);
+}
+for (const id of ["f-mes", "f-obra", "f-flota"]) $(id).addEventListener("change", e => { st[id.slice(2)] = e.target.value; guardar(); render(); });
+function verPestana(v) {
+  st.vista = v; guardar();
+  for (const t of VISTAS) { $("tab-" + t).setAttribute("aria-selected", String(t === v)); $("v-" + t).hidden = t !== v; }
+  if (location.hash !== "#" + v) history.replaceState(null, "", "#" + v);
+  render();
+}
+$("tab-resumen").addEventListener("click", () => verPestana("resumen"));
+$("tab-equipos").addEventListener("click", () => verPestana("equipos"));
+window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (VISTAS.includes(v)) verPestana(v); });
+for (const [id, p] of [["p-mes", "mes"], ["p-anio", "anio"]]) $(id).addEventListener("click", () => { st.periodo = p; guardar(); render(); });
+
+const filas = mes => D.datos[mes].filter(r => r[1] && !OBRAS_EXCLUIDAS.has(r[1]) && (!st.obra || r[1] === st.obra) && (!st.flota || E[r[0]][0] === st.flota));
+
+// ---------- Render general ----------
+function render() {
+  llenarFiltros();
+  for (const t of VISTAS) { $("tab-" + t).setAttribute("aria-selected", String(t === st.vista)); $("v-" + t).hidden = t !== st.vista; }
+  const R = filas(st.mes);
+  const lugar = (st.obra || "Todos los proyectos") + (st.flota ? " · " + st.flota : "");
+  const C = sum(R.map(r => sum(r[3]))), P = sum(R.map(r => sum(r[4]))), H = sum(R.map(r => r[2]));
+  const real = H ? C / H : 0, pp = H ? P / H : 0;
+  $("eyebrow").textContent = "Costo horario de mantenimiento · " + nomMes(st.mes);
+  $("titulo").textContent = lugar + (pp ? ` · ${usdh(real)}/h vs PPTO ${usdh(pp)}/h` : "");
+  if (st.vista === "resumen") resumen(R, C, P, H, real, pp); else equipos();
+  $("pie").textContent = `Fuente: ERP SIG (Resumen de Salidas, Sábana de Órdenes de Compra, Horómetros por Equipo, Master de Equipos) y PPTO.xlsx · Datos generados el ${D.generado} · Costo en US$ (soles ÷ ${D.tc}), solo labores de mantenimiento · Servicios = códigos OSE/SME con N° y fecha de ingreso, en el mes de ingreso, sin centros de costo OPEX · Horas: Jumbos = percusión + 30% diésel; Bolters = eléctrico + 30% diésel; resto = diésel · Sin el proyecto LIMA - TALLER.`;
+}
+
+function resumen(R, C, P, H, real, pp) {
+  const dias = new Date(+st.mes.slice(0, 4), +st.mes.slice(5), 0).getDate(), maxH = dias * 24;
+  const raros = R.filter(r => r[2] > maxH).sort((a, b) => b[2] - a[2]);
+  $("alerta").hidden = !raros.length;
+  if (raros.length) $("alerta-txt").innerHTML = `<strong>Revisar horómetros:</strong> ${raros.slice(0, 4).map(r => `${esc(r[0])} reporta ${nf0.format(r[2])} h`).join(", ")}${raros.length > 4 ? ` y ${raros.length - 4} más` : ""}. El máximo físico del mes es ${nf0.format(maxH)} h por equipo, así que su costo horario sale subestimado.`;
+
+  const conPP = R.filter(r => sum(r[4]) > 0 && r[2] > 0);
+  const sobre = conPP.filter(r => sum(r[3]) > sum(r[4]));
+  const dv = C - P;
+  $("kpis").innerHTML = [
+    ["Costo de mantenimiento", usd(C), "PPTO " + usd(P), false],
+    ["Horas trabajadas", nf0.format(H) + " h", R.filter(r => r[2] > 0).length + " equipos con horas", false],
+    ["Costo horario real", usdh(real) + "/h", "PPTO " + usdh(pp) + "/h", false],
+    ["Desvío vs PPTO", (dv >= 0 ? "+" : "−") + k(Math.abs(dv)), P ? `<span class="${dv > 0 ? "over" : "under"}"><span aria-hidden="true">${dv > 0 ? "▲" : "▼"}</span> ${pct(dv / P)}</span>` : "Sin PPTO", dv > 0 && P > 0],
+    ["Equipos sobre PPTO", `${sobre.length} de ${conPP.length}`, "con PPTO y horas en el mes", false],
+  ].map(([l, v, s, f]) => `<div class="kpi${f ? " flag" : ""}"><span class="lbl">${l}</span><span class="val">${v}</span><span class="sub">${s}</span></div>`).join("");
+
+  dispersion(R);
+  const serie = mesesHasta().map(m => {
+    const Rm = filas(m), h = sum(Rm.map(r => r[2]));
+    return { m, real: h ? sum(Rm.map(r => sum(r[3]))) / h : null, pp: h ? sum(Rm.map(r => sum(r[4]))) / h : null };
+  });
+  lineChart($("tend"), serie, "Costo horario real y presupuestado por mes", i => { st.mes = serie[i].m; guardar(); render(); });
+  $("h-tend").textContent = `Tendencia ${corto(MESES[0])}–${corto(st.mes)} · US$/h real vs PPTO`;
+  $("tend-nota").textContent = "Haz clic en un mes para verlo en todo el tablero." + (st.mes === MESES[MESES.length - 1] ? ` ${NOMBRE_MES[+st.mes.slice(5) - 1]} está en curso: tiene pocas horas y el PPTO es del mes completo.` : "");
+  curvaS($("curva"), $("curva-nota"), $("h-curva"), null);
+  tablaFlota(R, C, H, P);
+  tablaGrupo(R, H);
+  tablaItems(R);
+}
+
+// ---------- Utilidades de gráficos ----------
+function el(tag, attrs, parent) { const n = document.createElementNS(SVGNS, tag); for (const a in attrs) n.setAttribute(a, attrs[a]); if (parent) parent.appendChild(n); return n; }
+function tip(box, html, x, y) {
+  let t = box.querySelector(".tip"); if (!t) { t = document.createElement("div"); t.className = "tip"; box.appendChild(t); }
+  t.innerHTML = html; t.hidden = false;
+  const bw = box.clientWidth, tw = t.offsetWidth;
+  t.style.left = Math.max(0, Math.min(bw - tw, x + 12)) + "px"; t.style.top = Math.max(0, y - t.offsetHeight - 10) + "px";
+}
+function untip(box) { const t = box.querySelector(".tip"); if (t) t.hidden = true; }
+function escalaY(vmax) {
+  const paso = [0.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000, 100000, 200000, 250000, 500000, 1000000, 2000000, 2500000, 5000000].find(s => vmax / s <= 5) || 5000000;
+  return { paso, top: Math.max(paso, Math.ceil(vmax / paso) * paso) };
+}
+const fmtEje = v => "$" + (v >= 10000 ? nf0.format(v / 1000) + "k" : nf0.format(v));
+
+// Línea mensual: real (sólida) vs PPTO (punteada), del primer mes al mes del filtro.
+function lineChart(box, serie, aria, onPick) {
+  box.innerHTML = "";
+  const vals = serie.flatMap(s => [s.real, s.pp]).filter(v => v != null);
+  if (!vals.length) { box.innerHTML = '<div class="empty">Sin horas registradas en el periodo.</div>'; return; }
+  const n = serie.length, W = 520, H = 270, L = 54, Rm = 62, T = 14, B = 30, PW = W - L - Rm, PH = H - T - B;
+  const { paso, top } = escalaY(Math.max(...vals) * 1.08 || 1);
+  const step = n > 1 ? PW / (n - 1) : PW;
+  const X = i => n === 1 ? L + PW / 2 : L + i * step, Y = v => T + (1 - v / top) * PH;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": aria }, box);
+  const iSel = n - 1;
+  el("rect", { x: X(iSel) - Math.min(step, 60) / 2, y: T, width: Math.min(step, 60), height: PH, fill: "var(--bg)" }, svg);
+  for (let v = 0; v <= top + 1e-9; v += paso) {
+    el("line", { x1: L, x2: W - Rm, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--line-strong)" : "var(--line)" }, svg);
+    el("text", { x: L - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11.5, fill: "var(--muted)" }, svg).textContent = fmtEje(v);
+  }
+  serie.forEach((s, i) => el("text", { x: X(i), y: H - 8, "text-anchor": "middle", "font-size": 11.5, fill: i === iSel ? "var(--ink)" : "var(--muted)", "font-weight": i === iSel ? 600 : 400 }, svg).textContent = corto(s.m));
+  const linea = (key, attrs) => {
+    let d = "", pen = false;
+    serie.forEach((s, i) => { if (s[key] == null) { pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + "," + Y(s[key]).toFixed(1); pen = true; });
+    if (d) el("path", Object.assign({ d, fill: "none", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, attrs), svg);
+  };
+  linea("pp", { stroke: "var(--ppto)", "stroke-dasharray": "5 4" });
+  // Línea adicional: promedio del PPTO = suma del PPTO de los meses ÷ número de meses (Ene → mes elegido)
+  const pps = serie.map(s => s.pp).filter(v => v != null), prom = pps.length ? sum(pps) / pps.length : null;
+  if (prom != null) el("line", { x1: L, x2: W - Rm, y1: Y(prom), y2: Y(prom), stroke: "var(--prom)", "stroke-width": 1.5 }, svg);
+  linea("real", { stroke: "var(--accent)" });
+  serie.forEach((s, i) => { if (s.real != null) el("circle", { cx: X(i), cy: Y(s.real), r: i === iSel ? 5 : 3.5, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 1.5 }, svg); });
+  if (prom != null) el("text", { x: L + 4, y: Y(prom) - 6, "font-size": 11, "font-weight": 600, fill: "var(--prom)", stroke: "var(--surface)", "stroke-width": 4, "paint-order": "stroke" }, svg).textContent = `Prom. ${usdh(prom)}/h`;
+  const ult = serie[iSel];
+  if (ult.real != null || ult.pp != null) {
+    let yr = ult.real != null ? Y(ult.real) : null, yp = ult.pp != null ? Y(ult.pp) : null;
+    if (yr != null && yp != null && Math.abs(yr - yp) < 14) { if (yr < yp) { yr -= 7; yp += 7; } else { yr += 7; yp -= 7; } }
+    if (yr != null) el("text", { x: X(iSel) + 9, y: yr + 4, "font-size": 12, "font-weight": 600, fill: "var(--ink)" }, svg).textContent = usdh(ult.real);
+    if (yp != null) el("text", { x: X(iSel) + 9, y: yp + 4, "font-size": 12, fill: "var(--ink-2)" }, svg).textContent = usdh(ult.pp);
+  }
+  const cross = el("line", { y1: T, y2: T + PH, stroke: "var(--line-strong)", "stroke-width": 1, visibility: "hidden" }, svg);
+  const hit = el("rect", { x: L - 12, y: T, width: PW + 24, height: PH, fill: "transparent", style: onPick ? "cursor:pointer" : "" }, svg);
+  const idx = ev => { const r = svg.getBoundingClientRect(), s = r.width / W, x = (ev.clientX - r.left) / s; return [n === 1 ? 0 : Math.max(0, Math.min(n - 1, Math.round((x - L) / step))), s]; };
+  hit.addEventListener("mousemove", ev => {
+    const [i, s] = idx(ev), d = serie[i];
+    cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
+    tip(box, `<b>${nomMes(d.m)}</b><br>Real ${d.real == null ? "-" : usdh(d.real) + "/h"}<br>PPTO ${d.pp == null ? "-" : usdh(d.pp) + "/h"}`, X(i) * s, (d.real != null ? Y(d.real) : T + PH / 2) * s);
+  });
+  hit.addEventListener("mouseleave", () => { cross.setAttribute("visibility", "hidden"); untip(box); });
+  if (onPick) hit.addEventListener("click", ev => onPick(idx(ev)[0]));
+}
+
+// Curva S: gasto real acumulado (Ene → mes elegido) vs PPTO acumulado (Ene → Dic). eq = null usa los filtros.
+function curvaS(box, nota, h2, eq) {
+  box.innerHTML = "";
+  const anio = st.mes.slice(0, 4);
+  const M12 = Array.from({ length: 12 }, (_, i) => `${anio}-${String(i + 1).padStart(2, "0")}`);
+  const iSel = M12.indexOf(st.mes);
+  const ok = r => eq ? r[0] === eq
+    : r[1] && !OBRAS_EXCLUIDAS.has(r[1]) && (!st.obra || r[1] === st.obra) && (!st.flota || (E[r[0]] && E[r[0]][0] === st.flota));
+  let cc = 0, cp = 0;
+  const serie = M12.map((m, i) => {
+    let c = 0, p = 0;
+    if (D.datos[m]) { const R = D.datos[m].filter(ok); c = sum(R.map(r => sum(r[3]))); p = sum(R.map(r => sum(r[4]))); }
+    else if (D.pf && D.pf[m]) p = sum(D.pf[m].filter(ok).map(r => r[2]));
+    const hasta = i <= iSel;
+    cp += p; if (hasta) cc += c;
+    return { m, c: hasta ? cc : null, p: cp, cm: hasta ? c : null, pm: p };
+  });
+  h2.textContent = `Curva S ${anio}${eq ? " · " + eq : ""} · gasto acumulado`;
+  const sel = serie[iSel], fin = serie[11].p;
+  if (!(fin > 0) && !(sel.c > 0)) { box.innerHTML = '<div class="empty">Sin costo ni PPTO en el año.</div>'; nota.textContent = ""; return null; }
+  nota.textContent = `Real de enero a ${NOMBRE_MES[iSel].toLowerCase()}; PPTO de enero a diciembre. Pasa el cursor por un mes para ver el detalle.`;
+
+  const W = 1000, H = 300, L = 64, Rm = 90, T = 16, B = 30, PW = W - L - Rm, PH = H - T - B;
+  const { paso, top } = escalaY(Math.max(fin, sel.c) * 1.08 || 1);
+  const step = PW / 11, X = i => L + i * step, Y = v => T + (1 - v / top) * PH;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Curva S ${anio}: gasto real acumulado ${usd(sel.c)} vs PPTO acumulado ${usd(sel.p)} a ${NOMBRE_MES[iSel]}` }, box);
+  el("rect", { x: X(iSel) - Math.min(step, 60) / 2, y: T, width: Math.min(step, 60), height: PH, fill: "var(--bg)" }, svg);
+  for (let v = 0; v <= top + 1e-9; v += paso) {
+    el("line", { x1: L, x2: W - Rm, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--line-strong)" : "var(--line)" }, svg);
+    el("text", { x: L - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11.5, fill: "var(--muted)" }, svg).textContent = fmtEje(v);
+  }
+  serie.forEach((s, i) => el("text", { x: X(i), y: H - 8, "text-anchor": "middle", "font-size": 11.5, fill: i === iSel ? "var(--ink)" : "var(--muted)", "font-weight": i === iSel ? 600 : 400 }, svg).textContent = corto(s.m));
+  const camino = key => serie.reduce((d, s, i) => s[key] == null ? d : d + (d ? "L" : "M") + X(i).toFixed(1) + "," + Y(s[key]).toFixed(1), "");
+  el("path", { d: camino("p"), fill: "none", stroke: "var(--ppto)", "stroke-width": 2, "stroke-dasharray": "5 4", "stroke-linejoin": "round" }, svg);
+  el("path", { d: camino("c"), fill: "none", stroke: "var(--accent)", "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+  serie.forEach((s, i) => { if (s.c != null) el("circle", { cx: X(i), cy: Y(s.c), r: i === iSel ? 5 : 3.5, fill: "var(--accent)", stroke: "var(--surface)", "stroke-width": 1.5 }, svg); });
+  // Etiquetas: real al mes elegido y PPTO del año en diciembre
+  let yr = Y(sel.c), yp = Y(fin);
+  if (iSel === 11 && Math.abs(yr - yp) < 14) { if (yr < yp) { yr -= 7; yp += 7; } else { yr += 7; yp -= 7; } }
+  el("text", { x: X(iSel) + 9, y: yr + (iSel === 11 ? 4 : -6), "font-size": 12, "font-weight": 600, fill: "var(--ink)", stroke: "var(--surface)", "stroke-width": 4, "paint-order": "stroke" }, svg).textContent = k(sel.c);
+  el("text", { x: X(11) + 9, y: yp + 4, "font-size": 12, fill: "var(--ink-2)", stroke: "var(--surface)", "stroke-width": 4, "paint-order": "stroke" }, svg).textContent = k(fin);
+  const cross = el("line", { y1: T, y2: T + PH, stroke: "var(--line-strong)", "stroke-width": 1, visibility: "hidden" }, svg);
+  const hit = el("rect", { x: L - 12, y: T, width: PW + 24, height: PH, fill: "transparent" }, svg);
+  hit.addEventListener("mousemove", ev => {
+    const r = svg.getBoundingClientRect(), s = r.width / W, i = Math.max(0, Math.min(11, Math.round(((ev.clientX - r.left) / s - L) / step))), d = serie[i];
+    cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
+    const dif = d.c != null ? d.c - d.p : null;
+    tip(box, `<b>${nomMes(d.m)}</b>` +
+      (d.c != null ? `<br>Real acumulado ${usd(d.c)} <span class="mut">(mes ${usd(d.cm)})</span>` : "") +
+      `<br>PPTO acumulado ${usd(d.p)} <span class="mut">(mes ${usd(d.pm)})</span>` +
+      (dif != null && d.p ? `<br>Diferencia ${dif >= 0 ? "+" : "−"}${usd(Math.abs(dif))} (${pct(dif / d.p)})` : ""),
+      X(i) * s, Y(Math.max(d.c || 0, d.p)) * s);
+  });
+  hit.addEventListener("mouseleave", () => { cross.setAttribute("visibility", "hidden"); untip(box); });
+  return { real: sel.c, ppto: sel.p, anual: fin, meses: iSel + 1, mes: st.mes };
+}
+
+
+// Barras mensuales: costo real (barra) con el PPTO del mes como marca punteada.
+function barChart(box, serie, aria) {
+  box.innerHTML = "";
+  const vals = serie.flatMap(s => [s.c, s.p]);
+  if (!vals.some(v => v > 0)) { box.innerHTML = '<div class="empty">Sin costo ni PPTO en el periodo.</div>'; return; }
+  const n = serie.length, W = 520, H = 270, L = 58, Rm = 14, T = 22, B = 30, PW = W - L - Rm, PH = H - T - B;
+  const { paso, top } = escalaY(Math.max(...vals) * 1.1);
+  const slot = PW / n, bw = Math.max(6, Math.min(34, slot * 0.56));
+  const X = i => L + slot * i + slot / 2, Y = v => T + (1 - v / top) * PH;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": aria }, box);
+  for (let v = 0; v <= top + 1e-9; v += paso) {
+    el("line", { x1: L, x2: W - Rm, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--line-strong)" : "var(--line)" }, svg);
+    el("text", { x: L - 8, y: Y(v) + 4, "text-anchor": "end", "font-size": 11.5, fill: "var(--muted)" }, svg).textContent = fmtEje(v);
+  }
+  serie.forEach((s, i) => {
+    const last = i === n - 1;
+    el("text", { x: X(i), y: H - 8, "text-anchor": "middle", "font-size": 11.5, fill: last ? "var(--ink)" : "var(--muted)", "font-weight": last ? 600 : 400 }, svg).textContent = corto(s.m);
+    const g = el("g", { tabindex: 0, role: "img", "aria-label": `${nomMes(s.m)}: costo ${usd(s.c)}, PPTO ${usd(s.p)}` }, svg);
+    if (s.c > 0) {
+      const h = Math.max(1, Y(0) - Y(s.c)), r = Math.min(4, bw / 2, h);
+      const x0 = X(i) - bw / 2, y0 = Y(s.c), yb = Y(0);
+      el("path", { d: `M${x0},${yb} V${y0 + r} Q${x0},${y0} ${x0 + r},${y0} H${x0 + bw - r} Q${x0 + bw},${y0} ${x0 + bw},${y0 + r} V${yb} Z`, fill: "var(--bar)", opacity: last ? 1 : 0.75 }, g);
+    }
+    if (s.p > 0) el("line", { x1: X(i) - bw / 2 - 4, x2: X(i) + bw / 2 + 4, y1: Y(s.p), y2: Y(s.p), stroke: "var(--ppto)", "stroke-width": 2, "stroke-dasharray": "4 3" }, g);
+    if (last && s.c > 0) el("text", { x: X(i), y: Y(s.c) - 7, "text-anchor": "middle", "font-size": 11.5, "font-weight": 600, fill: "var(--ink)" }, svg).textContent = k(s.c);
+    el("rect", { x: X(i) - slot / 2, y: T, width: slot, height: PH, fill: "transparent" }, g);
+    const show = () => { const s2 = svg.getBoundingClientRect().width / W; tip(box, `<b>${nomMes(s.m)}</b><br>Costo ${usd(s.c)}<br>PPTO ${usd(s.p)}${s.h ? `<br>${nf0.format(s.h)} h` : ""}`, X(i) * s2, Y(Math.max(s.c, s.p)) * s2); };
+    g.addEventListener("mouseenter", show); g.addEventListener("focus", show);
+    g.addEventListener("mouseleave", () => untip(box)); g.addEventListener("blur", () => untip(box));
+  });
+  // Línea adicional: promedio del PPTO = suma del PPTO de los meses ÷ número de meses (Ene → mes elegido)
+  const prom = sum(serie.map(s => s.p || 0)) / n;
+  if (prom > 0) {
+    el("line", { x1: L, x2: W - Rm, y1: Y(prom), y2: Y(prom), stroke: "var(--prom)", "stroke-width": 1.5, "pointer-events": "none" }, svg);
+    el("text", { x: L + 4, y: Y(prom) - 5, "font-size": 11, "font-weight": 600, fill: "var(--prom)", stroke: "var(--surface)", "stroke-width": 3, "paint-order": "stroke", "pointer-events": "none" }, svg).textContent = `Prom. ${k(prom)}`;
+  }
+}
+
+// ---------- Dispersión costo/h vs antigüedad ----------
+function dispersion(R) {
+  const box = $("disp"); box.innerHTML = "";
+  const pts = R.filter(r => r[2] > 0 && sum(r[3]) > 0 && E[r[0]][1]).map(r => ({
+    eq: r[0], fl: E[r[0]][0], x: edadDe(E[r[0]][1]), y: sum(r[3]) / r[2], pp: sum(r[4]) / r[2], h: r[2], c: sum(r[3])
+  }));
+  const fls = [...new Set(pts.map(p => p.fl))].sort((a, b) => (SLOT[a] || 99) - (SLOT[b] || 99));
+  $("leg-disp").innerHTML = fls.filter(f => SLOT[f]).map(f => `<span><i class="dot" style="background:${col(f)}"></i>${esc(f)}</span>`).join("") + (fls.some(f => !SLOT[f]) ? `<span><i class="dot" style="background:var(--s0)"></i>Otras flotas</span>` : "");
+  if (!pts.length) { box.innerHTML = '<div class="empty">Sin equipos con costo y horas en la selección.</div>'; return; }
+  const W = 620, H = 380, L = 62, Rm = 20, T = 12, B = 46, PW = W - L - Rm, PH = H - T - B;   // misma escala que Tendencia (media fila)
+  const ly = pts.map(p => Math.log10(p.y));
+  let lmin = Math.min(...ly) - 0.12, lmax = Math.max(...ly) + 0.12;
+  if (lmax - lmin < 1) { const m = (lmax + lmin) / 2; lmin = m - 0.5; lmax = m + 0.5; }
+  const maxX = Math.max(...pts.map(p => p.x)), xTop = Math.max(5, maxX + 1);
+  const paso = xTop <= 12 ? 1 : xTop <= 24 ? 2 : 5;
+  const X = v => L + (v - 0.5) / xTop * PW, Y = v => T + (lmax - Math.log10(v)) / (lmax - lmin) * PH;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Costo horario por equipo frente a su antigüedad, ${pts.length} equipos` }, box);
+  for (let v = paso === 1 ? 1 : paso; v <= xTop; v += paso) {
+    if ((v / paso) % 2 === 1) el("rect", { x: X(v - paso / 2), y: T, width: PW / xTop * paso, height: PH, fill: "var(--bg)", opacity: .55 }, svg);
+    el("text", { x: X(v), y: H - B + 20, "text-anchor": "middle", "font-size": 12, fill: "var(--muted)" }, svg).textContent = v + (v === 1 ? " año" : " años");
+  }
+  for (let e = Math.floor(lmin); e <= Math.ceil(lmax); e++) for (const m of [1, 2, 5]) {
+    const v = m * 10 ** e, lv = Math.log10(v); if (lv < lmin || lv > lmax) continue;
+    const y = Y(v);
+    el("line", { x1: L, x2: W - Rm, y1: y, y2: y, stroke: m === 1 ? "var(--line-strong)" : "var(--line)", "stroke-width": 1 }, svg);
+    el("text", { x: L - 8, y: y + 4, "text-anchor": "end", "font-size": 12, fill: "var(--muted)" }, svg).textContent = "$" + (v < 1 ? v.toFixed(1) : nf0.format(v));
+  }
+  el("text", { x: L + PW / 2, y: H - 6, "text-anchor": "middle", "font-size": 12, "font-weight": 600, fill: "var(--ink-2)" }, svg).textContent = "Antigüedad (años)";
+  el("text", { x: 14, y: T + PH / 2, "text-anchor": "middle", "font-size": 12, "font-weight": 600, fill: "var(--ink-2)", transform: `rotate(-90 14 ${T + PH / 2})` }, svg).textContent = "US$ por hora";
+  const porX = {};
+  pts.sort((a, b) => a.y - b.y).forEach(p => { (porX[p.x] = porX[p.x] || []).push(p); });
+  for (const g of Object.values(porX)) g.forEach((p, i) => { p.cx = X(p.x) + ((i % 3) - 1) * 9; p.cy = Y(p.y); });
+  const cajas = pts.map(p => [p.cx - 6, p.cy - 6, p.cx + 6, p.cy + 6]);
+  const choca = b => cajas.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);
+  const gl = el("g", {}, svg);
+  for (const p of [...pts].sort((a, b) => b.y - a.y)) {
+    const w = p.eq.length * 6.9 + 4;
+    for (const dy of [0, -13, 13, -26, 26]) {
+      const x0 = p.cx + 9, y0 = p.cy + dy, b = [x0, y0 - 9, x0 + w, y0 + 5];
+      if (b[2] > W - 2 || b[1] < T - 2 || b[3] > T + PH + 2 || choca(b)) continue;
+      cajas.push(b);
+      if (dy) el("line", { x1: p.cx + 5, y1: p.cy, x2: x0 - 1, y2: y0 - 3, stroke: col(p.fl), "stroke-width": 1, opacity: .7 }, gl);
+      el("text", { x: x0 + 2, y: y0 + 1, "font-size": 11.5, fill: "var(--ink-2)", "font-family": "var(--font-code)" }, gl).textContent = p.eq;
+      break;
+    }
+  }
+  for (const p of pts) {
+    const g = el("g", { tabindex: 0, role: "button", style: "cursor:pointer", "aria-label": `${p.eq}, ${p.fl}, ${usdh(p.y)} por hora, ${p.x} años. Abrir en Por equipo` }, svg);
+    el("circle", { cx: p.cx, cy: p.cy, r: 5.5, fill: col(p.fl), stroke: "var(--surface)", "stroke-width": 2 }, g);
+    el("circle", { cx: p.cx, cy: p.cy, r: 13, fill: "transparent" }, g);
+    const show = () => { const s = svg.getBoundingClientRect().width / W; tip(box, `<b>${esc(p.eq)}</b> · ${esc(p.fl)}<br>Real ${usdh(p.y)}/h${p.pp ? ` · PPTO ${usdh(p.pp)}/h` : ""}<br>${usd(p.c)} en ${nf0.format(p.h)} h · ${p.x} años`, p.cx * s, p.cy * s); };
+    const abrir = () => { st.eq = p.eq; untip(box); verPestana("equipos"); window.scrollTo({ top: 0 }); };
+    g.addEventListener("mouseenter", show); g.addEventListener("focus", show);
+    g.addEventListener("mouseleave", () => untip(box)); g.addEventListener("blur", () => untip(box));
+    g.addEventListener("click", abrir); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
+  }
+}
+
+// ---------- Tablas del resumen ----------
+function tablaFlota(R, C, H, P) {
+  const by = {};
+  for (const r of R) { const f = E[r[0]][0], o = by[f] = by[f] || { c: 0, h: 0, p: 0 }; o.c += sum(r[3]); o.h += r[2]; o.p += sum(r[4]); }
+  const rows = Object.entries(by).sort((a, b) => (b[1].c - b[1].p) - (a[1].c - a[1].p));
+  if (!rows.length) { $("t-flota").innerHTML = '<div class="empty">Sin datos para la selección.</div>'; return; }
+  const fila = (n, o, tot) => {
+    const re = o.h ? o.c / o.h : 0, pp = o.h ? o.p / o.h : 0;
+    return `<tr${tot ? ' class="total"' : ""}><td>${tot ? "" : `<i class="sw" style="background:${col(n)}"></i>`}${esc(n)}</td><td class="r">${usd(o.c)}</td><td class="r">${nf0.format(o.h)}</td><td class="r">${usdh(re)}</td><td class="r">${o.p ? usdh(pp) : "-"}</td><td>${o.h ? desvio(re, pp) : '<span class="mut">Sin horas</span>'}</td></tr>`;
+  };
+  $("t-flota").innerHTML = `<table style="min-width:600px"><thead><tr><th>Flota</th><th class="r">Costo</th><th class="r">Horas</th><th class="r">$/h real</th><th class="r">$/h PPTO</th><th>Variación</th></tr></thead><tbody>${rows.map(([n, o]) => fila(n, o)).join("")}${fila("Total", { c: C, h: H, p: P }, true)}</tbody></table>`;
+}
+const NOMG = { FILTROS: "Filtros", LUBRICANTES: "Lubricantes", MANGUERAS: "Mangueras", NEUMATICOS: "Neumáticos", REPUESTOS: "Repuestos", CONSUMIBLES: "Consumibles", SERVICIOS: "Servicios" };
+function tablaGrupo(R, H) {
+  const rows = G.map((g, i) => ({ g, c: sum(R.map(r => r[3][i])), p: sum(R.map(r => r[4][i])) })).filter(o => o.c || o.p).sort((a, b) => b.c - a.c);
+  if (!rows.length || !H) { $("t-grupo").innerHTML = '<div class="empty">Sin datos para la selección.</div>'; return; }
+  const C = sum(rows.map(o => o.c)), P = sum(rows.map(o => o.p));
+  $("t-grupo").innerHTML = `<table style="min-width:420px"><thead><tr><th>Grupo</th><th class="r">$/h real</th><th class="r">$/h PPTO</th><th class="r">% del costo</th><th>Variación</th></tr></thead><tbody>${rows.map(o => `<tr><td>${esc(NOMG[o.g] || o.g)}</td><td class="r">${usdh(o.c / H)}</td><td class="r">${o.p ? usdh(o.p / H) : "-"}</td><td class="r">${C ? nf0.format(o.c / C * 100) + "%" : "-"}</td><td>${desvio(o.c / H, o.p / H)}</td></tr>`).join("")}<tr class="total"><td>Total</td><td class="r">${usdh(C / H)}</td><td class="r">${usdh(P / H)}</td><td class="r">100%</td><td>${desvio(C / H, P / H)}</td></tr></tbody></table>`;
+}
+// Celda "Horas entre cambios". Cada componente usa un horómetro (D.vida[eq][cod][1]: D, P1, P2, E1, E2, DIAS, MESES):
+// el elegido en Vida_Util_Componentes.xlsx; si no, el de su vida útil en la Estrategia/Opex; si no, Diésel.
+// Horas entre cambios = lectura diaria de ese horómetro en el último cambio − lectura en el cambio anterior
+// (HOROMETROS CHAMACO). Primer cambio registrado = lectura acumulada a esa fecha (marcada con *).
+// Barra = % de la vida útil consumida (roja si pasa de 100%). La fuente y el horómetro se ven al pasar el cursor.
+const METRO = { D: "diésel", P1: "percusión 1", P2: "percusión 2", E1: "eléctrico 1", E2: "eléctrico 2", DIAS: "días", MESES: "meses" };
+// Datos en vida.json (formato compacto): vida[eq][cod] = [vida|null, metro, índice fuente, índice detalle] en vt;
+// lecm[eq][metro][días desde vf0] = lectura. Sin entrada en vida = sin vida útil y horómetro Diésel.
+const diaV = f => Math.round((new Date(f.slice(0, 10)) - new Date(D.vf0 || "2026-01-01")) / 864e5);
+function celdaHoras(eq, cod, ult, prev) {
+  const vu = D.vida && D.vida[eq] ? D.vida[eq][cod] : null, vt = D.vt || [];
+  const m = vu ? vu[1] : "D", cal = m === "DIAS" || m === "MESES", uni = m === "DIAS" ? "d" : m === "MESES" ? "meses" : "h";
+  const L = (D.lecm && D.lecm[eq] && D.lecm[eq][m]) || {}, lu = ult ? L[diaV(ult)] : null, lp = prev ? L[diaV(prev)] : null;
+  let h = null, acum = false, aviso = "";
+  if (prev && ult) {
+    if (cal) { const d = (new Date(ult.slice(0, 10)) - new Date(prev.slice(0, 10))) / 864e5; h = m === "DIAS" ? d : d / 30.44; }
+    else if (lu != null && lp != null) { h = lu - lp; if (h < 0) { aviso = "revisar horómetro"; h = null; } }
+    else aviso = "sin lectura de horómetro";
+  } else if (ult && !cal && lu != null) { h = lu; acum = true; }
+  const fte = vu ? vt[vu[2]] : "", det = vu ? vt[vu[3]] : "";
+  const tit = esc(`Horómetro ${METRO[m]}` + (vu && vu[0] != null ? ` · Vida útil: ${fte}${det ? " (" + det + ")" : ""}` : ""));
+  // Cambio anterior que viene del historial (2019–2025): no hay lecturas diarias de horómetro de esa fecha,
+  // así que se muestran los días entre ambos cambios.
+  // Si el equipo tiene horas promedio por día (D.hd), se proyectan: días × horas/día calendario ("≈ N h").
+  let proy = false, tProy = "";
+  if (h == null && prev && ult && !cal && lp == null && prev.slice(0, 10) < (D.vf0 || "2026-01-01")) {
+    const d = Math.round((new Date(ult.slice(0, 10)) - new Date(prev.slice(0, 10))) / 864e5);
+    const hd = D.hd && D.hd[eq] ? D.hd[eq][m] : null;
+    if (!hd) {
+      const t2 = esc(`El cambio anterior (${fecha(prev)}) es anterior a las lecturas diarias de horómetro y el equipo no tiene horas promedio con este horómetro: se muestran los días entre cambios. Horómetro ${METRO[m]}`);
+      return `<span title="${t2}"><b>${nf0.format(d)} días</b> <span class="mut">entre cambios</span></span>` +
+        (vu && vu[0] != null ? ` <span class="mut" title="${tit}">· vida ${nf0.format(vu[0])} ${uni}</span>` : "");
+    }
+    h = d * hd; proy = true;
+    tProy = `Proyectado: ${nf0.format(d)} días entre el cambio anterior (${fecha(prev)}) y el último × ${nf1.format(hd)} h/día promedio del equipo (horómetro ${METRO[m]}, días calendario 2026)`;
+  }
+  if (h == null) {
+    const txt = aviso || (prev ? "sin lectura de horómetro" : "Primer cambio registrado");
+    return `<span class="${aviso === "revisar horómetro" ? "over" : "mut"}" title="${tit}">${txt}</span>` +
+      (vu && vu[0] != null ? ` <span class="mut" title="${tit}">· vida ${nf0.format(vu[0])} ${uni}</span>` : "");
+  }
+  const hTxt = proy ? `<b title="${esc(tProy)}">≈ ${nf0.format(h)} ${uni} <span class="mut" style="font-weight:400">proy.</span></b>` :
+    `<b title="${acum ? "Primer cambio registrado: horas acumuladas del equipo a esa fecha" : "Entre el cambio anterior y el último"} · horómetro ${METRO[m]}">${nf0.format(h)} ${uni}${acum ? "*" : ""}</b>`;
+  if (!vu || vu[0] == null) return `<div class="hbar">${hTxt}<span class="v" title="${tit}">${/^(OSE|SME)/.test(cod) ? "servicio" : "sin vida útil"}</span></div>`;
+  // Semáforo sobre la vida alcanzada: verde ≥ 85% de la vida útil, rojo < 50%, ámbar entre ambos. En el primer cambio
+  // registrado (*) las horas acumuladas del equipo, con el horómetro elegido, cuentan como horas entre cambios.
+  const v = vu[0], p = h / v * 100, sem = p >= 85 ? "ok" : p < 50 ? "bad" : "";
+  return `<div class="hbar" title="${tit}">${hTxt}<div class="t"><div class="f${sem ? " " + sem : ""}" style="width:${Math.max(2, Math.min(100, p)).toFixed(1)}%"></div></div>` +
+    `<span class="v${sem ? " " + sem : ""}">${nf0.format(p)}% de ${nf0.format(v)} ${uni}</span></div>`;
+}
+function tablaItems(R) {
+  const eqs = R.map(r => ({ r, re: r[2] ? sum(r[3]) / r[2] : 0, pp: r[2] ? sum(r[4]) / r[2] : 0 }))
+    .filter(o => o.pp > 0 && o.re > o.pp).sort((a, b) => (b.re - b.pp) / b.pp - (a.re - a.pp) / a.pp);
+  if (!eqs.length) { $("t-items").innerHTML = '<div class="empty">Ningún equipo supera su presupuesto en la selección.</div>'; return; }
+  const maxH = Math.max(1, ...eqs.flatMap(o => o.r[5].map(t => t[6] || 0)));
+  const html = eqs.map(o => {
+    const [eq, , , , , top] = o.r;
+    const cab = `<tr class="g"><td colspan="8"><span class="code">${esc(eq)}</span> · ${esc(E[eq][0])}<span class="meta">Real ${usdh(o.re)}/h · PPTO ${usdh(o.pp)}/h</span> <span class="over" style="margin-left:8px">${pct((o.re - o.pp) / o.pp)}</span></td></tr>`;
+    const det = top.length ? top.map((t, i) => {
+      const [cod, prod, c, cant, ult, prev, hrs] = t;
+      const celda = celdaHoras(eq, cod, ult, prev);
+      return `<tr><td class="mut">${i + 1}</td><td class="code">${esc(cod)}</td><td>${esc(prod)}</td><td class="r">${usd(c)}</td><td class="r">${nf0.format(cant)}</td><td>${fecha(ult)}</td><td>${fecha(prev)}</td><td>${celda}</td></tr>`;
+    }).join("") : '<tr><td colspan="8" class="mut">Sin salidas en el mes</td></tr>';
+    return cab + det;
+  }).join("");
+  $("t-items").innerHTML = `<table><thead><tr><th>#</th><th>Código</th><th>Producto</th><th class="r">Costo US$</th><th class="r">Cant.</th><th>Últ. cambio</th><th>Cambio ant.</th><th style="min-width:200px">Horas entre cambios</th></tr></thead><tbody>${html}</tbody></table>`;
+}
+
+// ---------- Pestaña Por equipo ----------
+function agregadoEquipos() {
+  const meses = st.periodo === "anio" ? mesesHasta() : [st.mes];
+  const by = {};
+  for (const m of meses) for (const r of filas(m)) {
+    const o = by[r[0]] = by[r[0]] || { eq: r[0], fl: E[r[0]][0], obra: r[1], c: 0, p: 0, h: 0 };
+    o.c += sum(r[3]); o.p += sum(r[4]); o.h += r[2];
+    if (m === st.mes) o.obra = r[1];
+  }
+  return Object.values(by).map(o => Object.assign(o, {
+    edad: E[o.eq][1] ? edadDe(E[o.eq][1]) : null,
+    re: o.h ? o.c / o.h : null, pp: o.h ? o.p / o.h : null,
+    dv: o.h && o.p ? (o.c - o.p) / o.p : null,
+  }));
+}
+function equipos() {
+  $("p-mes").setAttribute("aria-pressed", String(st.periodo === "mes"));
+  $("p-anio").setAttribute("aria-pressed", String(st.periodo === "anio"));
+  const lista = agregadoEquipos();
+  const per = st.periodo === "anio" ? `Acumulado ${corto(MESES[0])}–${corto(st.mes)} ${st.mes.slice(0, 4)}` : nomMes(st.mes);
+  $("eqs-nota").textContent = `${per} · ${lista.length} equipos. Haz clic en un equipo para ver su tendencia; los encabezados ordenan la tabla.`;
+  const cols = [["eq", "Equipo", 0], ["fl", "Flota", 0], ["obra", "Proyecto", 0], ["edad", "Años", 1], ["c", "Costo", 1], ["h", "Horas", 1], ["re", "$/h real", 1], ["pp", "$/h PPTO", 1], ["dv", "Variación", 0]];
+  const v = x => x == null ? -Infinity : x;
+  lista.sort((a, b) => { const x = a[st.ord], y = b[st.ord]; return typeof x === "string" || typeof y === "string" ? String(x).localeCompare(String(y)) * st.dir : (v(x) - v(y)) * st.dir; });
+  if (!lista.some(o => o.eq === st.eq)) st.eq = lista.length ? [...lista].sort((a, b) => b.c - a.c)[0].eq : "";
+  if (!lista.length) { $("t-eqs").innerHTML = '<div class="empty">Sin equipos para la selección.</div>'; }
+  else {
+    const C = sum(lista.map(o => o.c)), P = sum(lista.map(o => o.p)), H = sum(lista.map(o => o.h));
+    $("t-eqs").innerHTML = `<table><thead><tr>${cols.map(([key, t, r]) => `<th class="${r ? "r" : ""}" aria-sort="${st.ord === key ? (st.dir > 0 ? "ascending" : "descending") : "none"}"><button class="sort" data-k="${key}" data-on="${st.ord === key ? 1 : 0}">${t}${st.ord === key ? (st.dir > 0 ? " ↑" : " ↓") : ""}</button></th>`).join("")}</tr></thead><tbody>${lista.map(o => `<tr data-eq="${esc(o.eq)}" tabindex="0" aria-selected="${o.eq === st.eq}"><td class="code">${esc(o.eq)}</td><td><i class="sw" style="background:${col(o.fl)}"></i>${esc(o.fl)}</td><td>${esc(o.obra)}</td><td class="r">${o.edad ?? "-"}</td><td class="r">${usd(o.c)}</td><td class="r">${nf0.format(o.h)}</td><td class="r">${o.re == null ? "-" : usdh(o.re)}</td><td class="r">${o.pp ? usdh(o.pp) : "-"}</td><td>${o.re == null ? '<span class="mut">Sin horas</span>' : desvio(o.re, o.pp)}</td></tr>`).join("")}<tr class="total"><td colspan="4">Total</td><td class="r">${usd(C)}</td><td class="r">${nf0.format(H)}</td><td class="r">${H ? usdh(C / H) : "-"}</td><td class="r">${H && P ? usdh(P / H) : "-"}</td><td>${H ? desvio(C / H, P / H) : ""}</td></tr></tbody></table>`;
+    $("t-eqs").querySelectorAll("button.sort").forEach(b => b.addEventListener("click", () => {
+      const key = b.dataset.k; if (st.ord === key) st.dir = -st.dir; else { st.ord = key; st.dir = ["eq", "fl", "obra"].includes(key) ? 1 : -1; }
+      guardar(); equipos();
+    }));
+    $("t-eqs").querySelectorAll("tbody tr[data-eq]").forEach(tr => {
+      const pick = () => { st.eq = tr.dataset.eq; guardar(); equipos(); const h = $("h-eq"); if (h.getBoundingClientRect().top < 0) h.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+      tr.addEventListener("click", pick);
+      tr.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    });
+  }
+  topDesvios(lista);
+  detalleEquipo();
+}
+function topDesvios(lista) {
+  const per = st.periodo === "anio" ? `acumulado ${corto(MESES[0])}–${corto(st.mes)} ${st.mes.slice(0, 4)}` : nomMes(st.mes).toLowerCase();
+  $("h-eqdv").textContent = `10 mayores desvíos · ${st.periodo === "anio" ? "Acumulado del año" : nomMes(st.mes)}`;
+  const top = lista.map(o => Object.assign({}, o, { d: o.c - o.p })).filter(o => o.d > 0).sort((a, b) => b.d - a.d).slice(0, 10);
+  if (!top.length) { $("t-eqdv").innerHTML = '<div class="empty">Ningún equipo supera su PPTO en la selección.</div>'; $("eqdv-nota").textContent = ""; return; }
+  // Grupo que más explica el desvío de cada equipo
+  const meses = mesesPeriodo();
+  for (const o of top) {
+    const rows = meses.map(m => filas(m).find(r => r[0] === o.eq)).filter(Boolean);
+    const g = G.map((g, i) => ({ g, d: sum(rows.map(r => r[3][i] - r[4][i])) })).sort((a, b) => b.d - a.d)[0];
+    o.g = g && g.d > 0 ? g : null;
+  }
+  const D10 = sum(top.map(o => o.d)), DT = sum(lista.map(o => Math.max(0, o.c - o.p))), maxD = top[0].d;
+  $("eqdv-nota").textContent = `Equipos con mayor costo sobre su PPTO (US$), ${per}. Estos 10 suman ${usd(D10)} de ${usd(DT)} (${nf0.format(D10 / DT * 100)}%) de todo el sobrecosto. Haz clic en un equipo para ver su detalle.`;
+  $("t-eqdv").innerHTML = `<table style="min-width:980px"><thead><tr><th>#</th><th>Equipo</th><th>Flota</th><th>Proyecto</th><th class="r">Costo</th><th class="r">PPTO</th><th style="min-width:200px">Desvío US$</th><th class="r">$/h real</th><th class="r">$/h PPTO</th><th>Grupo que más se desvía</th></tr></thead><tbody>${top.map((o, i) => `<tr data-eq="${esc(o.eq)}" tabindex="0" style="cursor:pointer"><td class="mut">${i + 1}</td><td class="code">${esc(o.eq)}</td><td><i class="sw" style="background:${col(o.fl)}"></i>${esc(o.fl)}</td><td>${esc(o.obra)}</td><td class="r">${usd(o.c)}</td><td class="r">${o.p ? usd(o.p) : '<span class="mut">Sin PPTO</span>'}</td><td><div class="hbar"><b class="over">+${k(o.d)}</b><div class="t"><div class="f" style="width:${Math.max(2, o.d / maxD * 100).toFixed(1)}%; background:var(--bad)"></div></div></div></td><td class="r">${o.re == null ? "-" : usdh(o.re)}</td><td class="r">${o.pp ? usdh(o.pp) : "-"}</td><td>${o.g ? `${esc(NOMG[o.g.g] || o.g.g)} <span class="mut">+${k(o.g.d)}</span>` : "-"}</td></tr>`).join("")}</tbody></table>`;
+  $("t-eqdv").querySelectorAll("tbody tr[data-eq]").forEach(tr => {
+    const pick = () => { st.eq = tr.dataset.eq; guardar(); equipos(); const h = $("h-eq"); if (h.getBoundingClientRect().top < 0) h.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+    tr.addEventListener("click", pick);
+    tr.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+  });
+}
+function detalleEquipo() {
+  const eq = st.eq;
+  if (!eq) { $("h-eq").textContent = "Equipo"; $("eq-facts").innerHTML = ""; $("eq-tend").innerHTML = '<div class="empty">Elige un equipo de la tabla.</div>'; $("eq-bar").innerHTML = ""; $("eq-curva").innerHTML = ""; $("eq-curva-nota").textContent = ""; $("h-eqcurva").textContent = "Curva S · gasto acumulado"; return; }
+  const serie = mesesHasta().map(m => {
+    const r = D.datos[m].find(x => x[0] === eq);
+    const c = r ? sum(r[3]) : 0, p = r ? sum(r[4]) : 0, h = r ? r[2] : 0;
+    return { m, c, p, h, real: h ? c / h : null, pp: h ? p / h : null };
+  });
+  const C = sum(serie.map(s => s.c)), P = sum(serie.map(s => s.p)), H = sum(serie.map(s => s.h));
+  const ultObra = [...mesesHasta()].reverse().map(m => D.datos[m].find(x => x[0] === eq)).find(Boolean);
+  $("h-eq").innerHTML = `<span class="code" style="font-size:15px">${esc(eq)}</span> · ${esc(E[eq][0])}${ultObra && ultObra[1] ? " · " + esc(ultObra[1]) : ""}${E[eq][1] ? ` · ${edadDe(E[eq][1])} ${edadDe(E[eq][1]) === 1 ? "año" : "años"}` : ""}`;
+  $("eq-facts").innerHTML = `<span>Acumulado ${corto(MESES[0])}–${corto(st.mes)}: <b>${usd(C)}</b></span><span><b>${nf0.format(H)}</b> h</span><span>Real <b>${H ? usdh(C / H) : "-"}/h</b></span><span>PPTO <b>${H && P ? usdh(P / H) : "-"}/h</b></span>${H && P ? `<span>${desvio(C / H, P / H)}</span>` : ""}`;
+  lineChart($("eq-tend"), serie, `Costo horario mensual de ${eq} frente al PPTO`, null);
+  barChart($("eq-bar"), serie, `Costo mensual de ${eq} frente al PPTO`);
+  curvaS($("eq-curva"), $("eq-curva-nota"), $("h-eqcurva"), eq);
+  desviosEquipo(eq);
+  topEquipo(eq);
+}
+
+// Meses del periodo elegido (Mes / Acumulado del año) y filas del equipo en esos meses
+const mesesPeriodo = () => st.periodo === "anio" ? mesesHasta() : [st.mes];
+const textoPeriodo = () => st.periodo === "anio" ? `${corto(MESES[0])}–${corto(st.mes)} ${st.mes.slice(0, 4)}` : nomMes(st.mes);
+const horasEq = (eq, m) => { const r = D.datos[m].find(x => x[0] === eq); return r ? r[2] : 0; };
+
+function desviosEquipo(eq) {
+  $("h-eqg").textContent = `Desvío por grupo · ${eq} · ${textoPeriodo()}`;
+  const rows = mesesPeriodo().map(m => D.datos[m].find(x => x[0] === eq)).filter(Boolean);
+  const H = sum(rows.map(r => r[2]));
+  const gr = G.map((g, i) => ({ g, c: sum(rows.map(r => r[3][i])), p: sum(rows.map(r => r[4][i])) })).filter(o => o.c || o.p).sort((a, b) => (b.c - b.p) - (a.c - a.p));
+  if (!gr.length) { $("t-eqg").innerHTML = '<div class="empty">Sin costo ni PPTO en el periodo.</div>'; return; }
+  const C = sum(gr.map(o => o.c)), P = sum(gr.map(o => o.p));
+  const varCelda = (c, p) => H ? desvio(c / H, p / H)
+    : (p ? `<span class="${c > p ? "over" : "under"}"><span aria-hidden="true">${c > p ? "▲" : "▼"}</span> ${c >= p ? "+" : "−"}${k(Math.abs(c - p))} (${pct((c - p) / p)})</span>` : '<span class="mut">Sin PPTO</span>');
+  const fila = (n, o, tot) => `<tr${tot ? ' class="total"' : ""}><td>${esc(n)}</td><td class="r">${usd(o.c)}</td><td class="r">${o.p ? usd(o.p) : "-"}</td><td class="r">${H ? usdh(o.c / H) : "-"}</td><td class="r">${H && o.p ? usdh(o.p / H) : "-"}</td><td>${varCelda(o.c, o.p)}</td></tr>`;
+  $("t-eqg").innerHTML = `<table style="min-width:520px"><thead><tr><th>Grupo</th><th class="r">Costo</th><th class="r">PPTO</th><th class="r">$/h real</th><th class="r">$/h PPTO</th><th>Variación</th></tr></thead><tbody>${gr.map(o => fila(NOMG[o.g] || o.g, o)).join("")}${fila("Total", { c: C, p: P }, true)}</tbody></table>` +
+    (H ? "" : '<p class="note" style="margin-top:8px">El equipo no tiene horas en el periodo: la variación se muestra en US$.</p>');
+}
+
+function topEquipo(eq) {
+  $("h-eqtop").textContent = `10 costos más altos · ${eq} · ${textoPeriodo()}`;
+  if (!D.it) { $("t-eqtop").innerHTML = '<div class="empty">El detalle por producto está en la versión completa: <b>Costo_Horario.html</b> en la carpeta compartida Reportes ERP › Dashboard.</div>'; return; }
+  const by = {};
+  for (const m of mesesPeriodo()) for (const [cod, c, cant] of ((D.it[m] || {})[eq] || [])) { const o = by[cod] = by[cod] || { cod, c: 0, cant: 0 }; o.c += c; o.cant += cant; }
+  // Total del equipo desde los costos por grupo (la versión web solo trae los productos que pueden ser top 10)
+  const todos = Object.values(by), total = sum(mesesPeriodo().map(m => { const r = D.datos[m].find(x => x[0] === eq); return r ? sum(r[3]) : 0; }));
+  const top = todos.sort((a, b) => b.c - a.c || (a.cod < b.cod ? -1 : 1)).slice(0, 10);   // empates: por código
+  if (!top.length) { $("t-eqtop").innerHTML = '<div class="empty">Sin salidas de mantenimiento en el periodo.</div>'; return; }
+  const fin = (() => { const d = new Date(+st.mes.slice(0, 4), +st.mes.slice(5), 0); return st.mes + "-" + String(d.getDate()).padStart(2, "0"); })();
+  for (const o of top) {
+    const fs = ((D.fx[eq] || {})[o.cod] || []).filter(f => f <= fin);
+    o.ult = fs[fs.length - 1] || null; o.prev = fs.length > 1 ? fs[fs.length - 2] : null;
+    o.h = o.prev ? sum(MESES.filter(m => m + "-01" > o.prev && m + "-01" <= o.ult).map(m => horasEq(eq, m))) : null;
+  }
+  const maxH = Math.max(1, ...top.map(o => o.h || 0));
+  $("t-eqtop").innerHTML = `<table style="min-width:860px"><thead><tr><th>#</th><th>Código</th><th>Producto</th><th class="r">Costo US$</th><th class="r">% del equipo</th><th class="r">Cant.</th><th>Últ. cambio</th><th>Cambio ant.</th><th style="min-width:180px">Horas entre cambios</th></tr></thead><tbody>${top.map((o, i) => {
+    const celda = celdaHoras(eq, o.cod, o.ult, o.prev);
+    return `<tr><td class="mut">${i + 1}</td><td class="code">${esc(o.cod)}</td><td>${esc(D.prod[o.cod])}</td><td class="r">${usd(o.c)}</td><td class="r">${total ? nf0.format(o.c / total * 100) + "%" : "-"}</td><td class="r">${nf0.format(o.cant)}</td><td>${fecha(o.ult)}</td><td>${fecha(o.prev)}</td><td>${celda}</td></tr>`;
+  }).join("")}</tbody></table>` + (total > sum(top.map(o => o.c)) + 1 ? `<p class="note" style="margin-top:8px">Estos ${top.length} productos suman ${usd(sum(top.map(o => o.c)))} de ${usd(total)} (${nf0.format(sum(top.map(o => o.c)) / total * 100)}%) del costo del equipo en el periodo.</p>` : "");
+}
+
+verPestana(st.vista);
+
+// ---------- Exportar a PDF (pestaña visible, con filtros) ----------
+// html2canvas + jsPDF se cargan solo al pulsar el botón. En claude.ai el archivo se entrega con la
+// capacidad "downloads" (el usuario confirma); abierto localmente, con un enlace de descarga normal.
+function cargarScript(src) {
+  return new Promise((ok, mal) => {
+    if (document.querySelector(`script[src="${src}"]`)) return ok();
+    const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => mal(new Error("No se pudo cargar " + src));
+    document.head.appendChild(s);
+  });
+}
+const pdfBtn = $("btn-pdf"), pdfTxt = $("btn-pdf-txt");
+function pdfEstado(txt, ocupado) { pdfTxt.textContent = txt; pdfBtn.disabled = !!ocupado; }
+let descargas;   // undefined: sin consultar · null: no disponible
+async function guardarArchivo(nombre, blob) {
+  if (descargas === undefined) descargas = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
+  if (descargas) return descargas.save({ filename: nombre, data: blob });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+pdfBtn.addEventListener("click", async () => {
+  const vista = $("v-equipos").hidden ? "resumen" : "equipos";
+  pdfEstado("Generando PDF…", true);
+  try {
+    await cargarScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+    await cargarScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+    const ANCHO = 1280;
+    const canvas = await html2canvas(document.body, {
+      scale: 3, backgroundColor: null, windowWidth: ANCHO, width: ANCHO, logging: false, useCORS: true,
+      onclone: doc => {
+        doc.documentElement.setAttribute("data-theme", "light");          // PDF siempre en tema claro
+        const css = doc.createElement("style");
+        css.textContent = `body{width:${ANCHO}px} .pdf-btn,.tip{display:none!important}
+          .items,.eqs,div.eqs,.scroll{max-height:none!important;overflow:visible!important}
+          .eqs thead th,.items thead th{position:static!important} footer.wrap{padding-bottom:12px}`;
+        doc.head.appendChild(css);
+        const win = doc.defaultView;
+        // Los SVG usan var(--…): se fijan los colores calculados para que html2canvas los dibuje bien
+        doc.querySelectorAll("svg *").forEach(el => {
+          const cs = win.getComputedStyle(el);
+          for (const p of ["fill", "stroke"]) if (cs[p] && cs[p] !== "none") el.setAttribute(p, cs[p]);
+          if (el.tagName === "text") { el.setAttribute("font-family", cs.fontFamily); el.setAttribute("font-size", cs.fontSize); }
+        });
+      },
+    });
+    // Una sola hoja: ancho A4 horizontal (297 mm) y alto ajustado a todo el contenido, sin cortes ni reducción
+    const { jsPDF } = window.jspdf;
+    const M = 6, PW = 297 - 2 * M, alto = canvas.height / canvas.width * PW;
+    const pdf = new jsPDF({ orientation: alto + 2 * M > 297 ? "portrait" : "landscape", unit: "mm", format: [297, alto + 2 * M], compress: true });
+    const fondo = document.createElement("canvas");      // fondo blanco bajo el contenido (JPEG no tiene transparencia)
+    fondo.width = canvas.width; fondo.height = canvas.height;
+    const ctx = fondo.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, fondo.width, fondo.height); ctx.drawImage(canvas, 0, 0);
+    pdf.addImage(fondo.toDataURL("image/jpeg", 0.95), "JPEG", M, M, PW, alto, undefined, "NONE");
+    const partes = [vista === "resumen" ? "Resumen" : "Por_equipo", st.mes];
+    if (st.obra && st.obra !== "*" && st.obra !== "Todos") partes.push(st.obra);
+    if (vista === "equipos" && st.eq) partes.push(st.eq);
+    const nombre = "Costo_Horario_" + partes.join("_").replace(/[^\w.-]+/g, "-") + ".pdf";
+    await guardarArchivo(nombre, pdf.output("blob"));
+    pdfEstado("Exportar PDF");
+  } catch (e) {
+    const c = e && e.code;
+    if (c === "declined") pdfEstado("Exportar PDF");
+    else if (c === "rate_limited") pdfEstado("Espera un momento e intenta de nuevo");
+    else { console.error(e); pdfEstado(c ? "No disponible en esta vista" : "No se pudo generar el PDF"); }
+    setTimeout(() => pdfEstado("Exportar PDF"), 4000);
+  }
+});
+</script>

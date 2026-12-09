@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2026-12-08", "0100124071", "MAT0000090", "PINTURA SPRAY ROJO", "", "CONSUMIBLES Y MATERIALES", "MAT - OTROS MATERIALES", 1.0, "UNI", 1.09, "SALIDA POR CONSUMO", "", "PORV - D.E. - CD OPER", "PORVENIR", "UNOCC TAIPE MAYCOL", "", "006-24200", "", "JEFLOGPOR"],
+["2026-12-08", "0100124071", "GGC0000031", "FORMATO DE HABLA FACIL", "", "POR DEFINIR", "NO DEFINIDO", 3.0, "UNI", 1.76, "SALIDA POR CONSUMO", "", "PORV - D.E. - CD OPER", "PORVENIR", "UNOCC TAIPE MAYCOL", "", "006-24200", "", "JEFLOGPOR"]
+]}

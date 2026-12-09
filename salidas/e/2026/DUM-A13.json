@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2026-11-07", "0100122983", "SEG00000071", "PORTA EXTINTOR", "", "CONSUMIBLES Y MATERIALES", "SEG - OTROS COMPRAS DE SEGURIDAD", 1.0, "UNI", 14.69, "SALIDA POR CONSUMO", "", "PORV - D.E. - MANTTO REPUESTOS TRACK", "PORVENIR", "BRUNO PALACIOS RUSVEL SAULO", "", "006-23143", "OT-2026-26727 — Deficiencia con la caja de transmisión de cambios", "JEFLOGPOR"],
+["2026-11-07", "0100122983", "SEG00000044", "EXTINTOR DE 9 KG - PQS", "", "CONSUMIBLES Y MATERIALES", "SEG - OTROS COMPRAS DE SEGURIDAD", 1.0, "UNI", 19.89, "SALIDA POR CONSUMO", "", "PORV - D.E. - MANTTO REPUESTOS TRACK", "PORVENIR", "BRUNO PALACIOS RUSVEL SAULO", "", "006-23143", "OT-2026-26727 — Deficiencia con la caja de transmisión de cambios", "JEFLOGPOR"]
+]}

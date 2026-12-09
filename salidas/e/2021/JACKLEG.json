@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2021-01-22", "0020007253", "EQM0000152", "ESPACIADOR*", "RNC-10120", "REPUESTOS", "", 3.0, "UNI", 21.24, "SALIDA CONSUMO LIMA", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "PARI VALLADOLID CESAR", "", "", "", "bvargas"]
+]}

@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2019-11-07", "0100023941", "EQM0008375", "MULTIPLE DE ADMSION MOTOR 914", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 1260.0, "SALIDA POR CONSUMO", "", "PORV - MANTTO TRACK CORRECT", "PORVENIR", "WISSAR AQUINO IVAN", "", "", "", "LOGPORV"]
+]}

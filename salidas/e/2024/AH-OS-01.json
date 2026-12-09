@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2024-01-16", "0370035251", "EQM0011760", "MANITOU DX IIIG AUTOMATIC TRANSMISSION OIL 20 LT | A21020000193", "947973", "REPUESTOS", "", 1.0, "UNI", 119.87, "SALIDA POR CONSUMO", "", "MARSA - MANTTO TRACK PREVENT", "MARSA", "ARELLANO PONTE JHOVAR", "", "", "", "LOGMARSA"]
+]}

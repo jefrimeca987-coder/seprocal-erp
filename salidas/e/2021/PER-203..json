@@ -1,0 +1,5 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2021-01-11", "0020007060", "EQM0003006", "NEEDLE BEARING | 0410 10195", "86250107", "REPUESTOS", "", 1.0, "UNI", 38.0, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "000027", "bvargas"],
+["2021-01-05", "0020006996", "EQM0005442", "DISTRIBUTION COVER", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 1956.9, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"],
+["2021-01-05", "0020006996", "EQM0004269", "PLUSH ROD LINER", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 1586.98, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"]
+]}

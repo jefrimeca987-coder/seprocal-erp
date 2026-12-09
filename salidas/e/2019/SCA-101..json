@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2019-11-28", "0020002036", "EQM0008115", "BLOQUE DE VALVULAS DE VIAS PERCUSION", "552727", "REPUESTOS", "", 1.0, "UNI", 2245.54, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "HUAIRA REYNA JUAN CARLOS", "", "", "", "bvargas"],
+["2019-11-15", "0020001849", "MAT0001738", "TELA TAPIZ PLAVI PIEL 1.80 MTS", "104-4568", "CONSUMIBLES Y MATERIALES", "MAT - OTROS MATERIALES", 3.0, "MT", 43.65, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"]
+]}

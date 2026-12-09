@@ -1,0 +1,5 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2021-02-18", "0070003402", "SEG0000360", "GUANTE CUERO MOSQUETERO LARGO P/SOLDADOR", "", "POR DEFINIR", "SEG - LINEA MANO", 1.0, "PAR", 6.75, "SALIDA POR CONSUMO", "", "CMH - VER - CD OPER", "HORIZONTE", "", "", "", "", "LOGIHORI"],
+["2021-02-13", "0070003383", "SEG00000054", "LINEA DE VIDA C/AMORTOGUADOR D/IMPACTO C/DOBLE GANCHO", "", "POR DEFINIR", "SEG - LINEA DE CAIDAS", 8.0, "UNI", 580.0, "SALIDA POR CONSUMO", "", "CMH - VER - CD OPER", "HORIZONTE", "", "", "", "", "LOGIHORI"],
+["2021-02-13", "0070003383", "MAT0001369", "CINTA ELECTRICA AISLANTE TEMFLEX 1700 NEGRO 19MMX18.3M", "", "CONSUMIBLES Y MATERIALES", "MAT - OTROS MATERIALES", 2.0, "UNI", 2.23, "SALIDA POR CONSUMO", "", "CMH - VER - CD OPER", "HORIZONTE", "", "", "", "", "LOGIHORI"]
+]}

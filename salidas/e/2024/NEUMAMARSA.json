@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2024-11-20", "0370046780", "EQM0001583", "CAMARA 9.00-20", "", "LLANTAS", "", 2.0, "UNI", 42.0, "SALIDA POR CONSUMO", "", "MARSA - EXC3220 - MANTTO REPUESTOS TRACK", "MARSA", "CHOQUE QUISPE DIEGO", "", "CONS000714", "", "RVALVERDE"]
+]}
