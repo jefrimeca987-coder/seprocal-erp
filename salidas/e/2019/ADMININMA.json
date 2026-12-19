@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2019-12-02", "0330000111", "GGC0000153", "SILLA GIRATORIA CON BRAZOS RTA-4003AT", "", "POR DEFINIR", "GGC - ESCRITORIOS, SILLAS, ESTANTES", 1.0, "UNI", 49.72, "SALIDA POR CONSUMO", "", "INMA - VER - G ADM", "INMACULADA", "BALDERRAMA CHACON LUZ VIRGINIA", "", "", "", "LOGIINMA"]
+]}

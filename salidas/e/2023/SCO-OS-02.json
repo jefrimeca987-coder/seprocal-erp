@@ -1,0 +1,5 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2023-04-27", "0370023422", "EQM0007947", "CHAVETA", "3315 1349 00", "REPUESTOS", "", 2.0, "UNI", 266.0, "SALIDA POR CONSUMO", "", "MARSA - MANTTO TRACK CORRECT", "MARSA", "MERCADO GAMARRA DANNY", "", "", "", "OTOLENTINO"],
+["2023-04-27", "0370023422", "EQM0001714", "CLAXON 24 VOLT 150 DB", "0704 36029", "REPUESTOS", "", 1.0, "UNI", 31.0, "SALIDA POR CONSUMO", "", "MARSA - MANTTO TRACK CORRECT", "MARSA", "MERCADO GAMARRA DANNY", "", "", "", "OTOLENTINO"],
+["2023-01-19", "0370020577", "EQM0007380", "FILTRO AIRE PRIMARIO | P785589", "3222 1881 31", "FILTROS", "EQM - FILTROS COMBUSTIBLE, AIRE, ACEITE", 1.0, "UNI", 45.7, "SALIDA POR CONSUMO", "", "MARSA - MANTTO TRACK PREVENT", "MARSA", "LUQUE HUAMAN RONALD G", "", "", "", "LOGMARSA"]
+]}

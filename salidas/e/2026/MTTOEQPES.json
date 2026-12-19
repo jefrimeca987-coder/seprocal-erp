@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2026-02-04", "0020022342", "SEG0001148", "GUANTES NINJA LEADER NJLE00X", "", "POR DEFINIR", "SEG - LINEA MANO", 1.0, "PAR", 5.57, "SALIDA POR CONSUMO", "", "LIMA - TREPADORES COSTO", "ALMACEN LIMA", "RODAS BARRIOS BENITO", "", "005-00082", "NOTA: VALE N° 9253", "JEFLOGCOB"],
+["2026-02-04", "0020022342", "SEG0000301", "LENTES DE SEGURIDAD DE POLICARBONATO ECOLIGTH LUNA CLARA", "", "POR DEFINIR", "SEG - LINEA VISUAL", 1.0, "UNI", 3.17, "SALIDA POR CONSUMO", "", "LIMA - TREPADORES COSTO", "ALMACEN LIMA", "RODAS BARRIOS BENITO", "", "005-00082", "NOTA: VALE N° 9253", "JEFLOGCOB"]
+]}

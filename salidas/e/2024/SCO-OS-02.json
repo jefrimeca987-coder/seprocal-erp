@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2024-01-15", "0370035207", "SEG0001370", "EXTINTOR DE 12 KG - PQS", "", "CONSUMIBLES Y MATERIALES", "SEG - OTROS COMPRAS DE SEGURIDAD", 1.0, "UNI", 21.47, "SALIDA POR CONSUMO", "", "MARSA - CD SEG", "MARSA", "ARELLANO PONTE JHOVAR", "", "", "", "LOGMARSA"]
+]}

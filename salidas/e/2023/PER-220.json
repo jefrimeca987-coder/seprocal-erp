@@ -1,0 +1,5 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2023-05-18", "0020017092", "EQM0005307", "PERNO SOCKET FN M10X20", "", "CONSUMIBLES Y MATERIALES", "", 6.0, "UNI", 0.83, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "CARIAJANO HUALINGA, JONATAN", "", "", "", "JZARABIA"],
+["2023-05-18", "0020017092", "EQM0003274", "TAPON HEMBRA JIC 08", "", "MANGUERAS Y CONECTORES", "", 6.0, "UNI", 2.22, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "CARIAJANO HUALINGA, JONATAN", "", "", "", "JZARABIA"],
+["2023-05-18", "0020017092", "EQM0000380", "TAPON HEMBRA JIC 12", "", "MANGUERAS Y CONECTORES", "", 3.0, "UNI", 4.98, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "CARIAJANO HUALINGA, JONATAN", "", "", "", "JZARABIA"]
+]}

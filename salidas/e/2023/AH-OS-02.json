@@ -1,0 +1,6 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2023-12-06", "0370035391", "EQM0014187", "JUNTA TORICA - ORING", "221724000", "CONSUMIBLES Y MATERIALES", "", 1.0, "UNI", 10.28, "SALIDA POR CONSUMO", "", "MARSA - MANTTO TRACK CORRECT", "MARSA", "LUQUE HUAMAN RONALD G", "", "", "", "OTOLENTINO"],
+["2023-12-06", "0370035391", "EQM0011679", "ANILLO DE SEGURIDAD 35X1.5 DIN 471", "0119 00035", "REPUESTOS", "", 1.0, "UNI", 1.55, "SALIDA POR CONSUMO", "", "MARSA - MANTTO TRACK CORRECT", "MARSA", "LUQUE HUAMAN RONALD G", "", "", "", "OTOLENTINO"],
+["2023-12-06", "0370035391", "EQM0003422", "SEAL - RECTANGULAR", "1P-3704", "CONSUMIBLES Y MATERIALES", "", 5.0, "UNI", 21.95, "SALIDA POR CONSUMO", "", "MARSA - MANTTO TRACK CORRECT", "MARSA", "LUQUE HUAMAN RONALD G", "", "", "", "OTOLENTINO"],
+["2023-12-06", "0370035391", "EQM0003076", "NUT", "8T-4133", "REPUESTOS", "", 1.0, "UNI", 0.43, "SALIDA POR CONSUMO", "", "MARSA - MANTTO TRACK CORRECT", "MARSA", "LUQUE HUAMAN RONALD G", "", "", "", "OTOLENTINO"]
+]}

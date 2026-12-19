@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2026-07-19", "0100119357", "MAT0002935", "TELLUS S2 MX 68 PRESENTACION CIL", "", "LUBRICANTES", "MAT - ACEITES, GRASAS, DESENGRASANTES", 30.0, "GLN", 493.07, "SALIDA POR CONSUMO", "", "PORV - D.E. - MANTTO REPUESTOS TRACK", "PORVENIR", "BRUNO PALACIOS RUSVEL SAULO", "", "006-19348", "", "ASILOGPOR"]
+]}

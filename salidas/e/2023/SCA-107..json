@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2023-02-03", "0020015874", "EQM0011144", "ADJUSTING BOLT | 112.07.037.10", "112.07.037.13", "MANGUERAS Y CONECTORES", "", 6.0, "UNI", 58.45, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "CARHUAS TICLAVILCA CIPRIANO RAFO", "", "", "", "JZARABIA"],
+["2023-02-03", "0020015874", "EQM0004763", "INTERMEDIATE BRAKE DISC", "112.07.006.01", "REPUESTOS", "", 2.0, "UNI", 40.9, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "CARHUAS TICLAVILCA CIPRIANO RAFO", "", "", "", "JZARABIA"]
+]}

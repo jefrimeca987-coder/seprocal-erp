@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2020-10-16", "0020005570", "EQM0008151", "PERNO HEXAGONAL FN M6X20MM 8.8°", "", "REPUESTOS", "NO DEFINIDO", 20.0, "UNI", 0.53, "SALIDA CONSUMO TALLER", "", "LIMA - COSTOS LIGEROS", "ALMACEN LIMA", "CUBAS SILVA CARLOS YONANDER", "", "", "1975", "bvargas"],
+["2020-10-16", "0020005570", "EQM0001089", "TUERCA M6", "", "CONSUMIBLES Y MATERIALES", "", 20.0, "UNI", 0.32, "SALIDA CONSUMO TALLER", "", "LIMA - COSTOS LIGEROS", "ALMACEN LIMA", "CUBAS SILVA CARLOS YONANDER", "", "", "1975", "bvargas"]
+]}

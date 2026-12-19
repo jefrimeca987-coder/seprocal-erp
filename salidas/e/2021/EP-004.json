@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2021-10-12", "0070004674", "SEG0000410", "PROTECTOR DE FILTRO SERIE 2000 3M | P/FILTRO 2097", "", "POR DEFINIR", "SEG - LINEA RESPIRATORIA", 1.0, "PAR", 2.9, "SALIDA POR CONSUMO", "", "CMH - VER - CD SEG", "HORIZONTE", "", "", "", "", "LOGIHORI"],
+["2021-10-12", "0070004674", "SEG00000046", "CARTUCHO / FILTRO P-100 (2097) ALTA EFICIENCIA CARBON ACTIVADO", "", "POR DEFINIR", "SEG - LINEA RESPIRATORIA", 1.0, "PAR", 10.23, "SALIDA POR CONSUMO", "", "CMH - VER - CD SEG", "HORIZONTE", "", "", "", "", "LOGIHORI"]
+]}

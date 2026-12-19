@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2026-11-23", "0020022628", "EQM0024810", "BOMBA HIDRAULICA DE ROTACION | 0403 01005 | REP.OEM", "0403 01005", "REPUESTOS", "EQM - EMPERNADOR Y ENMALLADOR (BOLTER) | REP. OEM, ORIGINAL", 1.0, "UNI", 2070.43, "SALIDA POR CONSUMO", "", "LIMA - OVERHAUL REPUESTOS CAPEX", "ALMACEN LIMA", "", "", "005-04938", "REGULARIZACIÓN DE BOMBA ENVIADA A TICLIO · Regularizacion de bomba prestada para mina por daño", "YALVARADO"]
+]}
