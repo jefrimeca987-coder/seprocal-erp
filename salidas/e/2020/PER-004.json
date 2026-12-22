@@ -1,0 +1,6 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2020-01-06", "0020003021", "EQM0004055", "GUIA | 3115505002", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 742.5, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"],
+["2020-01-06", "0020003021", "EQM0004051", "LAINA METALICA", "3115 0297 03", "REPUESTOS", "", 2.0, "UNI", 42.1, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"],
+["2020-01-06", "0020003021", "EQM0003718", "VALVULA ACUMULADOR", "3115 3768 00", "REPUESTOS", "", 2.0, "UNI", 80.0, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"],
+["2020-01-06", "0020003021", "EQM0001194", "GUIDE DE PISTON | 3115168001", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 750.0, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"]
+]}

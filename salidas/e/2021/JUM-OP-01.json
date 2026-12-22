@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2021-06-12", "0370003682", "MAT0000808", "CINTA VULCANIZANTE 3/4\" 130C 3M", "", "CONSUMIBLES Y MATERIALES", "MAT - OTROS MATERIALES", 2.0, "UNI", 76.78, "SALIDA POR CONSUMO", "", "MARSA - MANTTO TRACK PREVENT", "MARSA", "MERCADO GAMARRA DANNY", "", "", "", "OTOLENTINO"],
+["2021-06-12", "0370003682", "MAT0000467", "CINTA AISLANTE 3/4\" 3M 1700 C/AZUL", "", "CONSUMIBLES Y MATERIALES", "MAT - OTROS MATERIALES", 2.0, "UNI", 2.03, "SALIDA POR CONSUMO", "", "MARSA - MANTTO TRACK PREVENT", "MARSA", "MERCADO GAMARRA DANNY", "", "", "", "OTOLENTINO"]
+]}

@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2025-03-28", "0370047924", "SEG00000016", "BOTIQUIN DE PLASTICO 12\" - IMPLEMENTADO", "", "CONSUMIBLES Y MATERIALES", "SEG - OTROS COMPRAS DE SEGURIDAD", 1.0, "UNI", 7.91, "SALIDA POR CONSUMO", "", "MARSA - EXC3220 - MANTTO REPUESTOS TRACK", "MARSA", "CHOQUE QUISPE DIEGO", "", "016-05314", "BOTIQUIN PARA IMPLEMENTACION AL EQUIPO SIMBA", "RVALVERDE"]
+]}

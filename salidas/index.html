@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Salidas por equipo · Seprocal</title>
+<style>
+
+:root{
+  --color-fg:#23251f;--color-fg-muted:#5f6259;--color-bg:#f6f6f3;--color-panel:#ffffff;--color-border-line:#e1e2dc;
+  --color-ok:#2e7d32;--color-warn:#c77700;--color-bad:#c62828;
+  --font-anthropic-sans:Tahoma,Verdana,"Segoe UI",sans-serif;--font-anthropic-serif:Tahoma,Verdana,sans-serif;
+  --cds-font-size-caption:.8rem;--cds-font-size-body:.9rem;--cds-font-size-heading:1.05rem;--cds-font-size-title:1.6rem;
+  --cds-font-weight-medium:600;--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-gap-xl:28px;
+  --cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:18px;--cds-pad-xl:24px;--cds-radius:10px;
+  --cds-chart-muted:#c9cbc1;--cds-chart-axis:#c9cbc1;--cds-text-secondary:#5f6259;--cds-surface-popover:#ffffff;--cds-border:#d5d6cf;
+  --cds-shadow-popover:0 6px 20px rgba(0,0,0,.14);color-scheme:light}
+@media (prefers-color-scheme: dark){:root{
+  --color-fg:#ecede8;--color-fg-muted:#a9aba2;--color-bg:#1b1c19;--color-panel:#24251f;--color-border-line:#3a3b35;
+  --color-ok:#66bb6a;--color-warn:#ffb74d;--color-bad:#ef5350;--cds-chart-muted:#55574f;--cds-chart-axis:#55574f;--cds-text-secondary:#a9aba2;
+  --cds-surface-popover:#2c2d28;--cds-border:#44463f;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.5);color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:Tahoma,Verdana,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+
+#raiz{max-width:1500px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px}
+h1{font-size:1.35rem;margin:0 0 2px}
+.sub{color:var(--color-fg-muted);font-size:.82rem;margin:0 0 16px}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--color-panel);border:1px solid var(--color-border-line);
+  border-top:3px solid #F18F1C;border-radius:10px;padding:12px 14px;margin-bottom:14px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.72rem;color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.04em}
+input,select,button{font:inherit;font-size:.88rem;color:var(--color-fg);background:var(--color-bg);border:1px solid var(--cds-border);border-radius:8px;padding:7px 10px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid #F18F1C;outline-offset:1px}
+#buscar{width:min(380px,80vw)}
+button{cursor:pointer;background:var(--color-panel)}
+button.prim{background:#F18F1C;border-color:#F18F1C;color:#fff;font-weight:600}
+.equipo-box{position:relative}
+#sugerencias{position:absolute;z-index:20;top:100%;left:0;right:0;margin-top:4px;max-height:340px;overflow:auto;background:var(--cds-surface-popover);
+  border:1px solid var(--cds-border);border-radius:8px;box-shadow:var(--cds-shadow-popover);padding:4px 0}
+#sugerencias div{padding:7px 12px;cursor:pointer;font-size:.86rem;display:flex;justify-content:space-between;gap:12px}
+#sugerencias div[aria-selected="true"],#sugerencias div:hover{background:rgba(241,143,28,.15)}
+#sugerencias small{color:var(--color-fg-muted);white-space:nowrap}
+.vacio{padding:40px 16px;text-align:center;color:var(--color-fg-muted);background:var(--color-panel);border:1px dashed var(--cds-border);border-radius:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:10px;padding:10px 14px}
+.kpi span{display:block;font-size:.72rem;color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.04em}
+.kpi b{display:block;font-size:1.35rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.panel{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.panel h2{font-size:.95rem;margin:0 0 8px}
+.dos{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+@media (max-width:900px){.dos{grid-template-columns:1fr}}
+#grafico svg{display:block;width:100%}
+#grafico rect{fill:#F18F1C}#grafico rect:hover{fill:#B85F00}
+#grafico text{fill:var(--color-fg-muted);font-size:11px}
+.top td{padding:5px 4px;border-bottom:1px solid var(--color-border-line);font-size:.82rem}
+.top td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tabla-wrap{overflow:auto;max-height:70vh;border:1px solid var(--color-border-line);border-radius:8px}
+table.t{border-collapse:collapse;width:100%;font-size:.8rem}
+.t th{position:sticky;top:0;background:#3E4039;color:#fff;text-align:left;padding:8px;white-space:nowrap;cursor:pointer;user-select:none;font-weight:600}
+.t th[aria-sort="ascending"]::after{content:" ▲"}.t th[aria-sort="descending"]::after{content:" ▼"}
+.t td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.t tr:nth-child(even) td{background:rgba(127,127,127,.05)}
+.t td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.t td.f{white-space:nowrap}
+.t td.obs{color:var(--color-fg-muted);max-width:280px}
+.pie-tabla{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:.8rem;color:var(--color-fg-muted);flex-wrap:wrap}
+.cargando{opacity:.5;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="raiz">
+  <h1>Salidas por equipo</h1>
+  <p class="sub">Salidas de almacén con código de equipo · API Resumen de Salidas del SIG · <span id="act">—</span></p>
+
+  <div class="barra">
+    <label class="equipo-box">Equipo
+      <input id="buscar" type="search" placeholder="Código o nombre del equipo…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugerencias">
+      <div id="sugerencias" role="listbox" hidden></div>
+    </label>
+    <label>Año <select id="anio"></select></label>
+    <label>Desde <input id="desde" type="date"></label>
+    <label>Hasta <input id="hasta" type="date"></label>
+    <label>Categoría <select id="cat"><option value="">Todas</option></select></label>
+    <label>Buscar repuesto <input id="filtro" type="search" placeholder="Código, producto, N° parte, salida…"></label>
+    <button id="limpiar" type="button">Limpiar filtros</button>
+  </div>
+
+  <div id="vacio" class="vacio">Escribe el código o nombre de un equipo para ver sus salidas.</div>
+
+  <div id="contenido" hidden>
+    <div class="kpis">
+      <div class="kpi"><span>Equipo</span><b id="k-eq" style="font-size:1rem">—</b></div>
+      <div class="kpi"><span>Salidas (N° salida)</span><b id="k-sal">—</b></div>
+      <div class="kpi"><span>Líneas</span><b id="k-lin">—</b></div>
+      <div class="kpi"><span>Costo US$</span><b id="k-usd">—</b></div>
+      <div class="kpi"><span>Última salida</span><b id="k-ult">—</b></div>
+    </div>
+    <div class="dos">
+      <div class="panel"><h2>Costo US$ por mes</h2><div id="grafico"></div></div>
+      <div class="panel"><h2>Repuestos con más costo</h2><table class="top" style="width:100%;border-collapse:collapse"><tbody id="top"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h2>Detalle de salidas</h2>
+      <div class="tabla-wrap"><table class="t"><thead><tr id="cab"></tr></thead><tbody id="cuerpo"></tbody></table></div>
+      <div class="pie-tabla"><span id="conteo"></span>
+        <span><button id="mas" type="button" hidden>Ver más</button> <button id="csv" type="button" class="prim">Descargar CSV</button></span></div>
+    </div>
+  </div>
+</div>
+<p style="max-width:1500px;margin:0 auto 24px;padding:0 16px;font-size:.75rem;color:var(--color-fg-muted)">Costo US$ = último costo total (soles ÷ 3.75). Datos 2019–2025 del historial; 2026 en adelante se actualiza cada 30 minutos.</p>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const COLS = [
+    ['fecha', 'Fecha', 'f'], ['salida', 'N° salida'], ['codigo', 'Código'], ['producto', 'Producto'], ['parte', 'N° parte'],
+    ['categoria', 'Categoría'], ['cant', 'Cant.', 'n'], ['unidad', 'Und.'], ['usd', 'US$', 'n'], ['labor', 'Labor / área'],
+    ['trabajador', 'Trabajador'], ['movimiento', 'Movimiento'], ['almacen', 'Almacén'], ['pedido', 'N° pedido'], ['obs', 'Observaciones', 'obs'],
+  ];
+  const fmtF = (s) => s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : '—';
+  const fmtN = (n, d = 0) => n.toLocaleString('es-PE', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  let INDICE = null, eq = null, filas = [], vista = [], orden = { k: 'fecha', dir: -1 }, limite = 300;
+  const cacheArch = {};
+
+  function params() { return Object.fromEntries(new URLSearchParams(location.hash.slice(1))); }
+  function guardar() {
+    const p = { eq: eq ? eq.cod : '', anio: $('anio').value, desde: $('desde').value, hasta: $('hasta').value, cat: $('cat').value, q: $('filtro').value };
+    const q = new URLSearchParams(Object.entries(p).filter(([, v]) => v));
+    history.replaceState(null, '', location.pathname + (q.toString() ? '#' + q : ''));
+    try { if (parent !== window) parent.postMessage({ salidas: q.toString() }, '*'); } catch (e) {}
+  }
+
+  // ---------- buscador de equipo ----------
+  let sel = -1, lista = [];
+  function sugerir() {
+    const q = norm($('buscar').value.trim());
+    const box = $('sugerencias');
+    if (!q || !INDICE) { box.hidden = true; $('buscar').setAttribute('aria-expanded', 'false'); return; }
+    lista = INDICE.equipos.filter((e) => norm(e.cod).includes(q) || norm(e.nombre).includes(q))
+      .sort((a, b) => (norm(b.cod).startsWith(q) - norm(a.cod).startsWith(q)) || (b.ultima > a.ultima ? 1 : -1)).slice(0, 40);
+    sel = lista.length ? 0 : -1;
+    box.innerHTML = lista.length ? lista.map((e, i) => `<div role="option" data-i="${i}" aria-selected="${i === sel}"><span><b>${esc(e.cod)}</b> ${esc(e.nombre && e.nombre !== e.cod ? '· ' + e.nombre : '')}</span><small>últ. ${fmtF(e.ultima)}</small></div>`).join('')
+      : '<div style="cursor:default;color:var(--color-fg-muted)">Ningún equipo coincide</div>';
+    box.hidden = false; $('buscar').setAttribute('aria-expanded', 'true');
+  }
+  function marcar() { [...$('sugerencias').children].forEach((d, i) => d.setAttribute('aria-selected', i === sel)); const d = $('sugerencias').children[sel]; if (d) d.scrollIntoView({ block: 'nearest' }); }
+  $('buscar').addEventListener('input', sugerir);
+  $('buscar').addEventListener('focus', () => { if ($('buscar').value && !eq) sugerir(); });
+  $('buscar').addEventListener('keydown', (ev) => {
+    if ($('sugerencias').hidden) return;
+    if (ev.key === 'ArrowDown') { sel = Math.min(sel + 1, lista.length - 1); marcar(); ev.preventDefault(); }
+    else if (ev.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); marcar(); ev.preventDefault(); }
+    else if (ev.key === 'Enter' && lista[sel]) { elegir(lista[sel]); ev.preventDefault(); }
+    else if (ev.key === 'Escape') { $('sugerencias').hidden = true; }
+  });
+  $('sugerencias').addEventListener('mousedown', (ev) => { const d = ev.target.closest('[data-i]'); if (d) { ev.preventDefault(); elegir(lista[+d.dataset.i]); } });
+  document.addEventListener('click', (ev) => { if (!ev.target.closest('.equipo-box')) $('sugerencias').hidden = true; });
+
+  function elegir(e, anio) {
+    eq = e;
+    $('buscar').value = e.cod + (e.nombre && e.nombre !== e.cod ? ' · ' + e.nombre : '');
+    $('sugerencias').hidden = true; $('buscar').setAttribute('aria-expanded', 'false');
+    const anios = Object.keys(e.anios).sort().reverse();
+    $('anio').innerHTML = anios.map((a) => `<option value="${a}">${a} (${fmtN(e.anios[a][0])})</option>`).join('') + (anios.length > 1 && anios.reduce((s, a) => s + e.anios[a][0], 0) <= 60000 ? '<option value="todos">Todos los años</option>' : '');
+    $('anio').value = anio && (anio === 'todos' || e.anios[anio]) ? anio : anios[0];
+    cargar();
+  }
+
+  // ---------- datos ----------
+  async function archivo(anio, e) {
+    const k = anio + '/' + e.arch;
+    const uno = (nombre) => fetch('e/' + anio + '/' + encodeURIComponent(nombre) + '.json', { cache: 'no-cache' })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((d) => d.filas.map((f) => Object.fromEntries(d.campos.map((c, i) => [c, f[i]]))));
+    const partes = e.partes && e.partes[anio];   // equipos muy grandes: un archivo por mes
+    if (!cacheArch[k]) cacheArch[k] = (partes ? Promise.all(partes.map((mm) => uno(e.arch + '__' + mm))).then((x) => x.flat()) : uno(e.arch))
+      .catch((err) => { delete cacheArch[k]; throw err; });
+    return cacheArch[k];
+  }
+  async function cargar() {
+    if (!eq) return;
+    $('raiz').classList.add('cargando');
+    const anios = $('anio').value === 'todos' ? Object.keys(eq.anios) : [$('anio').value];
+    try {
+      filas = (await Promise.all(anios.map((a) => archivo(a, eq)))).flat();
+    } catch (err) { console.error(err); filas = []; alert('No se pudieron leer las salidas de ' + eq.cod + '. Intenta de nuevo.'); }
+    $('raiz').classList.remove('cargando');
+    const cats = [...new Set(filas.map((f) => f.categoria).filter(Boolean))].sort();
+    const c = $('cat').value;
+    $('cat').innerHTML = '<option value="">Todas</option>' + cats.map((x) => `<option>${esc(x)}</option>`).join('');
+    $('cat').value = cats.includes(c) ? c : '';
+    limite = 300;
+    pintar();
+  }
+
+  function pintar() {
+    guardar();
+    $('vacio').hidden = !!eq; $('contenido').hidden = !eq;
+    if (!eq) return;
+    const d = $('desde').value, h = $('hasta').value, c = $('cat').value, q = norm($('filtro').value.trim());
+    vista = filas.filter((f) => (!d || f.fecha >= d) && (!h || f.fecha <= h) && (!c || f.categoria === c)
+      && (!q || norm(f.codigo + ' ' + f.producto + ' ' + f.parte + ' ' + f.salida + ' ' + f.pedido + ' ' + f.obs + ' ' + f.trabajador).includes(q)));
+    const k = orden.k, dir = orden.dir;
+    vista.sort((a, b) => (a[k] < b[k] ? -1 : a[k] > b[k] ? 1 : 0) * dir || (a.salida < b.salida ? 1 : -1));
+
+    const usd = vista.reduce((s, f) => s + f.usd, 0);
+    $('k-eq').textContent = eq.cod + (eq.nombre && eq.nombre !== eq.cod ? ' · ' + eq.nombre : '');
+    $('k-sal').textContent = fmtN(new Set(vista.map((f) => f.salida)).size);
+    $('k-lin').textContent = fmtN(vista.length);
+    $('k-usd').textContent = fmtN(usd, 2);
+    $('k-ult').textContent = fmtF(vista.reduce((m, f) => f.fecha > m ? f.fecha : m, ''));
+
+    // gráfico por mes
+    const pm = {};
+    vista.forEach((f) => { const m = f.fecha.slice(0, 7); pm[m] = (pm[m] || 0) + f.usd; });
+    const ms = Object.keys(pm).sort();
+    if (ms.length) {
+      const todos = []; let [y, m] = ms[0].split('-').map(Number); const [y2, m2] = ms[ms.length - 1].split('-').map(Number);
+      while (y < y2 || (y === y2 && m <= m2)) { todos.push(y + '-' + String(m).padStart(2, '0')); m++; if (m > 12) { m = 1; y++; } }
+      const W = Math.max(320, $('grafico').clientWidth || 600), H = 190, pb = 22, pt = 14, max = Math.max(...todos.map((x) => pm[x] || 0)) || 1;
+      const bw = W / todos.length, mes = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
+      const paso = Math.ceil(todos.length / Math.floor(W / 46));
+      $('grafico').innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Costo US$ por mes">` + todos.map((x, i) => {
+        const v = pm[x] || 0, hh = (H - pb - pt) * v / max;
+        const lab = i % paso === 0 ? `<text x="${i * bw + bw / 2}" y="${H - 6}" text-anchor="middle">${mes[+x.slice(5) - 1]}${todos.length > 12 || i === 0 ? ' ' + x.slice(2, 4) : ''}</text>` : '';
+        return `<rect x="${i * bw + bw * .12}" y="${H - pb - hh}" width="${bw * .76}" height="${Math.max(hh, v ? 1 : 0)}" rx="2"><title>${mes[+x.slice(5) - 1]} ${x.slice(0, 4)}: US$ ${fmtN(v, 2)}</title></rect>${lab}`;
+      }).join('') + `<text x="2" y="10">máx. US$ ${fmtN(max)}</text></svg>`;
+    } else $('grafico').innerHTML = '<p class="sub">Sin salidas con estos filtros.</p>';
+
+    // top repuestos
+    const pr = {};
+    vista.forEach((f) => { const p = pr[f.codigo] || (pr[f.codigo] = { n: f.producto, usd: 0, q: 0, u: f.unidad }); p.usd += f.usd; p.q += f.cant; });
+    $('top').innerHTML = Object.entries(pr).sort((a, b) => b[1].usd - a[1].usd).slice(0, 10)
+      .map(([cod, p]) => `<tr><td><b>${esc(cod)}</b> ${esc(p.n)}<br><small style="color:var(--color-fg-muted)">${fmtN(p.q, p.q % 1 ? 2 : 0)} ${esc(p.u)}</small></td><td>US$ ${fmtN(p.usd)}</td></tr>`).join('')
+      || '<tr><td class="sub">—</td></tr>';
+
+    // tabla
+    $('cab').innerHTML = COLS.map(([k, t]) => `<th data-k="${k}" aria-sort="${orden.k === k ? (orden.dir > 0 ? 'ascending' : 'descending') : 'none'}">${t}</th>`).join('');
+    $('cuerpo').innerHTML = vista.slice(0, limite).map((f) => '<tr>' + COLS.map(([k, , t]) => {
+      let v = f[k];
+      if (k === 'fecha') v = fmtF(v); else if (k === 'usd') v = fmtN(v, 2); else if (k === 'cant') v = fmtN(v, v % 1 ? 2 : 0);
+      return `<td${t ? ` class="${t}"` : ''}>${esc(v)}</td>`;
+    }).join('') + '</tr>').join('') || `<tr><td colspan="${COLS.length}" style="padding:20px;text-align:center;color:var(--color-fg-muted)">Sin salidas con estos filtros.</td></tr>`;
+    $('conteo').textContent = vista.length > limite ? `Mostrando ${fmtN(limite)} de ${fmtN(vista.length)} líneas` : `${fmtN(vista.length)} líneas`;
+    $('mas').hidden = vista.length <= limite;
+  }
+
+  $('cab').addEventListener('click', (ev) => { const th = ev.target.closest('th'); if (!th) return; const k = th.dataset.k; orden = { k, dir: orden.k === k ? -orden.dir : (k === 'fecha' || k === 'usd' || k === 'cant' ? -1 : 1) }; pintar(); });
+  $('mas').addEventListener('click', () => { limite += 1000; pintar(); });
+  $('anio').addEventListener('change', cargar);
+  ['desde', 'hasta', 'cat'].forEach((id) => $(id).addEventListener('change', () => { limite = 300; pintar(); }));
+  let t; $('filtro').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { limite = 300; pintar(); }, 200); });
+  $('limpiar').addEventListener('click', () => { $('desde').value = $('hasta').value = $('filtro').value = $('cat').value = ''; limite = 300; pintar(); });
+  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => eq && pintar(), 150); });
+
+  $('csv').addEventListener('click', () => {
+    const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const txt = '﻿' + ['Equipo', ...COLS.map((c) => c[1])].map(q).join(';') + '\n' +
+      vista.map((f) => [eq.cod, ...COLS.map(([k]) => k === 'usd' || k === 'cant' ? String(f[k]).replace('.', ',') : f[k])].map(q).join(';')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' }));
+    a.download = `Salidas_${eq.cod}_${$('anio').value}.csv`;
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  // ---------- inicio y actualización ----------
+  let ultima = null;
+  async function revisar() {
+    try {
+      const m = await (await fetch('meta.json', { cache: 'no-cache' })).json();
+      $('act').textContent = 'actualizado ' + fmtF(m.actualizado) + ' ' + m.actualizado.slice(11, 16);
+      if (m.actualizado === ultima) return;
+      const primera = ultima === null; ultima = m.actualizado;
+      INDICE = await (await fetch('equipos.json', { cache: 'no-cache' })).json();
+      for (const k in cacheArch) delete cacheArch[k];
+      if (primera) {
+        const p = params();
+        if (p.desde) $('desde').value = p.desde; if (p.hasta) $('hasta').value = p.hasta; if (p.q) $('filtro').value = p.q;
+        const e = p.eq && INDICE.equipos.find((x) => x.cod === p.eq);
+        if (e) { $('cat').innerHTML = `<option value="">Todas</option><option>${esc(p.cat || '')}</option>`; $('cat').value = p.cat || ''; elegir(e, p.anio); }
+        else $('buscar').focus();
+      } else if (eq) {
+        const e = INDICE.equipos.find((x) => x.cod === eq.cod);
+        if (e) { const a = $('anio').value; eq = e; elegir(e, a); }
+      }
+    } catch (err) { console.error(err); if (ultima === null) $('vacio').textContent = 'No se pudieron leer los datos. Recarga la página.'; }
+  }
+  revisar();
+  setInterval(revisar, 5 * 60 * 1000);
+})();
+</script>
+</body>
+</html>

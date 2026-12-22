@@ -1,0 +1,6 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2022-09-06", "0020014226", "EQM0008119", "CAP", "", "REPUESTOS", "NO DEFINIDO", 2.0, "UNI", 76.0, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "JZARABIA"],
+["2022-09-06", "0020014226", "EQM0005174", "SEAL", "", "REPUESTOS", "NO DEFINIDO", 2.0, "UNI", 90.0, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "JZARABIA"],
+["2022-09-06", "0020014226", "EQM0004090", "PISTA TIMKEN", "", "REPUESTOS", "NO DEFINIDO", 6.0, "UNI", 200.88, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "JZARABIA"],
+["2022-09-06", "0020014226", "EQM0004089", "RODAJE TIMKEN", "", "REPUESTOS", "NO DEFINIDO", 6.0, "UNI", 327.36, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "JZARABIA"]
+]}

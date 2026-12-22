@@ -1,0 +1,7 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2023-01-03", "0020015581", "ACF0000411", "EXPANDED METAL PR 1/2\" # 13 (1.8/3.1) 4' x 8' CN", "", "CONSUMIBLES Y MATERIALES", "", 2.0, "UNI", 152.54, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "JZARABIA"],
+["2023-01-03", "0020015581", "ACF0000410", "BARRA REDONDA LISA A-36 1/2\" x 6.0MTS", "", "CONSUMIBLES Y MATERIALES", "NO DEFINIDO", 3.0, "UNI", 20.7, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "JZARABIA"],
+["2023-01-03", "0020015581", "ACF0000409", "PLATINA A-36, 1/2\" X 3/16\" X 6.0MTS", "", "CONSUMIBLES Y MATERIALES", "NO DEFINIDO", 3.0, "UNI", 9.64, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "JZARABIA"],
+["2023-01-03", "0020015581", "ACF0000373", "BARRA REDONDA LISA A-36 3/8\" x 6.0MTS", "", "CONSUMIBLES Y MATERIALES", "", 3.0, "UNI", 11.76, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "JZARABIA"],
+["2023-01-03", "0020015581", "ACF0000166", "ANGULO A-36, 3/16\" X 1\" X 6.0MTS", "", "CONSUMIBLES Y MATERIALES", "", 5.0, "UNI", 56.5, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "JZARABIA"]
+]}

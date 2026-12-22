@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2025-09-03", "0100108725", "EQM0007545", "VALVULA DE INFLADO P/NEUMATICO OTR 4660A - RENOVA", "43003041", "CONSUMIBLES Y MATERIALES", "", 1.0, "UNI", 26.91, "SALIDA POR CONSUMO", "", "PORV - D.E. - MANTTO OTROS EQUIPOS", "PORVENIR", "PALIZA HUAYCHAO WILBER OSCAR", "", "006-09417", "DO: CAMBIO POR FALLA DE FUNCIONAMIENTO", "RGONZALES"]
+]}

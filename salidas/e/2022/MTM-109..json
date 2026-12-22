@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2022-07-18", "0020013816", "VER0000380", "KIT ANTIDERRAME 35 X 35", "", "CONSUMIBLES Y MATERIALES", "", 1.0, "UNI", 34.8, "SALIDA CONSUMO LIMA", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "", "", "", "", "JZARABIA"]
+]}

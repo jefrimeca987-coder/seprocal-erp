@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2025-07-18", "0370049265", "MAT0001987", "CONECTOR UNIPOLAR HEMBRA 400AMP (LEVITON SERIE 16)", "", "CONSUMIBLES Y MATERIALES", "MAT - OTROS MATERIALES", 3.0, "UNI", 101.6, "SALIDA POR CONSUMO", "", "MARSA - EXC3220 - MANTTO REPUESTOS TRACK", "MARSA", "CHOQUE QUISPE DIEGO", "", "016-07713", "", "RVALVERDE"],
+["2025-07-18", "0370049265", "MAT0001986", "CONECTOR UNIPOLAR MACHO 400AMP (LEVITON SERIE 16)", "", "CONSUMIBLES Y MATERIALES", "MAT - OTROS MATERIALES", 1.0, "UNI", 32.0, "SALIDA POR CONSUMO", "", "MARSA - EXC3220 - MANTTO REPUESTOS TRACK", "MARSA", "CHOQUE QUISPE DIEGO", "", "016-07713", "", "RVALVERDE"]
+]}

@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2020-11-20", "0020006486", "EQM0003005", "RODAMIENTO DOS HILERAS C/CONTACTO ANGULAR 3305 | 0170 01001_01", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 44.5, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "REFERENCIA NE 0020002477", "bvargas"],
+["2020-08-11", "0020004434", "EQM0005307", "PERNO SOCKET FN M10X20", "", "CONSUMIBLES Y MATERIALES", "", 6.0, "UNI", 0.83, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"]
+]}
