@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2025-05-08", "0480000804", "VER0001091", "SOLENOIDE ( DE BENDIX) - ARRANCADOR TOYOTA HILUX 1GD", "001 125 626", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 23.73, "SALIDA CONSUMO LIMA", "", "SEGECAL - COSTOS LIGEROS", "INMOVILIZADOS LIMA", "", "", "20-06216", "NOTA: SOLICITADO PARA CAMIONETA BMI-931", "LRZAMORA"]
+]}

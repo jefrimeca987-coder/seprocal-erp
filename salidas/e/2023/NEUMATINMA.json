@@ -1,0 +1,6 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2023-04-20", "0330014945", "MAT0001049", "CINTA VULCANIZANTE 2\" 2228 3M", "", "CONSUMIBLES Y MATERIALES", "MAT - OTROS MATERIALES", 1.0, "UNI", 5.97, "SALIDA POR CONSUMO", "", "INMA - HOR - CD OPER", "INMACULADA", "TEODORO TUCTO RODRIGO ANGEL", "", "", "", "LOGIINMA"],
+["2023-04-20", "0330014945", "MAT0000034", "CINTA AISLANTE 3/4\" 3M 1000 C/NEGRO", "", "CONSUMIBLES Y MATERIALES", "MAT - OTROS MATERIALES", 1.0, "UNI", 1.01, "SALIDA POR CONSUMO", "", "INMA - HOR - CD OPER", "INMACULADA", "TEODORO TUCTO RODRIGO ANGEL", "", "", "", "LOGIINMA"],
+["2023-03-04", "0330013897", "EQM0016749", "RESORTE DE ALETA", "RND-1611C", "REPUESTOS", "NO DEFINIDO", 4.0, "UNI", 7.6, "SALIDA POR CONSUMO", "", "INMA - VER - CD OPER", "INMACULADA", "GONZALES QUISPE MAGNO MOISES", "", "", "", "LOGIINMA"],
+["2023-03-04", "0330013897", "EQM0000019", "ALETA REVERSIBLE (4) - ®", "RND-6177", "REPUESTOS", "", 3.0, "UNI", 22.8, "SALIDA POR CONSUMO", "", "INMA - VER - CD OPER", "INMACULADA", "GONZALES QUISPE MAGNO MOISES", "", "", "", "LOGIINMA"]
+]}

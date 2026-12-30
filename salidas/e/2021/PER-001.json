@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2021-11-25", "0020010641", "EQM0004055", "GUIA | 3115505002", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 742.5, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "JZARABIA"]
+]}

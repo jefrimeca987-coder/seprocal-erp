@@ -1,0 +1,6 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2019-06-18", "0020000961", "EQM0004577", "SEAL | 895854", "", "REPUESTOS", "NO DEFINIDO", 4.0, "UNI", 26.16, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "MTM-101", "bvargas"],
+["2019-06-18", "0020000961", "EQM0004576", "SEAL | 895854", "", "REPUESTOS", "NO DEFINIDO", 4.0, "UNI", 15.28, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "MTM-101", "bvargas"],
+["2019-06-18", "0020000961", "EQM0004575", "ORING | 895855", "", "REPUESTOS", "NO DEFINIDO", 4.0, "UNI", 26.64, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "MTM-101", "bvargas"],
+["2019-06-18", "0020000961", "EQM0004574", "SEAL | 895855", "", "REPUESTOS", "NO DEFINIDO", 4.0, "UNI", 16.24, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "MTM-101", "bvargas"]
+]}

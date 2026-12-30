@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2021-01-05", "0020006975", "EQM0005052", "HYDRAULIC MOTOR", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 1000.0, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"]
+]}

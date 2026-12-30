@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2020-05-01", "0070002555", "SEG0000320", "LAMPARA WISDOM INALAMBRICA MINERA 4A", "", "POR DEFINIR", "SEG - LAMPARAS", 2.0, "UNI", 150.13, "SALIDA POR CONSUMO", "", "CMH - VER - G ADM", "HORIZONTE", "", "", "", "", "LOGIHORI"]
+]}

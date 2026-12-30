@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SIG Operaciones Seprocal</title>
+<link rel="icon" href="logo.png">
+<style>
+:root{
+  --color-fg:#23251f;--color-fg-muted:#5f6259;--color-bg:#f6f6f3;--color-panel:#ffffff;--color-border-line:#e1e2dc;
+  --color-ok:#2e7d32;--color-warn:#c77700;--color-bad:#c62828;
+  --font-anthropic-sans:Tahoma,Verdana,"Segoe UI",sans-serif;--font-anthropic-serif:Tahoma,Verdana,sans-serif;
+  --cds-font-size-caption:.8rem;--cds-font-size-body:.9rem;--cds-font-size-heading:1.05rem;--cds-font-size-title:1.6rem;
+  --cds-font-weight-medium:600;--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-gap-xl:28px;
+  --cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:18px;--cds-pad-xl:24px;--cds-radius:10px;
+  --cds-chart-muted:#c9cbc1;--cds-chart-axis:#c9cbc1;--cds-text-secondary:#5f6259;--cds-surface-popover:#ffffff;--cds-border:#d5d6cf;
+  --cds-shadow-popover:0 6px 20px rgba(0,0,0,.14);color-scheme:light}
+@media (prefers-color-scheme: dark){:root{
+  --color-fg:#ecede8;--color-fg-muted:#a9aba2;--color-bg:#1b1c19;--color-panel:#24251f;--color-border-line:#3a3b35;
+  --color-ok:#66bb6a;--color-warn:#ffb74d;--color-bad:#ef5350;--cds-chart-muted:#55574f;--cds-chart-axis:#55574f;--cds-text-secondary:#a9aba2;
+  --cds-surface-popover:#2c2d28;--cds-border:#44463f;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.5);color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:Tahoma,Verdana,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+
+body{display:grid;grid-template-columns:230px 1fr;height:100vh;overflow:hidden}
+nav{background:#3E4039;color:#fff;display:flex;flex-direction:column;min-height:0}
+nav .marca{padding:18px 18px 14px;border-bottom:4px solid #F18F1C;background:#fff}
+nav .marca img{width:120px;display:block}
+nav .nombre{padding:14px 18px 6px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#c9cbc1}
+nav a{display:block;padding:11px 18px;color:#fff;text-decoration:none;font-size:.88rem;border-left:4px solid transparent}
+nav a:hover{background:rgba(255,255,255,.07)}
+nav a[aria-current="page"]{background:rgba(241,143,28,.18);border-left-color:#F18F1C;font-weight:600}
+nav .pie{margin-top:auto;padding:14px 18px;font-size:.7rem;color:#a5a79c}
+main{min-width:0;min-height:0}
+iframe{border:0;width:100%;height:100%;display:block;background:var(--color-bg)}
+#menu{display:none}
+@media (max-width:760px){
+  body{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  nav{flex-direction:row;flex-wrap:wrap;align-items:center}
+  nav .marca{padding:8px 12px;border-bottom:0} nav .marca img{width:84px}
+  nav .nombre,nav .pie{display:none} nav a{padding:10px 12px;border-left:0;border-bottom:3px solid transparent}
+  nav a[aria-current="page"]{border-bottom-color:#F18F1C}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Módulos">
+  <div class="marca"><img src="logo.png" alt="Seprocal"></div>
+  <div class="nombre">SIG Operaciones Seprocal</div>
+  <a href="#kpis" data-m="kpis">KPIs de mantenimiento</a>
+  <a href="#costo" data-m="costo">Costo horario</a>
+  <a href="#compras" data-m="compras">Control de compras</a>
+  <a href="#hes" data-m="hes">Control de HES</a>
+  <a href="#salidas" data-m="salidas">Salidas por equipo</a>
+  <a href="#componentes" data-m="componentes">Componentes mayores</a>
+  <div class="pie">Desarrollado por: J Deudor y Equipo Lima</div>
+</nav>
+<main><iframe id="vista" title="Módulo"></iframe></main>
+<script>
+const MODULOS = [["kpis", "KPIs de mantenimiento", "kpis/"], ["costo", "Costo horario", "costo/"], ["compras", "Control de compras", "compras/"], ["hes", "Control de HES", "hes/"], ["salidas", "Salidas por equipo", "salidas/"], ["componentes", "Componentes mayores", "componentes/"]];
+function abrir() {
+  const alias = { solicitudes: 'compras' };   // nombres del portal de claude.ai
+  const partes = location.hash.slice(1).split('&');
+  let ancla = partes.shift();
+  ancla = alias[ancla] || ancla;
+  const m = MODULOS.find((x) => x[0] === ancla) || MODULOS[0];
+  document.querySelectorAll('nav a').forEach((a) => { if (a.dataset.m === m[0]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const v = document.getElementById('vista');
+  if (v.dataset.m !== m[0]) { v.dataset.m = m[0]; v.src = m[2] + (partes.length ? '#' + partes.join('&') : ''); document.title = m[1] + ' · SIG Operaciones Seprocal'; }
+}
+// los módulos avisan sus filtros para que el link de la portada se pueda compartir (#salidas&eq=...)
+addEventListener('message', (ev) => {
+  const v = document.getElementById('vista');
+  if (ev.source !== v.contentWindow || !ev.data || typeof ev.data.salidas !== 'string') return;
+  history.replaceState(null, '', '#' + v.dataset.m + (ev.data.salidas ? '&' + ev.data.salidas : ''));
+});
+addEventListener('hashchange', abrir);
+abrir();
+</script>
+</body>
+</html>

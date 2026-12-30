@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2019-03-05", "0020000445", "SEG0000230", "ARNES DE SEGURIDAD FBH FALLTECH 4 ARGOLLAS 7017SMFD / FS99281-EFD", "", "POR DEFINIR", "SEG - LINEA DE CAIDAS", 10.0, "UNI", 488.0, "SALIDA TRANSF. ENTRE ALMACENES", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "", "", "", "SOLICITADO POR CORREO: ASUNTO: ENVÍO CARAHUACRA - ATACOCHA | PEDIDO 009-00186 / 011-00002.", "ALMLIMA2"]
+]}

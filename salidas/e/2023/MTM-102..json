@@ -1,0 +1,5 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2023-03-09", "0020016297", "ACF0000368", "TUBO RECT A500-B 100 X 50 X 6.0MM X 6.0MTS (4\"X2\"X6.0)", "", "CONSUMIBLES Y MATERIALES", "NO DEFINIDO", 2.0, "UNI", 188.53, "SALIDA CONSUMO LIMA", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "", "", "", "", "JZARABIA"],
+["2023-03-09", "0020016297", "ACF0000238", "TUBO RECTANGULAR 40MM X 80MM X 3.0MM X 6.00MTS", "", "CONSUMIBLES Y MATERIALES", "NO DEFINIDO", 6.0, "UNI", 228.0, "SALIDA CONSUMO LIMA", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "", "", "", "", "JZARABIA"],
+["2023-03-09", "0020016297", "ACF0000092", "PLATINA A-36, 1/4\" X 4\" X 6.0, MTS, (6.4MM X 101.6MM)", "", "CONSUMIBLES Y MATERIALES", "NO DEFINIDO", 2.0, "UNI", 59.32, "SALIDA CONSUMO LIMA", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "", "", "", "", "JZARABIA"]
+]}

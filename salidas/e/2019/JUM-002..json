@@ -1,0 +1,8 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2019-10-29", "0020001370", "EQM0007725", "MANGUERA 6-JIC8X3.40MTS-R-R-R2", "", "MANGUERAS Y CONECTORES", "NO DEFINIDO", 2.0, "UNI", 37.96, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "NONALAYA CARHUAMANTA LUIS", "", "", "", "bvargas"],
+["2019-10-29", "0020001366", "EQM0006638", "HEADLIGHT", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 295.8, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"],
+["2019-07-16", "0020001025", "EQM0007790", "BEARING KIT", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 430.0, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "bvargas"],
+["2019-07-16", "0020001025", "EQM0007789", "SEAL KIT", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 465.0, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "bvargas"],
+["2019-07-16", "0020001025", "EQM0005250", "VAVULA DE ALIVIO DE ENGRASE DE 1/8” NPT - 600PSI", "0404 60204", "REPUESTOS", "", 2.0, "UNI", 90.0, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "bvargas"],
+["2019-04-12", "0020000639", "EQM0002616", "BUSHING | 5750531784", "3128 3219 86", "REPUESTOS", "", 2.0, "UNI", 92.6, "SALIDA CONSUMO TALLER", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "REGULARIZACIÓN REF. A LA FACTURA E001-79", "bvargas"]
+]}

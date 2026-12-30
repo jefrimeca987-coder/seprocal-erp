@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2023-01-06", "0370020043", "HM00000426", "CANDADO 60MM | FORTE", "", "POR DEFINIR", "HM - HERRAMIENTAS VARIAS, MANUALES, ELECTORNICAS, NEUMATICAS, OTROS", 2.0, "UNI", 22.28, "SALIDA POR CONSUMO", "", "MARSA - MANTTO TRACK CORRECT", "MARSA", "LUQUE HUAMAN RONALD G", "", "", "", "LOGMARSA"],
+["2023-01-06", "0370020043", "EQM0014112", "FAROS LED 3700 LUMENES SCORPIUS N4406 - NORDICLIGHTS", "", "REPUESTOS", "", 4.0, "UNI", 1000.0, "SALIDA POR CONSUMO", "", "MARSA - MANTTO TRACK CORRECT", "MARSA", "LUQUE HUAMAN RONALD G", "", "", "", "LOGMARSA"]
+]}

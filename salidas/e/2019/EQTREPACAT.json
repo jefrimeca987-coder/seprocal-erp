@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2019-02-28", "0020000382", "SEG0000230", "ARNES DE SEGURIDAD FBH FALLTECH 4 ARGOLLAS 7017SMFD / FS99281-EFD", "", "POR DEFINIR", "SEG - LINEA DE CAIDAS", 4.0, "UNI", 195.2, "SALIDA TRANSF. ENTRE ALMACENES", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "", "", "", "SOLICITADO VÍA CORREO ELECTRÓNICO: ASUNTO: ENVIÓ A CARAHUACRA | PEDIDO 009-00178. EN EL EQUIPO COLOQUE EQTREPACAT PARA PODER GENERAR LA TRANSFERENCIA DEBIDO A QUE ESA OPCIÓN ME RESTRINGE, YA QUE TANTO EL PEDIDO COMO LA OC NO INDICA A QUE EQUIPO VA DIRIGIDO.", "ALMLIMA2"]
+]}

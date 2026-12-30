@@ -1,0 +1,5 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2020-03-09", "0020003538", "EQM0009613", "BRIDA PARA TUBERIA DE 3\" HD", "", "REPUESTOS", "NO DEFINIDO", 20.0, "UNI", 373.33, "SALIDA CONSUMO TALLER", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "HERRERA QUISPE, JOSE PELAYO", "", "", "", "bvargas"],
+["2020-02-21", "0020003047", "EQM0009331", "RELE ENCAPSULADO 11 PINES CON BASE (250V AC 16A)", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 63.0, "SALIDA CONSUMO TALLER", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "", "", "", "", "bvargas"],
+["2020-01-27", "0020003193", "EQM0001719", "CHAPA DE CONTACTO 5 TIEMPOS0704 36016", "", "CONSUMIBLES Y MATERIALES", "", 1.0, "UNI", 99.3, "SALIDA CONSUMO TALLER", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "", "", "", "REF ING 0020001452 27/11/19", "bvargas"]
+]}

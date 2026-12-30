@@ -1,0 +1,6 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2021-05-15", "0020008384", "EQM0005302", "FLUSHING HEAD", "3115 5044 05", "REPUESTOS", "", 1.0, "UNI", 1400.0, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "JZARABIA"],
+["2021-05-15", "0020008384", "EQM0005050", "CONNECT. PLATE", "3115 5043 12", "REPUESTOS", "", 1.0, "UNI", 1200.0, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "JZARABIA"],
+["2021-05-15", "0020008384", "EQM0004145", "STOP RING", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 759.99, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "JZARABIA"],
+["2021-05-15", "0020008384", "EQM0004042", "GUIA", "3115 5045 01", "REPUESTOS", "", 1.0, "UNI", 810.0, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "JZARABIA"]
+]}

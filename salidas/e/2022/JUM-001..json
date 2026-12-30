@@ -1,0 +1,5 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2022-06-21", "0020013430", "EQM0014887", "VOLTMETER", "3217 9277 39", "REPUESTOS", "", 1.0, "UNI", 410.0, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "JZARABIA"],
+["2022-06-21", "0020013430", "EQM0006631", "SAFETYRELAY", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 412.78, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "JZARABIA"],
+["2022-06-21", "0020013430", "EQM0002942", "RELE DE FASE SECUENCIAL K50", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 172.74, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "JZARABIA"]
+]}

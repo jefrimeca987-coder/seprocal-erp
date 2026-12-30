@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2020-11-18", "0020006190", "EQM0001218", "BASE - TOPE DE GOMA | FRENO CENTRIFUGO", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 18.67, "SALIDA CONSUMO LIMA", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "SANCHEZ RAMIREZ DAVID JOSE", "", "", "1655", "bvargas"],
+["2020-06-24", "0070002639", "SEG0000493", "ANTEOJOS (GG-50) C/MALLA ACERO INOX BANDA ELASTICA AJUSTABLE - ELVEX", "", "POR DEFINIR", "SEG - LINEA VISUAL", 1.0, "UNI", 9.1, "SALIDA POR CONSUMO", "", "CMH - VER - CD OPER", "HORIZONTE", "GIRON CONDORI MICHAEL", "", "", "", "LOGIHORI"]
+]}

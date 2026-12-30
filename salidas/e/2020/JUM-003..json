@@ -1,0 +1,6 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2020-11-11", "0020005854", "EQM0010784", "ESTATOR PARA ARRANCADOR DEUTZ 24VDC 4.0KW", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 126.34, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "", "", "", "", "bvargas"],
+["2020-01-03", "0020003236", "EQM0008953", "ADAPTADOR 6 MBSPP-8 MJ LARGO 11CM", "", "REPUESTOS", "NO DEFINIDO", 2.0, "UNI", 14.92, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "REF ING 0020001313", "bvargas"],
+["2020-01-03", "0020003034", "EQM0005914", "DOUBLE CH.VALVE", "9106 0630 10", "REPUESTOS", "", 3.0, "UNI", 600.0, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "JUM-003", "bvargas"],
+["2020-01-03", "0020003034", "EQM0004345", "SENSOR CAUDAL", "3217 9955 30", "REPUESTOS", "", 1.0, "UNI", 500.0, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "JUM-003", "bvargas"]
+]}

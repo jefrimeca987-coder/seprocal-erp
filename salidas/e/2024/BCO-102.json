@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2024-10-12", "0370044838", "EQM0002974", "VALVULA REGULADORA DE AVANCE", "0404 72002", "REPUESTOS", "", 1.0, "UNI", 509.9, "SALIDA POR CONSUMO", "", "MARSA - SOS - MANTTO REPUESTOS TRACK", "MARSA", "CHOQUE QUISPE DIEGO", "", "", "", "LOGMARSA"],
+["2024-10-12", "0370044838", "EQM0001583", "CAMARA 9.00-20", "", "LLANTAS", "", 1.0, "UNI", 21.0, "SALIDA POR CONSUMO", "", "MARSA - SOS - MANTTO REPUESTOS TRACK", "MARSA", "CHOQUE QUISPE DIEGO", "", "", "", "LOGMARSA"]
+]}

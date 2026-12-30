@@ -1,0 +1,5 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2022-06-15", "0020013351", "VER0000175", "MANGUERA PASACABLE CORRUGADO 3/8\" ABIERTO", "", "MANGUERAS Y CONECTORES", "NO DEFINIDO", 20.0, "MT", 5.2, "SALIDA CONSUMO LIMA", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "GUZMAN POMA GIOVANNY JHONNY", "", "", "", "JZARABIA"],
+["2022-06-15", "0020013351", "SEG00000037", "CIRCULINA ESTROBOSCOPICA AZUL ECCO 24 V", "RM9199LB", "POR DEFINIR", "SEG - OTROS COMPRAS DE SEGURIDAD", 1.0, "UNI", 98.2, "SALIDA CONSUMO LIMA", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "GUZMAN POMA GIOVANNY JHONNY", "", "", "", "JZARABIA"],
+["2022-06-15", "0020013351", "EQM0003680", "CORTA CORRIENTE ON/OFF (SWICHT MASTER)", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 105.87, "SALIDA CONSUMO LIMA", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "GUZMAN POMA GIOVANNY JHONNY", "", "", "", "JZARABIA"]
+]}

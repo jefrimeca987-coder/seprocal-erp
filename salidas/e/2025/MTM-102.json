@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2025-01-24", "0370047394", "EQM0002706", "FILTRO DE AIRE I | AF25795 - P783730", "563416", "FILTROS", "EQM - FILTROS COMBUSTIBLE, AIRE, ACEITE", 1.0, "UNI", 34.12, "SALIDA POR CONSUMO", "", "MARSA - SOS - MANTTO REPUESTOS TRACK", "MARSA", "CHOQUE QUISPE DIEGO", "", "CONS005268", "", "WPOZO"],
+["2025-01-24", "0370047394", "EQM0002324", "FILTRO DE AIRE II | P783731 - AF25794", "563415", "FILTROS", "EQM - FILTROS COMBUSTIBLE, AIRE, ACEITE", 1.0, "UNI", 24.36, "SALIDA POR CONSUMO", "", "MARSA - SOS - MANTTO REPUESTOS TRACK", "MARSA", "CHOQUE QUISPE DIEGO", "", "CONS005268", "", "WPOZO"]
+]}

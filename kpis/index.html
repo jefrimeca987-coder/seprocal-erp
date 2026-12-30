@@ -1,0 +1,838 @@
+<!doctype html><html lang="es"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><script>/* Dentro del portal ERP: toma el tema y la descarga de PDF de la página principal */if(window.parent!==window){document.documentElement.classList.add("embebido");try{var t=window.parent.document.documentElement.getAttribute("data-theme");if(t)document.documentElement.setAttribute("data-theme",t);if(!window.claude&&window.parent.claude)window.claude=window.parent.claude}catch(e){}}</script></head><body>
+<title>KPIs de Mantenimiento Trackless</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: encabezado con logo y pestañas · Resumen: 10 indicadores (5×2) con semáforo, flotas | paradas, 3 tarjetas de lectura
+   · Por equipo: tabla (clic = filtra) y debajo Pareto | Top de paradas · Cómo se calcula */
+:root {
+  --bg: #f1f0ee; --panel: #ffffff; --soft: #f7f6f4; --ink: #262626; --muted: #6b6b6b; --line: #e3e0dc; --line-strong: #cbc8c2;
+  --char: #4d4d4d;                                  /* gris del texto "Seprocal" */
+  --accent: #f39200; --accent-soft: #fff2de; --accent-ink: #b86e00;   /* naranja de las montañas */
+  --s2: #4d4d4d; --s-mttr: #cbc5bd;
+  --ok: #2e8540; --ok-soft: #e3f3e7; --bad: #c8372d; --bad-soft: #fbe3e0; --warn: #b8860b;
+  --shadow: 0 1px 2px rgb(40 30 20 / .06), 0 2px 8px rgb(40 30 20 / .04);
+  --f: Tahoma, Verdana, "Segoe UI", Geneva, sans-serif;
+  --r: 8px; --gap: 14px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #171717; --panel: #222222; --soft: #2a2a2a; --ink: #ececec; --muted: #a8a8a8; --line: #353535; --line-strong: #4a4a4a; --char: #d9d9d9;
+  --accent: #ffa31a; --accent-soft: #3a2a12; --accent-ink: #ffbf5e; --s2: #d4d4d4; --s-mttr: #5d5852;
+  --ok: #5cc274; --ok-soft: #1d3324; --bad: #f06b5f; --bad-soft: #3b211e; --warn: #e3b040; --shadow: none; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #171717; --panel: #222222; --soft: #2a2a2a; --ink: #ececec; --muted: #a8a8a8; --line: #353535; --line-strong: #4a4a4a; --char: #d9d9d9;
+  --accent: #ffa31a; --accent-soft: #3a2a12; --accent-ink: #ffbf5e; --s2: #d4d4d4; --s-mttr: #5d5852;
+  --ok: #5cc274; --ok-soft: #1d3324; --bad: #f06b5f; --bad-soft: #3b211e; --warn: #e3b040; --shadow: none; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f); font-size: 13px; line-height: 1.45 }
+.wrap { max-width: 1560px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+main.wrap { padding-block: 18px 22px; display: flex; flex-direction: column; gap: var(--gap); container-type: inline-size }
+[hidden] { display: none !important }
+button { font-family: var(--f) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+
+/* Encabezado: banda blanca con logo | título y filtros; pestañas y Exportar PDF sobre la franja naranja */
+header.band { background: var(--panel); color: var(--ink); border-bottom: 4px solid transparent; border-image: linear-gradient(90deg, #f8b820, #f08818) 1 }
+.head { padding-block: 18px 0; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between }
+.brand { display: flex; align-items: center; gap: 18px; min-width: 0 }
+.logo { flex: none; background: #ffffff; border-radius: 8px; padding: 4px 6px; line-height: 0 }
+.logo img { height: 64px; width: auto; display: block }
+.brand-sep { width: 1px; align-self: stretch; background: var(--line-strong) }
+.eyebrow { margin: 0 0 4px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+h1 { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2; color: var(--char); text-wrap: balance }
+.filters { display: flex; flex-wrap: wrap; gap: 12px }
+.filters label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted) }
+.filters select { height: 44px; min-width: 150px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--soft); color: var(--ink); font: 400 14px var(--f) }
+.tabs { display: flex; gap: 4px; padding-top: 14px; align-items: center; overflow-x: auto }
+.tabs button { border: 0; background: none; color: var(--muted); font-size: 14px; padding: 10px 14px 12px; min-height: 44px; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap }
+.tabs button:hover { color: var(--ink) }
+.tabs button[aria-selected="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent) }
+.tabs .pdf-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--soft); color: var(--ink); font-size: 13px }
+.tabs .pdf-btn:hover { border-color: var(--accent); color: var(--ink) }
+.tabs .pdf-btn:disabled { opacity: .6; cursor: progress }
+footer.pie { padding-block: 0 28px; font-size: 12px; color: var(--muted) }
+@media (max-width: 520px) { .logo img { height: 48px } .brand-sep { display: none } .brand { flex-wrap: wrap; gap: 10px } h1 { font-size: 21px } .big { font-size: 24px } .filters select { min-width: 0; width: 100% } .filters label { flex: 1 1 140px } }
+
+/* Bloques */
+.view { display: flex; flex-direction: column; gap: var(--gap) }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); min-width: 0; overflow: hidden; display: flex; flex-direction: column }
+.ch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 12px 16px 10px; border-bottom: 1px solid var(--line) }
+.ch h2 { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--char); display: flex; align-items: center; gap: 8px }
+.ch h2::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); flex: none }
+.ch .hint { font-size: .75rem; color: var(--muted) }
+.ch h2 .eqname { color: var(--accent-ink); letter-spacing: .04em }
+.cbody { padding: 12px 16px 14px }
+.cbody p { margin: 0 0 8px; font-size: .82rem; line-height: 1.65 } .cbody p:last-child { margin-bottom: 0 }
+.ok { color: var(--ok) !important } .bad { color: var(--bad) !important }
+
+/* Indicadores */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap) }
+@container (min-width: 720px) { .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)) } }
+/* Tarjetas como las de Costo horario: etiqueta, valor grande y una o dos líneas; borde superior rojo si está bajo la meta */
+.tile { background: var(--panel); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0 }
+.tile.flag { box-shadow: inset 0 3px 0 var(--bad) }
+.tile h3 { margin: 0; font-size: 13px; font-weight: 400; color: var(--muted) }
+.big { font-size: 28px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--ink) }
+.tile .meta, .tile .delta { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums }
+
+/* Resumen */
+.row1 { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap) }
+@container (min-width: 900px) { .row1 { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr) } .paradas .pbody { position: absolute; inset: 0; overflow: auto } .paradas .pwrap { position: relative; flex: 1; min-height: 360px } }
+.row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--gap) }
+.fleet { container-type: inline-size; container-name: fleet }
+.fhead { display: grid; grid-template-columns: 1fr 1fr; background: var(--soft); border-bottom: 1px solid var(--line) }
+.fhead div { font-size: .68rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: 7px 12px; text-align: center }
+.fhead div:first-child { display: none }
+.frow { display: grid; grid-template-columns: 1fr 1fr } .frow + .frow { border-top: 1px solid var(--line) }
+.fname { grid-column: 1 / -1; padding: 10px 14px 0; font-size: .92rem; font-weight: 700 }
+.fname small { display: block; font-weight: 400; font-size: .72rem; color: var(--muted) }
+.fchart { position: relative; min-height: 150px; padding: 4px; min-width: 0 }
+@container fleet (min-width: 560px) {
+  .fhead, .frow { grid-template-columns: minmax(7.5rem, .5fr) minmax(0, 1fr) minmax(0, 1fr) } .fhead div:first-child { display: block; text-align: left }
+  .fname { grid-column: auto; padding: 14px; border-right: 1px solid var(--line) } .fchart + .fchart { border-left: 1px solid var(--line) } }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 9px 16px; font-size: .72rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: auto; background: var(--soft) }
+.sw { display: inline-block; width: .65rem; height: .65rem; border-radius: 2px; margin-right: .35rem; vertical-align: -1px }
+.sw-ref { height: 0; border-top: 2px dashed var(--bad); border-radius: 0; vertical-align: 3px }
+.paradas { display: flex; flex-direction: column }
+.plist { list-style: none; margin: 0; padding: 0 }
+.pitem { padding: 10px 16px; border-top: 1px solid var(--line) } .pitem:first-child { border-top: 0 }
+.ptitle { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .92rem; font-weight: 700 }
+.pill { font-size: .72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--bad-soft); color: var(--bad); white-space: nowrap; font-variant-numeric: tabular-nums }
+.pfam { font-size: .72rem; color: var(--muted) }
+.pitem ul { margin: 5px 0 0; padding-left: 1rem; font-size: .78rem; color: var(--muted) }
+.pitem li { display: flex; justify-content: space-between; gap: 8px }
+.pitem li span:last-child { color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums }
+.empty { padding: 16px; font-size: .8rem; color: var(--muted); margin: 0 }
+ul.items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px }
+ul.items li { font-size: .82rem; line-height: 1.5; display: flex; gap: 9px; align-items: baseline }
+.dot { flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: var(--bad); transform: translateY(-1px) }
+.dot.warn { background: var(--accent) } .dot.okd { background: var(--ok) }
+.act + .act { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px }
+.act h3 { margin: 0 0 4px; font-size: .72rem; letter-spacing: .07em; display: flex; align-items: center; gap: 7px }
+.act p { margin: 0; font-size: .8rem; line-height: 1.6 }
+
+/* Por equipo */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 10px 16px; font-size: .78rem; color: var(--muted) }
+.toolbar b { color: var(--ink) }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden }
+.seg button { font-size: .76rem; font-weight: 700; color: var(--muted); background: var(--soft); border: 0; padding: 7px 13px; cursor: pointer }
+.seg button + button { border-left: 1px solid var(--line) }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #ffffff }
+.selchip { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 999px; padding: 4px 6px 4px 12px; cursor: pointer }
+.selchip span { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #ffffff; font-size: .7rem }
+.chips { display: flex; flex-wrap: wrap; gap: 8px }
+.chip { font-size: .74rem; padding: 3px 10px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums }
+.chip b { color: var(--ink); font-weight: 700 }
+.search { font: 400 .84rem var(--f); color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; width: min(100%, 15rem) }
+.tbox { overflow: auto }
+.tbox.eq { max-height: 30rem }
+table { width: 100%; border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums }
+th { position: sticky; top: 0; background: var(--panel); text-align: right; padding: 0; border-bottom: 2px solid var(--line); white-space: nowrap; z-index: 1 }
+th button, th span { display: block; font-size: .66rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); background: none; border: 0; padding: 9px 12px; width: 100%; text-align: inherit }
+th button { cursor: pointer } th button:hover { color: var(--ink) }
+th[aria-sort] button { color: var(--accent-ink) }
+th[aria-sort="ascending"] button::after { content: " ▲" } th[aria-sort="descending"] button::after { content: " ▼" }
+td { text-align: right; padding: 8px 12px; border-bottom: 1px solid var(--line); white-space: nowrap }
+th.l, td.l { text-align: left }
+#teq tr { cursor: pointer }
+#teq tr:hover td { background: var(--soft) }
+#teq tr.sel td { background: var(--accent-soft) }
+#teq tr.sel td:first-child { box-shadow: inset 4px 0 0 var(--accent) }
+td.eqc b { font-weight: 700 }
+.dmcell { display: flex; align-items: center; gap: 9px; justify-content: flex-end }
+.dmbar { position: relative; width: 84px; height: 7px; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; flex: none }
+.dmbar i { position: absolute; inset: 0 auto 0 0; background: var(--accent) } .dmbar i.badf { background: var(--bad) }
+.sem { display: inline-flex; align-items: center; gap: 6px }
+.sem::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok) }
+.sem.no::before { background: var(--bad) } .sem.na::before { background: var(--s-mttr) }
+.anal { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap) }
+@container (min-width: 1000px) { .anal { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) } }
+.pchart { position: relative; padding: 12px 12px 4px; flex: 1; min-height: 360px }
+.top td { vertical-align: top; padding-block: 9px }
+.top td.desc { white-space: normal; min-width: 12rem; max-width: 22rem }
+.top td.rk { color: var(--muted); font-weight: 700; width: 2rem }
+.top td.hh { font-weight: 700; color: var(--bad); font-size: .86rem }
+.top td.hh.pl { color: var(--accent-ink) }
+.tcol { display: flex; flex-direction: column; gap: var(--gap); min-width: 0 }
+.htot { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; padding: 12px 16px; background: var(--soft); border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums }
+.htot div { display: flex; flex-direction: column; gap: 1px; font-size: .74rem; color: var(--muted) }
+.htot b { font-size: 1.35rem; color: var(--ink); line-height: 1.2 }
+.htot .np b { color: var(--bad) } .htot .pl b { color: var(--accent-ink) }
+.top small { display: block; color: var(--muted); font-size: .7rem; margin-top: 1px }
+.tag { display: inline-block; font-size: .64rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--bad-soft); color: var(--bad); white-space: nowrap; vertical-align: 1px }
+.tag.pl { background: var(--accent-soft); color: var(--accent-ink) }
+.method { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: var(--gap) }
+.method .cbody div { font-size: .82rem; line-height: 1.6 } .method b { font-weight: 700 }
+.method ul { margin: 0; padding-left: 1.1rem; font-size: .82rem; line-height: 1.6 }
+
+svg { display: block; overflow: visible }
+.ax { fill: var(--muted); font: 400 10px var(--f) }
+.lab { font: 400 10px var(--f); fill: var(--ink) } .lab.badl { fill: var(--bad); font-weight: 700 }
+.tt { position: absolute; top: 0; left: 0; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 18px rgb(0 0 0 / .18); padding: 6px 9px; font: 400 .74rem var(--f); white-space: nowrap; opacity: 0; z-index: 3; font-variant-numeric: tabular-nums }
+.tt .h { color: var(--muted); font-weight: 700; margin-bottom: 2px }
+.state { padding: 40px 16px; text-align: center; color: var(--muted) }
+@media (prefers-reduced-motion: no-preference) { .tabs button, #teq tr td, .seg button { transition: color .15s, border-color .15s, background-color .15s } }
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="head">
+      <div class="brand">
+        <div class="logo"><img src="logo.png" alt="Operaciones Seprocal"></div>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <div style="min-width:0">
+          <p class="eyebrow" id="eyebrow">Indicadores de mantenimiento</p>
+          <h1 id="titulo">Indicadores de mantenimiento</h1>
+        </div>
+      </div>
+      <div class="filters">
+        <label for="f-mes">Mes<select id="f-mes"></select></label>
+        <label for="f-sem">Semana<select id="f-sem"></select></label>
+        <label for="f-obra">Proyecto<select id="f-obra"></select></label>
+        <label for="f-flota">Flota<select id="f-flota"></select></label>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Secciones">
+      <button role="tab" id="tab-resumen" aria-controls="resumen" aria-selected="true">Resumen</button>
+      <button role="tab" id="tab-equipos" aria-controls="equipos" aria-selected="false">Indicadores por equipo</button>
+      <button role="tab" id="tab-metodo" aria-controls="metodo" aria-selected="false">Cómo se calcula</button>
+      <button type="button" class="pdf-btn" id="btn-pdf" title="Descarga en PDF la pestaña visible con los filtros aplicados">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span id="btn-pdf-txt">Exportar PDF</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="state" id="estado">Cargando…</div>
+
+  <section class="view" id="resumen" role="tabpanel" aria-labelledby="tab-resumen" hidden>
+    <div class="tiles">
+      <div class="tile" id="k-dm"><h3>Disponibilidad mecánica</h3><div class="big" id="t-dm"></div><div class="meta" id="t-dm-d"></div></div>
+      <div class="tile" id="k-conf"><h3>Confiabilidad</h3><div class="big" id="t-conf"></div><div class="meta" id="t-conf-d"></div></div>
+      <div class="tile" id="k-mtbf"><h3>MTBF</h3><div class="big" id="t-mtbf"></div><div class="meta">horas trabajadas por parada</div><div class="delta" id="t-mtbf-d"></div></div>
+      <div class="tile" id="k-mttr"><h3>MTTR</h3><div class="big" id="t-mttr"></div><div class="meta">horas de parada por parada</div><div class="delta" id="t-mttr-d"></div></div>
+      <div class="tile"><h3>Número de paradas</h3><div class="big" id="t-np"></div><div class="meta">eventos no planificados</div><div class="delta" id="t-np-d"></div></div>
+      <div class="tile"><h3>Utilización</h3><div class="big" id="t-util"></div><div class="meta">horas trabajadas ÷ horas con registro</div></div>
+      <div class="tile"><h3>Horas trabajadas</h3><div class="big" id="t-htrab"></div><div class="meta" id="t-hprog"></div></div>
+      <div class="tile"><h3>Horas de parada</h3><div class="big" id="t-hpar"></div><div class="meta" id="t-hnp"></div></div>
+      <div class="tile"><h3>Parada no planificada</h3><div class="big" id="t-pnp"></div><div class="meta">de las horas de parada</div></div>
+      <div class="tile" id="k-bajo"><h3>Equipos bajo meta</h3><div class="big" id="t-bajo"></div><div class="meta" id="t-bajo-de"></div></div>
+    </div>
+
+    <div class="row1">
+      <section class="card fleet" id="flotas">
+        <div class="ch"><h2>Desempeño semanal por flota</h2><span class="hint">S = semana del año · en rojo: bajo la meta</span></div>
+        <div class="fhead"><div>Flota</div><div>Disponibilidad vs utilización</div><div>Confiabilidad, MTBF, MTTR</div></div>
+        <div id="frows"></div>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--accent)"></i>Disponibilidad / MTBF</span>
+          <span><i class="sw" style="background:var(--s2)"></i>Utilización / Confiabilidad</span>
+          <span><i class="sw" style="background:var(--s-mttr)"></i>MTTR</span>
+          <span><i class="sw sw-ref"></i>Meta de disponibilidad</span>
+        </div>
+      </section>
+      <section class="card paradas" id="paradas">
+        <div class="ch"><h2 id="par-tit">Principales paradas del mes</h2></div>
+        <div class="pwrap"><div class="pbody">
+          <ul class="plist" id="plist"></ul>
+          <p class="empty" id="p-vacio" hidden>Todos los equipos cumplen las metas de disponibilidad mecánica y confiabilidad en el periodo seleccionado.</p>
+        </div></div>
+      </section>
+    </div>
+
+    <div class="row2">
+      <div class="card"><div class="ch"><h2 id="res-tit">Resumen del mes</h2></div><div class="cbody" id="resumen-txt"></div></div>
+      <div class="card"><div class="ch"><h2>Hallazgos clave</h2></div><div class="cbody"><ul class="items" id="hall"></ul></div></div>
+      <div class="card"><div class="ch"><h2>Acciones prioritarias</h2></div><div class="cbody" id="acc"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="equipos" role="tabpanel" aria-labelledby="tab-equipos" hidden>
+    <div class="card">
+      <div class="ch">
+        <h2>Indicadores por equipo</h2>
+        <span class="hint">Haz clic en un equipo para ver su Pareto y sus paradas más largas</span>
+      </div>
+      <div class="ch" style="padding-block:10px">
+        <div class="chips" id="chips"></div>
+        <input class="search" id="buscar" type="search" placeholder="Buscar equipo o flota" aria-label="Buscar equipo o flota">
+      </div>
+      <div class="tbox eq"><table id="tabla-eq">
+        <thead><tr>
+          <th class="l" data-k="equipo"><button>Equipo</button></th>
+          <th class="l" data-k="familia"><button>Flota</button></th>
+          <th data-k="dm" aria-sort="ascending"><button>Disponibilidad</button></th>
+          <th data-k="conf"><button>Confiabilidad</button></th>
+          <th data-k="mtbf"><button>MTBF</button></th>
+          <th data-k="mttr"><button>MTTR</button></th>
+          <th data-k="np"><button>Paradas</button></th>
+          <th data-k="hnp"><button>H. no planif.</button></th>
+          <th data-k="htrab"><button>H. trabajadas</button></th>
+        </tr></thead>
+        <tbody id="teq"></tbody>
+      </table></div>
+    </div>
+
+    <div class="toolbar">
+      <span>Pareto</span>
+      <div class="seg" role="group" aria-label="Tipo de parada del Pareto">
+        <button data-modo="np" aria-pressed="true">No planificadas</button>
+        <button data-modo="todas" aria-pressed="false">Todas las paradas</button>
+      </div>
+      <button class="selchip" id="selchip" hidden title="Quitar filtro de equipo"><b id="selname"></b><span aria-hidden="true">✕</span></button>
+      <span id="pareto-nota"></span>
+    </div>
+
+    <div class="anal">
+      <div class="card">
+        <div class="ch"><h2>Pareto de horas de parada por sistema <span class="eqname" id="pt-eq"></span></h2></div>
+        <div class="pchart" id="pareto"></div>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--accent)"></i>Sistemas que suman el 80 % de las horas</span>
+          <span><i class="sw" style="background:var(--s-mttr)"></i>Resto</span>
+          <span><i class="sw" style="background:var(--s2)"></i>% acumulado</span>
+          <span><i class="sw sw-ref"></i>80 %</span>
+        </div>
+      </div>
+      <div class="tcol">
+        <div class="card">
+          <div class="ch"><h2 id="top-tit">Top 10 paradas no planificadas</h2><span class="hint" id="top-hint"></span></div>
+          <div class="htot" id="htot"></div>
+          <div class="tbox"><table class="top">
+            <thead><tr><th class="l"><span>#</span></th><th class="l"><span>Equipo · OT</span></th><th class="l"><span>Sistema · descripción</span></th><th class="l"><span>Inicio</span></th><th class="l"><span>Fin</span></th><th><span>Horas</span></th></tr></thead>
+            <tbody id="ttop"></tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <div class="ch"><h2 id="topp-tit">Top 10 paradas planificadas</h2><span class="hint" id="topp-hint"></span></div>
+          <div class="tbox"><table class="top">
+            <thead><tr><th class="l"><span>#</span></th><th class="l"><span>Equipo · OT</span></th><th class="l"><span>Sistema · descripción</span></th><th class="l"><span>Inicio</span></th><th class="l"><span>Fin</span></th><th><span>Horas</span></th></tr></thead>
+            <tbody id="ttopp"></tbody>
+          </table></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="revisar" hidden>
+      <div class="ch"><h2>Registros a corregir en SIG</h2><span class="hint">OT con más de un mes de parada: parecen errores de fecha y no entran en el cálculo</span></div>
+      <div class="tbox"><table>
+        <thead><tr><th class="l"><span>OT</span></th><th class="l"><span>Equipo</span></th><th class="l"><span>Obra</span></th><th class="l"><span>Inicio</span></th><th class="l"><span>Fin</span></th><th><span>Horas parada</span></th><th class="l"><span>Descripción</span></th></tr></thead>
+        <tbody id="trev"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="view" id="metodo" role="tabpanel" aria-labelledby="tab-metodo" hidden>
+    <div class="method">
+      <div class="card"><div class="ch"><h2>Indicadores</h2></div><div class="cbody" style="display:flex;flex-direction:column;gap:8px">
+        <div><b>Disponibilidad mecánica</b> = (horas programadas − horas de parada) ÷ horas programadas. Horas programadas = días × equipos × 24. Cuenta paradas planificadas y no planificadas. Meta <span class="m-dm"></span>.</div>
+        <div><b>Número de paradas</b> = eventos con Planificado = "No", por su fecha de inicio.</div>
+        <div><b>MTBF</b> = horas trabajadas ÷ número de paradas (mínimo 1).</div>
+        <div><b>MTTR</b> = horas de parada (todas) ÷ número de paradas (mínimo 1).</div>
+        <div><b>Confiabilidad</b> = MTBF ÷ (MTBF + MTTR). Meta <span class="m-conf"></span>.</div>
+        <div><b>Utilización</b> = horas trabajadas ÷ (días con registro × 24): el promedio por turno de 12 h.</div>
+      </div></div>
+      <div class="card"><div class="ch"><h2>Datos y reglas</h2></div><div class="cbody" style="display:flex;flex-direction:column;gap:8px">
+        <div><b>Horas trabajadas</b>: Jumbo = percusión 1 + 0,3 × diésel; Bolter = eléctrico 1 + 0,3 × diésel; resto = diésel.</div>
+        <div><b>Parada no planificada</b> = horas de parada no planificada ÷ horas de parada totales.</div>
+        <div><b>Equipos bajo meta</b> = equipos con disponibilidad bajo <span class="m-dm"></span> o confiabilidad bajo <span class="m-conf"></span>.</div>
+        <div><b>Pareto</b> = horas de parada por sistema; no incluye eventos sin sistema registrado en SIG.</div>
+        <div><b>Top de paradas</b> = OT con más horas de parada, en dos cuadros: no planificadas y planificadas. Encima, las horas totales de parada del periodo (todas las OT, también las que no entran en el top). Por equipo se muestran sus 5 más largas de 1 h o más por tipo.</div>
+        <div><b>Acciones</b>: MTTR elevado sobre <span class="l-mttr"></span>; MTBF bajo por debajo de <span class="l-mtbf"></span>.</div>
+        <div id="generado" style="color:var(--muted)"></div>
+      </div></div>
+      <div class="card"><div class="ch"><h2>Diferencias con el Power BI</h2></div><div class="cbody"><ul>
+        <li>Las fórmulas son las del Power BI "Presentación Semanal - Inmaculada"; los datos vienen de la descarga diaria de SIG Advanced.</li>
+        <li>El horómetro de SIG es mensual por equipo: las horas de cada semana se reparten en partes iguales entre los días del primer al último registro del mes. Los totales del mes no cambian.</li>
+        <li>Los equipos de cada obra son los que tienen horómetro ese mes; los eventos de equipos sin horómetro en el mes no entran.</li>
+        <li>Orden padre: si está vacía, cuenta la OT de la columna A; si tiene dato, la OT es hija y solo cuentan las horas y la configuración de su OT padre (las horas de la hija se ignoran). Si la OT padre no está en el Registro de Eventos, el grupo cuenta una sola vez con su primera hija.</li>
+        <li>Las OT con más de 744 h de parada se excluyen y se listan en "Registros a corregir en SIG".</li>
+        <li>El Registro de Eventos se descarga desde el 1 de agosto de 2026: agosto no tiene comparación con el mes anterior.</li>
+        <li>Semana = semana del año que empieza en domingo (WEEKNUM). La semana que cruza el fin de mes se parte: cada mes muestra solo sus días, y se compara con la semana anterior aunque esté partida.</li>
+      </ul></div></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap pie" id="pie"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+(() => {
+const n0 = new Intl.NumberFormat('es-PE', {maximumFractionDigits: 0});
+const n1 = new Intl.NumberFormat('es-PE', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const s0 = new Intl.NumberFormat('es-PE', {maximumFractionDigits: 0, signDisplay: 'exceptZero'});
+const s1 = new Intl.NumberFormat('es-PE', {minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'exceptZero'});
+const MESL = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const ok = (v) => v != null && Number.isFinite(v);
+const pct = (v) => ok(v) ? n1.format(v) + ' %' : '—';
+const pct0 = (v) => ok(v) ? n0.format(v) + ' %' : '—';
+const hrs = (v) => ok(v) ? n1.format(v) + ' h' : '—';
+const hk = (v) => ok(v) ? n0.format(v) + ' h' : '—';
+const mlong = (m) => { const [y, mm] = m.split('-'); return MESL[+mm - 1] + ' de ' + y; };
+const flong = (d) => { const [y, mm, dd] = d.split('-'); return +dd + ' de ' + MESL[+mm - 1] + ' de ' + y; };
+const fh = (s) => s ? s.slice(3, 5) + '/' + s.slice(0, 2) + ' ' + s.slice(6, 11) : '';
+const titulo = (o) => o === 'TODAS' ? 'Todos los proyectos' : o.toLowerCase().replace(/(^|[\s-])\p{L}/gu, (c) => c.toUpperCase());
+const tflota = (f) => f === 'TODAS' ? 'Todas las flotas' : f;
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+let D, M, S = {tab: 'resumen', sort: {k: 'dm', dir: 1}, q: '', modo: 'np', eq: null, sem: ''};
+// Periodo elegido: el mes ("2026-11") o una semana del mes ("2026-11-S45"); en datos.json la columna "mes" trae el periodo
+const per = () => S.sem || S.mes;
+const semInfo = () => S.sem ? (D.semanas[S.mes] || []).find((s) => s[0] === S.sem) : null;
+const dcorta = (d) => +d.slice(8, 10) + ' ' + MESL[+d.slice(5, 7) - 1].slice(0, 3);
+const semTxt = (s) => 'Semana ' + s[1] + ' · ' + (s[2] === s[3] ? dcorta(s[2]) : +s[2].slice(8, 10) + '–' + dcorta(s[3]));
+const unidad = () => S.sem ? 'semana' : 'mes';
+const periodoLargo = () => { const s = semInfo(); return s ? 'la semana ' + s[1] + ' (' + (s[2] === s[3] ? flong(s[2]) : +s[2].slice(8, 10) + ' al ' + flong(s[3])) + ')' : mlong(S.mes); };
+// Filas del proyecto, periodo y flota elegidos: los totales traen 'flota' (con TODAS); semanal y por equipo, 'familia'.
+// El gráfico semanal por flota siempre muestra el mes completo.
+// La tabla por equipo solo trae filas de cada obra: "Todos los proyectos" las junta.
+const pick = (t) => (D.idx[t] || []).filter((r) => (r.obra === S.obra || (t === 'equipos' && S.obra === 'TODAS')) && r.mes === (t === 'semanal' ? S.mes : per()) &&
+  ('flota' in r ? r.flota === S.flota : S.flota === 'TODAS' || r.familia === S.flota));
+function llenarSemanas() {
+  const ss = $('f-sem'); ss.replaceChildren(new Option('Todo el mes', ''));
+  (D.semanas[S.mes] || []).forEach((s) => ss.add(new Option(semTxt(s), s[0])));
+  if (!(D.semanas[S.mes] || []).some((s) => s[0] === S.sem)) S.sem = '';
+  ss.value = S.sem;
+}
+
+/* ---------- Pestañas y controles ---------- */
+const TABS = ['resumen', 'equipos', 'metodo'];
+function showTab(name) {
+  if (!TABS.includes(name)) name = 'resumen';
+  S.tab = name;
+  TABS.forEach((t) => { $('tab-' + t).setAttribute('aria-selected', String(t === name)); $(t).hidden = !D || t !== name || !S.hasData; });
+  if (location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name);
+  if (name === 'resumen') drawFleet();
+  if (name === 'equipos') drawPareto();
+}
+TABS.forEach((t) => $('tab-' + t).addEventListener('click', () => showTab(t)));
+window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+  S.modo = b.dataset.modo;
+  document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  drawDetail();
+}));
+function selectEq(eq) {
+  S.eq = S.eq === eq ? null : eq;
+  document.querySelectorAll('#teq tr').forEach((tr) => tr.classList.toggle('sel', tr.dataset.eq === S.eq));
+  drawDetail();
+}
+$('selchip').addEventListener('click', () => selectEq(S.eq));
+
+// datos.json = índice; las tablas de cada mes están en datos/AAAA-MM.json y se cargan al elegir el mes
+const leer = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const cacheMes = {};
+function cargarMes(mes) {
+  if (!cacheMes[mes]) cacheMes[mes] = leer('datos/' + mes + '.json').then((d) => {
+    const idx = {}; for (const [t, x] of Object.entries(d.tablas)) idx[t] = x.filas.map((f) => Object.fromEntries(x.cols.map((c, i) => [c, f[i]])));
+    return idx;
+  }).catch((e) => { delete cacheMes[mes]; throw e; });
+  return cacheMes[mes];
+}
+const sinDatos = () => { $('estado').hidden = false; $('estado').textContent = 'No se pudieron cargar los datos. Vuelve a publicar el reporte.'; };
+leer('datos.json').then((d) => {
+  D = d; M = d.metas;
+  return cargarMes(d.meses[d.meses.length - 1]).then((idx) => { D.idx = idx; return d; });
+}).then((d) => {
+  const so = $('f-obra'), sm = $('f-mes'), sf = $('f-flota');
+  d.obras.forEach((o) => so.add(new Option(titulo(o), o)));
+  d.meses.forEach((m) => sm.add(new Option(mlong(m), m)));
+  const fpos = (f) => f === 'TODAS' ? -1 : ORDEN.includes(f) ? ORDEN.indexOf(f) : ORDEN.length;
+  [...d.flotas].sort((a, b) => fpos(a) - fpos(b) || a.localeCompare(b)).forEach((f) => sf.add(new Option(tflota(f), f)));
+  const o0 = store.get('kpis-obra'); S.obra = d.obras.includes(o0) ? o0 : 'TODAS';
+  const f0 = store.get('kpis-flota'); S.flota = d.flotas.includes(f0) ? f0 : 'TODAS';
+  S.mes = d.meses[d.meses.length - 1];
+  so.value = S.obra; sm.value = S.mes; sf.value = S.flota;
+  llenarSemanas();
+  so.addEventListener('change', () => { S.obra = so.value; store.set('kpis-obra', S.obra); render(); });
+  sf.addEventListener('change', () => { S.flota = sf.value; store.set('kpis-flota', S.flota); render(); });
+  sm.addEventListener('change', () => {
+    const mes = sm.value; S.sem = ''; sm.disabled = true;
+    cargarMes(mes).then((idx) => { S.mes = mes; D.idx = idx; llenarSemanas(); render(); })
+      .catch(() => { sm.value = S.mes; $('estado').hidden = false; $('estado').textContent = 'No se pudieron cargar los datos de ' + mlong(mes) + '. Intenta de nuevo.'; })
+      .finally(() => { sm.disabled = false; });
+  });
+  $('f-sem').addEventListener('change', (e) => { S.sem = e.target.value; render(); });
+  document.querySelectorAll('.m-dm').forEach((e) => { e.textContent = pct0(M.dm); });
+  document.querySelectorAll('.m-conf').forEach((e) => { e.textContent = pct0(M.conf); });
+  document.querySelectorAll('.l-mttr').forEach((e) => { e.textContent = n0.format(M.mttr) + ' h'; });
+  document.querySelectorAll('.l-mtbf').forEach((e) => { e.textContent = n0.format(M.mtbf) + ' h'; });
+  $('generado').textContent = 'Datos generados el ' + d.generado + '.';
+  document.querySelectorAll('#tabla-eq th[data-k]').forEach((th) => th.querySelector('button').addEventListener('click', () => {
+    const k = th.dataset.k; S.sort = {k, dir: S.sort.k === k ? -S.sort.dir : (['equipo', 'familia', 'dm', 'conf', 'mtbf'].includes(k) ? 1 : -1)}; drawTable();
+  }));
+  $('buscar').addEventListener('input', (e) => { S.q = e.target.value.trim().toLowerCase(); drawTable(); });
+  $('teq').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-eq]'); if (tr) selectEq(tr.dataset.eq); });
+  render();
+  showTab(location.hash.slice(1) || 'resumen');
+  let w = 0; new ResizeObserver(() => { const nw = $('frows').clientWidth; if (nw && Math.abs(nw - w) > 4) { w = nw; drawFleet(); } }).observe($('frows'));
+  let wp = 0; new ResizeObserver(() => { const nw = $('pareto').clientWidth; if (nw && Math.abs(nw - wp) > 4) { wp = nw; drawPareto(); } }).observe($('pareto'));
+}).catch(sinDatos);
+
+function trend(e, v, goodUp) {
+  e.classList.toggle('ok', ok(v) && (goodUp ? v >= 0 : v <= 0));
+  e.classList.toggle('bad', ok(v) && (goodUp ? v < 0 : v > 0));
+  e.textContent = ok(v) ? (v > 0 ? '▲ ' : v < 0 ? '▼ ' : '') + s0.format(v) + ' % vs ' + unidad() + ' anterior' : 'sin ' + unidad() + ' anterior';
+}
+function render() {
+  const k = pick('kpis')[0];
+  S.hasData = !!k;
+  const [yy, mm] = S.mes.split('-');
+  const lugar = titulo(S.obra) + (S.flota !== 'TODAS' ? ' · ' + S.flota : '');
+  const si = semInfo();
+  $('eyebrow').textContent = 'Indicadores de mantenimiento · ' + MESL[+mm - 1] + ' ' + yy + (si ? ' · ' + semTxt(si).toLowerCase() : '');
+  $('res-tit').textContent = 'Resumen de' + (S.sem ? ' la semana' : 'l mes');
+  $('par-tit').textContent = 'Principales paradas de' + (S.sem ? ' la semana' : 'l mes');
+  $('titulo').textContent = lugar + (k && ok(k.dm) ? ' · DM ' + pct(k.dm) + ' vs meta ' + pct0(M.dm) : '');
+  $('pie').textContent = 'Fuente: SIG Advanced (Registro de Eventos y horómetros mensuales)' + (k ? ' · datos al ' + flong(k.corte) : '') +
+    ' · generado el ' + D.generado + ' · solo OT padre: las OT hijas cuentan con las horas de su padre.';
+  $('estado').hidden = !!k;
+  if (!k) { $('estado').textContent = 'Sin datos de ' + tflota(S.flota).toLowerCase() + ' en ' + titulo(S.obra) + ' en ' + periodoLargo() + '.'; showTab(S.tab); return; }
+  const dmBad = k.dm < M.dm, confBad = k.conf < M.conf;
+  $('t-dm').textContent = pct(k.dm); $('t-conf').textContent = pct(k.conf);
+  $('k-dm').classList.toggle('flag', dmBad); $('k-conf').classList.toggle('flag', confBad);
+  $('k-mttr').classList.toggle('flag', k.mttr > M.mttr); $('k-mtbf').classList.toggle('flag', k.mtbf < M.mtbf);
+  for (const [id, v, m] of [['t-dm-d', k.dm - M.dm, M.dm], ['t-conf-d', k.conf - M.conf, M.conf]]) {
+    const e = $(id); e.classList.toggle('ok', v >= 0); e.classList.toggle('bad', v < 0);
+    e.textContent = (v >= 0 ? '▲ ' : '▼ ') + s1.format(v) + ' pp vs meta ' + pct0(m);
+  }
+  $('t-mtbf').textContent = hrs(k.mtbf); $('t-mttr').textContent = hrs(k.mttr); $('t-np').textContent = n0.format(k.np);
+  trend($('t-mtbf-d'), k.var_mtbf, true); trend($('t-mttr-d'), k.var_mttr, false); trend($('t-np-d'), k.var_np, false);
+  $('t-util').textContent = pct(k.util);
+  $('t-htrab').textContent = hk(k.htrab); $('t-hprog').textContent = 'de ' + hk(k.hprog) + ' programadas';
+  $('t-hpar').textContent = hk(k.hpar); $('t-hnp').textContent = hk(k.hnp) + ' no planificadas';
+  $('t-pnp').textContent = pct(k.pct_np);
+  $('t-bajo').textContent = n0.format(k.bajo_meta) + ' / ' + n0.format(k.equipos);
+  $('k-bajo').classList.toggle('flag', k.bajo_meta > 0);
+  $('t-bajo-de').textContent = k.bajo_meta ? pct0(100 * k.bajo_meta / k.equipos) + ' bajo la meta de DM o de confiabilidad' : 'todos cumplen las metas';
+
+  // Resumen del mes (medida "Comentario Resumen")
+  const res = $('resumen-txt'); res.replaceChildren();
+  const p1 = el('p');
+  const ua = ' respecto a' + (S.sem ? ' la semana anterior' : 'l mes anterior');
+  p1.append('Durante ' + periodoLargo() + ', la disponibilidad mecánica alcanzó ', el('b', '', pct(k.dm)),
+    dmBad ? ', ubicándose ' + n1.format(M.dm - k.dm) + ' pp por debajo de la meta de ' + pct0(M.dm) : ', superando la meta de ' + pct0(M.dm),
+    ', mientras que la confiabilidad fue de ', el('b', '', pct(k.conf)),
+    confBad ? ', encontrándose ' + n1.format(M.conf - k.conf) + ' pp por debajo de la meta de ' + pct0(M.conf) + '.' : ', cumpliendo la meta de ' + pct0(M.conf) + '.');
+  const p2 = el('p');
+  const varTxt = !(k.prev_np > 0) ? ' durante el periodo' : k.var_np > 0 ? ', un incremento de ' + n0.format(k.var_np) + ' %' + ua
+    : k.var_np < 0 ? ', una reducción de ' + n0.format(-k.var_np) + ' %' + ua : ', el mismo nivel de' + (S.sem ? ' la semana anterior' : 'l mes anterior');
+  p2.append('Se registraron ', el('b', '', n0.format(k.np)), ' paradas' + varTxt + ', con un MTBF de ', el('b', '', hrs(k.mtbf)), ' y un MTTR de ', el('b', '', hrs(k.mttr)), '.');
+  res.append(p1, p2);
+  if (k.sistemas) res.append(el('p', '', 'Los principales sistemas asociados a las fallas no planificadas fueron: ' + k.sistemas + '.'));
+
+  // Hallazgos clave (medida "Hallazgos Clave")
+  const top3 = k.sistemas ? k.sistemas.split(', ').slice(0, 3).join(', ') : '';
+  const H = [];
+  if (k.prev_np > 0 && k.var_np > 0) H.push(['', 'Aumento de paradas (+' + n0.format(k.var_np) + ' %)' + ua + '.']);
+  if (ok(k.var_mtbf) && k.var_mtbf < 0) H.push(['', 'Disminución del MTBF (' + n0.format(-k.var_mtbf) + ' %)' + ua + '.']);
+  if (ok(k.var_mttr) && k.var_mttr > 0) H.push(['', 'Incremento del MTTR (+' + n0.format(k.var_mttr) + ' %)' + ua + '.']);
+  if (dmBad) H.push(['', 'Disponibilidad mecánica por debajo de la meta (' + pct(k.dm) + ' vs. ' + pct0(M.dm) + ' objetivo).']);
+  if (confBad) H.push(['', 'Confiabilidad por debajo de la meta (' + pct(k.conf) + ' vs. ' + pct0(M.conf) + ' objetivo).']);
+  if (k.bajo_meta > 0) H.push(['warn', n0.format(k.bajo_meta) + ' de ' + n0.format(k.equipos) + ' equipos están bajo la meta de disponibilidad o de confiabilidad.']);
+  if (top3) H.push(['warn', 'Fallas recurrentes concentradas en: ' + top3 + '.']);
+  if (!H.length) H.push(['okd', 'No se identificaron desviaciones relevantes en los indicadores evaluados.']);
+  $('hall').replaceChildren(...H.map(([c, t]) => { const li = el('li'); li.append(el('span', 'dot ' + c), el('span', '', t)); return li; }));
+
+  // Acciones prioritarias (medida "Acciones Prioritarias Mantenimiento")
+  const A = [];
+  const act = (dot, titleTxt, lines) => { const d = el('div', 'act'); const h = el('h3'); h.append(el('span', 'dot ' + dot), titleTxt); const p = el('p'); lines.forEach((l, i) => { if (i) p.append(el('br')); p.append(...(Array.isArray(l) ? l : [l])); }); d.append(h, p); return d; };
+  if (dmBad) A.push(act('', 'DISPONIBILIDAD MECÁNICA', ['DM: ' + pct(k.dm) + ' | Meta: ' + pct0(M.dm), 'Impacto: ' + hrs(k.hnp) + ' de parada no planificada.',
+    ['Principal sistema: ', el('b', '', k.sistema || '—'), ' (' + hrs(k.sistema_h) + ').'],
+    ['→ ', el('b', '', 'Acción RCA:'), ' analizar la causa raíz de las fallas del sistema ' + (k.sistema || '—') + ' y establecer acciones para evitar recurrencia.']]));
+  if (confBad) A.push(act('', 'CONFIABILIDAD', ['Confiabilidad: ' + pct(k.conf) + ' | Meta: ' + pct0(M.conf),
+    ['Falla de mayor impacto: ', el('b', '', k.falla || '—'), ' (' + hrs(k.falla_h) + ').'], 'Participación: ' + pct(k.falla_pct) + ' de las horas no planificadas.',
+    ['→ ', el('b', '', 'Acción RCA:'), ' determinar mecanismo de falla, causa física, causa humana/organizacional y causa raíz.']]));
+  if (k.mttr > M.mttr) A.push(act('warn', 'MTTR ELEVADO', ['MTTR: ' + hrs(k.mttr) + ', sobre el límite de ' + n0.format(M.mttr) + ' h.',
+    ['→ ', el('b', '', 'Acción:'), ' separar diagnóstico, espera de repuestos, intervención, pruebas y puesta en servicio.']]));
+  if (k.mtbf < M.mtbf) A.push(act('warn', 'MTBF BAJO', ['MTBF: ' + hrs(k.mtbf) + ', bajo el límite de ' + n0.format(M.mtbf) + ' h.',
+    ['Principal falla: ', el('b', '', k.falla || '—'), '.'], ['→ ', el('b', '', 'Acción:'), ' analizar recurrencia e historial de fallas.']]));
+  if (!A.length) A.push(act('okd', 'CONTROL DE MANTENIMIENTO', ['Los indicadores evaluados se encuentran dentro de las metas establecidas.']));
+  $('acc').replaceChildren(...A);
+
+  // Principales paradas: hasta 8 equipos bajo meta (DM o confiabilidad) con más horas no planificadas y sus 2 fallas mayores
+  const FA = new Map(D.idx.fallas.filter((r) => r.mes === per()).map((r) => [r.equipo, r]));
+  const P = pick('equipos').filter((r) => (r.dm < M.dm || r.conf < M.conf) && r.hnp > 0 && FA.has(r.equipo))
+    .sort((a, b) => b.hnp - a.hnp || a.equipo.localeCompare(b.equipo)).slice(0, 8)
+    .map((r) => ({...FA.get(r.equipo), equipo: r.equipo, familia: r.familia, hnp: r.hnp}));
+  $('p-vacio').hidden = P.length > 0;
+  $('plist').replaceChildren(...P.map((r) => {
+    const li = el('li', 'pitem'); const t = el('div', 'ptitle'); t.append(el('span', '', r.equipo), el('span', 'pill', n0.format(r.hnp) + ' h'));
+    const ul = el('ul');
+    [[r.falla1, r.h1], [r.falla2, r.h2]].filter(([f]) => f).forEach(([f, h]) => { const i = el('li'); i.append(el('span', '', f), el('span', '', n0.format(h) + ' h')); ul.append(i); });
+    li.append(t, el('div', 'pfam', r.familia), ul); return li;
+  }));
+
+  // Registros a corregir
+  const R = D.idx.revisar.filter((r) => r.mes === S.mes && (S.obra === 'TODAS' || r.obra === S.obra) && (S.flota === 'TODAS' || r.familia === S.flota));
+  $('revisar').hidden = !R.length;
+  $('trev').replaceChildren(...R.map((r) => { const tr = el('tr'); tr.append(el('td', 'l', r.ot), el('td', 'l', r.equipo), el('td', 'l', titulo(r.obra)), el('td', 'l', r.inicio), el('td', 'l bad', r.fin), el('td', '', n0.format(r.horas) + ' h'), el('td', 'l', r.descripcion)); return tr; }));
+
+  if (S.eq && !pick('equipos').some((r) => r.equipo === S.eq)) S.eq = null;
+  drawTable();
+  showTab(S.tab);
+  drawDetail();
+}
+
+/* ---------- Tabla por equipo ---------- */
+function drawTable() {
+  if (!D) return;
+  const all = pick('equipos');
+  const bajo = all.filter((r) => r.dm < M.dm || r.conf < M.conf).length;
+  const chip = (label, v) => { const c = el('span', 'chip'); c.append(label + ' ', el('b', '', v)); return c; };
+  $('chips').replaceChildren(chip('Equipos', n0.format(all.length)), chip('Bajo meta', n0.format(bajo)),
+    chip('DM promedio', pct(d3.mean(all, (r) => r.dm))), chip('Confiab. promedio', pct(d3.mean(all.filter((r) => ok(r.conf)), (r) => r.conf))), chip('Paradas', n0.format(d3.sum(all, (r) => r.np))));
+  const {k, dir} = S.sort;
+  const rs = all.filter((r) => !S.q || (r.equipo + ' ' + r.familia).toLowerCase().includes(S.q))
+    .sort((a, b) => { const x = a[k], y = b[k]; const c = typeof x === 'string' ? x.localeCompare(y) : (x ?? -1e9) - (y ?? -1e9); return c * dir || a.equipo.localeCompare(b.equipo); });
+  document.querySelectorAll('#tabla-eq th[data-k]').forEach((th) => { if (th.dataset.k === k) th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
+  $('teq').replaceChildren(...rs.map((r) => {
+    const tr = el('tr'); tr.dataset.eq = r.equipo; if (r.equipo === S.eq) tr.classList.add('sel');
+    tr.title = 'Ver Pareto y paradas de ' + r.equipo;
+    const dm = el('td'); const wrap = el('div', 'dmcell'); const bar = el('span', 'dmbar'); const fill = el('i', r.dm < M.dm ? 'badf' : '');
+    fill.style.width = Math.max(0, Math.min(100, r.dm ?? 0)) + '%'; bar.append(fill);
+    wrap.append(bar, el('span', 'sem' + (r.dm < M.dm ? ' no' : ''), pct(r.dm))); dm.append(wrap);
+    const cf = el('td'); cf.append(el('span', 'sem' + (!ok(r.conf) ? ' na' : r.conf < M.conf ? ' no' : ''), pct(r.conf)));
+    const eq = el('td', 'l eqc'); eq.append(el('b', '', r.equipo));
+    tr.append(eq, el('td', 'l', r.familia), dm, cf, el('td', '', hrs(r.mtbf)), el('td', '', hrs(r.mttr)), el('td', '', n0.format(r.np)), el('td', '', hrs(r.hnp)), el('td', '', hk(r.htrab)));
+    return tr;
+  }));
+}
+
+/* ---------- Pareto y top: obra, todas o el equipo elegido ---------- */
+function scopeEqs() {
+  if (S.eq) return new Set([S.eq]);
+  return new Set(pick('equipos').map((r) => r.equipo));
+}
+function drawDetail() {
+  if (!D) return;
+  $('selchip').hidden = !S.eq; $('selname').textContent = S.eq ? 'Equipo ' + S.eq : '';
+  $('pt-eq').textContent = S.eq ? '· ' + S.eq : '';
+  drawPareto(); drawTop();
+}
+function drawPareto() {
+  const box = $('pareto');
+  if (!D || $('equipos').hidden || !box.clientWidth) return;
+  const eqs = scopeEqs(), m0 = new Map();
+  for (const r of D.idx.pareto) {
+    if (r.mes !== per() || !eqs.has(r.equipo) || (S.modo === 'np' && r.plan !== 'N')) continue;
+    const a = m0.get(r.sistema) || {sistema: r.sistema, horas: 0, paradas: 0}; a.horas += r.horas; a.paradas += r.paradas; m0.set(r.sistema, a);
+  }
+  const rs = [...m0.values()].filter((r) => r.horas > 0).sort((a, b) => b.horas - a.horas || a.sistema.localeCompare(b.sistema));
+  const tot = d3.sum(rs, (r) => r.horas);
+  $('pareto-nota').replaceChildren(...(rs.length ? [el('b', '', hk(tot)), ' de parada con sistema registrado, en ', el('b', '', n0.format(d3.sum(rs, (r) => r.paradas))), ' eventos'] : []));
+  box.replaceChildren();
+  if (!rs.length) { box.append(el('p', 'empty', 'Sin paradas con sistema registrado en el periodo.')); return; }
+  let c = 0; rs.forEach((r) => { r.pct = 100 * r.horas / tot; r.antes = 100 * c / tot; c += r.horas; r.cum = 100 * c / tot; });
+  const W = Math.max(300, box.clientWidth - 24), H = 360;
+  const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+  const probe = svg.append('text').attr('class', 'ax');
+  const maxL = d3.max(rs, (r) => { probe.text(r.sistema); return probe.node().getComputedTextLength(); }); probe.remove();
+  const m = {l: 48, r: 40, t: 16, b: Math.min(130, maxL * 0.72 + 16)};
+  const x = d3.scaleBand(rs.map((r) => r.sistema), [m.l, W - m.r]).padding(0.25);
+  const y = d3.scaleLinear([0, d3.max(rs, (r) => r.horas)], [H - m.b, m.t]).nice();
+  const yc = d3.scaleLinear([0, 100], [H - m.b, m.t]);
+  const cx = (r) => x(r.sistema) + x.bandwidth() / 2;
+  const g = svg.append('g');
+  y.ticks(5).forEach((t) => {
+    g.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--line)');
+    g.append('text').attr('class', 'ax').attr('x', m.l - 6).attr('y', y(t) + 3).attr('text-anchor', 'end').text(n0.format(t) + ' h');
+  });
+  [0, 20, 40, 60, 80, 100].forEach((t) => g.append('text').attr('class', 'ax').attr('x', W - m.r + 6).attr('y', yc(t) + 3).text(t + ' %'));
+  g.selectAll('rect.b').data(rs).join('rect').attr('x', (r) => x(r.sistema)).attr('width', x.bandwidth()).attr('rx', 3)
+    .attr('y', (r) => y(r.horas)).attr('height', (r) => y(0) - y(r.horas)).style('fill', (r) => r.antes < 80 ? 'var(--accent)' : 'var(--s-mttr)');
+  if (x.bandwidth() >= 22) g.selectAll('text.v').data(rs).join('text').attr('class', 'lab').attr('x', cx).attr('y', (r) => y(r.horas) - 4).attr('text-anchor', 'middle').text((r) => n0.format(r.horas));
+  g.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yc(80)).attr('y2', yc(80)).style('stroke', 'var(--bad)').attr('stroke-width', 1.2).attr('stroke-dasharray', '4 3');
+  g.append('path').datum(rs).attr('fill', 'none').style('stroke', 'var(--s2)').attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round').attr('d', d3.line().x(cx).y((r) => yc(r.cum)));
+  g.selectAll('circle').data(rs).join('circle').attr('cx', cx).attr('cy', (r) => yc(r.cum)).attr('r', 3).style('fill', 'var(--s2)');
+  g.selectAll('text.x').data(rs).join('text').attr('class', 'ax').attr('text-anchor', 'end')
+    .attr('transform', (r) => `translate(${cx(r) + 3},${H - m.b + 10}) rotate(-45)`).text((r) => r.sistema);
+  const tt = el('div', 'tt'); box.append(tt);
+  g.selectAll('rect.hit').data(rs).join('rect').attr('x', (r) => x(r.sistema) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent')
+    .on('pointermove', (ev, r) => {
+      tt.replaceChildren(el('div', 'h', r.sistema), el('div', '', 'Horas de parada: ' + hrs(r.horas)), el('div', '', 'Eventos: ' + n0.format(r.paradas)),
+        el('div', '', 'Participación: ' + pct(r.pct)), el('div', '', 'Acumulado: ' + pct(r.cum)));
+      tt.style.opacity = 1;
+      const k = box.clientWidth / W, x0 = cx(r) * k, w = tt.offsetWidth;
+      let left = x0 + 12; if (left + w > box.clientWidth) left = x0 - 12 - w;
+      tt.style.left = Math.max(0, left) + 'px'; tt.style.top = '10px';
+    }).on('pointerleave', () => { tt.style.opacity = 0; });
+}
+// Paradas más largas: no planificadas arriba (con las horas totales de parada) y planificadas debajo
+function drawTop() {
+  if (!D) return;
+  const eqs = scopeEqs();
+  const E = pick('equipos').filter((r) => eqs.has(r.equipo));
+  const fam = new Map(E.map((r) => [r.equipo, r.familia]));
+  const si = semInfo();
+  // Sin equipo elegido se usan los totales del periodo (los mismos de la pestaña Resumen); con equipo, los de su fila
+  const K = S.eq ? null : pick('kpis')[0];
+  const hpar = K ? K.hpar : d3.sum(E, (r) => r.hpar), hnp = K ? K.hnp : d3.sum(E, (r) => r.hnp);
+  const stat = (cls, label, v) => { const d = el('div', cls); d.append(label, el('b', '', hk(v))); return d; };
+  $('htot').replaceChildren(stat('', 'Horas totales de parada', hpar), stat('np', 'No planificadas', hnp), stat('pl', 'Planificadas', Math.max(0, hpar - hnp)));
+  const quien = S.eq ? ' de ' + S.eq : '';
+  $('top-tit').textContent = (S.eq ? 'Paradas no planificadas más largas' : 'Top 10 paradas no planificadas') + quien;
+  $('topp-tit').textContent = (S.eq ? 'Paradas planificadas más largas' : 'Top 10 paradas planificadas') + quien;
+  $('top-hint').textContent = $('topp-hint').textContent = S.eq ? 'hasta 5, de 1 h o más' : '';
+  for (const [tb, plan] of [['ttop', 'N'], ['ttopp', 'S']]) {
+    const rs = D.idx.top.filter((r) => r.mes === S.mes && (!si || r.semana === si[1]) && eqs.has(r.equipo) && r.plan === plan)
+      .sort((a, b) => b.horas - a.horas || a.ot.localeCompare(b.ot)).slice(0, 10);
+    if (!rs.length) { const tr = el('tr'); const td = el('td', 'l', 'Sin paradas ' + (plan === 'N' ? 'no planificadas' : 'planificadas') + ' en el periodo.'); td.colSpan = 6; tr.append(td); $(tb).replaceChildren(tr); continue; }
+    $(tb).replaceChildren(...rs.map((r, i) => {
+      const tr = el('tr');
+      const eq = el('td', 'l'); eq.append(el('b', '', r.equipo), el('small', '', r.ot), el('small', '', fam.get(r.equipo) || ''));
+      const ds = el('td', 'l desc'); ds.append(el('b', '', r.sistema), el('small', '', r.descripcion));
+      const fin = el('td', 'l', fh(r.fin) || '—');
+      if (r.estado) fin.append(el('br'), el('span', 'tag', r.estado));
+      tr.append(el('td', 'l rk', String(i + 1)), eq, ds, el('td', 'l', fh(r.inicio)), fin, el('td', 'hh' + (plan === 'S' ? ' pl' : ''), hrs(r.horas)));
+      return tr;
+    }));
+  }
+}
+
+/* ---------- Gráficos por flota ---------- */
+const ORDEN = ['Scooptram', 'Jumbo frontonero', 'Jumbo empernador', 'Telehandler', 'Desatador de rocas'];
+function drawFleet() {
+  const box = $('frows');
+  if (!D || $('resumen').hidden || !box.clientWidth) return;
+  const all = pick('semanal');
+  const pos = (f) => { const i = ORDEN.indexOf(f); return i < 0 ? ORDEN.length : i; };
+  const fams = [...new Set(all.map((d) => d.familia))].sort((a, b) => pos(a) - pos(b) || a.localeCompare(b));
+  box.replaceChildren();
+  fams.forEach((f) => {
+    const rs = all.filter((d) => d.familia === f).sort((a, b) => a.semana - b.semana);
+    const row = el('div', 'frow'); const name = el('div', 'fname', f); name.append(el('small', '', n0.format(d3.max(rs, (d) => d.equipos)) + ' equipos'));
+    const c1 = el('div', 'fchart'), c2 = el('div', 'fchart'); row.append(name, c1, c2); box.append(row);
+    drawDisp(c1, rs); drawConf(c2, rs);
+  });
+}
+function frame(box, rs) {
+  const W = Math.max(160, box.clientWidth - 8), H = 150;
+  const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+  const l = 16, r = 16, base = H - 18;
+  const x = d3.scaleBand(rs.map((d) => d.semana), [l, W - r]).padding(0.3);
+  const cx = (d) => x(d.semana) + x.bandwidth() / 2;
+  const si = semInfo();   // semana elegida: franja de fondo
+  if (si && x(si[1]) != null) svg.append('rect').attr('x', x(si[1]) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', 0).attr('height', H).attr('rx', 4).style('fill', 'var(--accent-soft)');
+  svg.append('g').selectAll('text').data(rs).join('text').attr('class', 'ax').attr('x', cx).attr('y', H - 3).attr('text-anchor', 'middle').text((d) => 'S' + d.semana);
+  return {svg, x, cx, W, H, l, r, base};
+}
+function labels(f, rs, xf, yf, txt, bad) {
+  f.svg.append('g').selectAll('text').data(rs).join('text').attr('class', (d) => 'lab' + (bad && bad(d) ? ' badl' : '')).attr('x', xf).attr('y', yf).attr('text-anchor', 'middle').text(txt);
+}
+function tip(box, f, rs, lines) {
+  const tt = el('div', 'tt'); box.append(tt);
+  const hl = f.svg.append('line').attr('y1', 6).attr('y2', f.base).style('stroke', 'var(--muted)').attr('stroke-width', 1).style('opacity', 0);
+  f.svg.append('rect').attr('x', f.l).attr('y', 0).attr('width', f.W - f.l - f.r).attr('height', f.H).attr('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const [px] = d3.pointer(ev); const d = rs[d3.minIndex(rs, (r) => Math.abs(f.cx(r) - px))];
+      hl.attr('x1', f.cx(d)).attr('x2', f.cx(d)).style('opacity', 1);
+      tt.replaceChildren(el('div', 'h', d.familia + ' · semana ' + d.semana), ...lines(d).map(([n, v]) => el('div', '', n + ': ' + v)));
+      tt.style.opacity = 1;
+      const k = box.clientWidth / f.W, x0 = f.cx(d) * k, w = tt.offsetWidth;
+      let left = x0 + 10; if (left + w > box.clientWidth) left = x0 - 10 - w;
+      tt.style.left = Math.max(0, left) + 'px'; tt.style.top = '4px';
+    }).on('pointerleave', () => { tt.style.opacity = 0; hl.style('opacity', 0); });
+}
+function drawDisp(box, rs) {
+  const f = frame(box, rs);
+  const lo = Math.min(0, d3.min(rs, (d) => Math.min(d.dm ?? 0, d.util ?? 0))), hi = Math.max(100, d3.max(rs, (d) => Math.max(d.dm ?? 0, d.util ?? 0)));
+  const y = d3.scaleLinear([lo, hi], [f.base, 16]);
+  const gid = 'g' + Math.random().toString(36).slice(2, 8);
+  const g = f.svg.append('defs').append('linearGradient').attr('id', gid).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
+  [[0, .32], [.5, .12], [1, 0]].forEach(([o, a]) => g.append('stop').attr('offset', o).attr('stop-opacity', a).style('stop-color', 'var(--accent)'));
+  f.svg.append('path').datum(rs).attr('fill', `url(#${gid})`).attr('d', d3.area().x(f.cx).y0(f.base).y1((d) => y(d.dm)));
+  f.svg.append('path').datum(rs).style('fill', 'var(--s-mttr)').attr('opacity', .45).attr('d', d3.area().x(f.cx).y0(f.base).y1((d) => y(d.util)));
+  f.svg.append('line').attr('x1', f.l).attr('x2', f.W - f.r).attr('y1', y(M.dm)).attr('y2', y(M.dm)).style('stroke', 'var(--bad)').attr('stroke-width', 1.2).attr('stroke-dasharray', '4 3');
+  for (const [key, color] of [['dm', 'var(--accent)'], ['util', 'var(--s2)']]) {
+    f.svg.append('path').datum(rs).attr('fill', 'none').style('stroke', color).attr('stroke-width', 2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round').attr('d', d3.line().x(f.cx).y((d) => y(d[key])));
+    f.svg.append('g').selectAll('circle').data(rs).join('circle').attr('cx', f.cx).attr('cy', (d) => y(d[key])).attr('r', 2.5).style('fill', color);
+  }
+  labels(f, rs, f.cx, (d) => y(d.dm) - 6, (d) => pct0(d.dm), (d) => d.dm < M.dm);
+  labels(f, rs, f.cx, (d) => Math.min(y(d.util) + 13, f.base - 3), (d) => pct0(d.util));
+  tip(box, f, rs, (d) => [['Disponibilidad', pct(d.dm)], ['Utilización', pct(d.util)], ['Horas trabajadas', hk(d.htrab)], ['Horas de parada', hk(d.hpar)]]);
+}
+function drawConf(box, rs) {
+  const f = frame(box, rs);
+  const yc = d3.scaleLinear([0, 100], [62, 14]);
+  const yb = d3.scaleLinear([0, d3.max(rs, (d) => Math.max(d.mtbf, d.mttr)) || 1], [f.base, 84]);
+  const bw = Math.max(4, Math.min(14, f.x.bandwidth() / 2 - 2));
+  f.svg.append('g').selectAll('rect').data(rs).join('rect').attr('x', (d) => f.cx(d) - bw - 1).attr('width', bw).attr('rx', 2).attr('y', (d) => yb(d.mtbf)).attr('height', (d) => f.base - yb(d.mtbf)).style('fill', 'var(--accent)');
+  f.svg.append('g').selectAll('rect').data(rs).join('rect').attr('x', (d) => f.cx(d) + 1).attr('width', bw).attr('rx', 2).attr('y', (d) => yb(d.mttr)).attr('height', (d) => f.base - yb(d.mttr)).style('fill', 'var(--s-mttr)');
+  labels(f, rs, (d) => f.cx(d) - bw / 2 - 1, (d) => yb(d.mtbf) - 4, (d) => n0.format(d.mtbf));
+  labels(f, rs, (d) => f.cx(d) + bw / 2 + 1, (d) => yb(d.mttr) - 4, (d) => n0.format(d.mttr));
+  f.svg.append('path').datum(rs).attr('fill', 'none').style('stroke', 'var(--s2)').attr('stroke-width', 2).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round').attr('d', d3.line().x(f.cx).y((d) => yc(d.conf)));
+  f.svg.append('g').selectAll('circle').data(rs).join('circle').attr('cx', f.cx).attr('cy', (d) => yc(d.conf)).attr('r', 2.5).style('fill', 'var(--s2)');
+  labels(f, rs, f.cx, (d) => yc(d.conf) - 6, (d) => pct0(d.conf), (d) => d.conf < M.conf);
+  tip(box, f, rs, (d) => [['Confiabilidad', pct(d.conf)], ['MTBF', hrs(d.mtbf)], ['MTTR', hrs(d.mttr)], ['Paradas', n0.format(d.np)]]);
+}
+
+/* ---------- Exportar PDF (pestaña visible, con filtros) ----------
+   html2canvas + jsPDF se cargan solo al pulsar. En claude.ai el archivo se entrega con la capacidad "downloads". */
+function cargarScript(src) {
+  return new Promise((res, rej) => {
+    if (document.querySelector(`script[src="${src}"]`)) return res();
+    const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('No se pudo cargar ' + src));
+    document.head.appendChild(s);
+  });
+}
+const pdfBtn = $('btn-pdf'), pdfTxt = $('btn-pdf-txt');
+const pdfEstado = (t, busy) => { pdfTxt.textContent = t; pdfBtn.disabled = !!busy; };
+let descargas;   // undefined: sin consultar · null: no disponible
+async function guardarArchivo(nombre, blob) {
+  if (descargas === undefined) descargas = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+  if (descargas) return descargas.save({filename: nombre, data: blob});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+pdfBtn.addEventListener('click', async () => {
+  if (!D) return;
+  pdfEstado('Generando PDF…', true);
+  try {
+    await cargarScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    await cargarScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    const ANCHO = 1280;
+    const canvas = await html2canvas(document.body, {
+      scale: 2.5, backgroundColor: null, windowWidth: ANCHO, width: ANCHO, logging: false, useCORS: true,
+      onclone: (doc) => {
+        doc.documentElement.setAttribute('data-theme', 'light');   // el PDF siempre en tema claro
+        const css = doc.createElement('style');
+        css.textContent = `body{width:${ANCHO}px;margin:0} .pdf-btn,.tt{display:none!important}
+          .tbox{max-height:none!important;overflow:visible!important} th{position:static!important}
+          .paradas .pbody{position:static!important} .paradas .pwrap{min-height:0!important}`;
+        doc.head.appendChild(css);
+        const win = doc.defaultView;
+        // Los SVG usan var(--…): se fijan los colores calculados para que html2canvas los dibuje
+        doc.querySelectorAll('svg *').forEach((e) => {
+          const cs = win.getComputedStyle(e);
+          for (const p of ['fill', 'stroke', 'stop-color']) { const v = cs.getPropertyValue(p); if (v && v !== 'none') { e.setAttribute(p, v); e.style.setProperty(p, v); } }
+          if (e.tagName === 'text') { e.setAttribute('font-family', cs.fontFamily); e.setAttribute('font-size', cs.fontSize); }
+        });
+      },
+    });
+    // Una sola hoja: ancho A4 (297 mm) y alto ajustado al contenido, sin cortes
+    const {jsPDF} = window.jspdf;
+    const Mg = 6, PW = 297 - 2 * Mg, alto = canvas.height / canvas.width * PW;
+    const pdf = new jsPDF({orientation: alto + 2 * Mg > 297 ? 'portrait' : 'landscape', unit: 'mm', format: [297, alto + 2 * Mg], compress: true});
+    const fondo = document.createElement('canvas'); fondo.width = canvas.width; fondo.height = canvas.height;
+    const ctx = fondo.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, fondo.width, fondo.height); ctx.drawImage(canvas, 0, 0);
+    pdf.addImage(fondo.toDataURL('image/jpeg', 0.95), 'JPEG', Mg, Mg, PW, alto, undefined, 'NONE');
+    const partes = [{resumen: 'Resumen', equipos: 'Por_equipo', metodo: 'Metodo'}[S.tab], per()];
+    if (S.obra !== 'TODAS') partes.push(titulo(S.obra));
+    if (S.flota !== 'TODAS') partes.push(S.flota);
+    if (S.tab === 'equipos' && S.eq) partes.push(S.eq);
+    await guardarArchivo('KPIs_Mantenimiento_' + partes.join('_').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w.-]+/g, '-') + '.pdf', pdf.output('blob'));
+    pdfEstado('Exportar PDF');
+  } catch (e) {
+    const c = e && e.code;
+    if (c === 'declined') pdfEstado('Exportar PDF');
+    else if (c === 'rate_limited') pdfEstado('Espera un momento e intenta de nuevo');
+    else { console.error(e); pdfEstado(c ? 'No disponible en esta vista' : 'No se pudo generar el PDF'); }
+    setTimeout(() => pdfEstado('Exportar PDF'), 4000);
+  }
+});
+})();
+</script>

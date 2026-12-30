@@ -1,0 +1,6 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2020-01-17", "0020003327", "EQM0004044", "KIT DE SELLOS HD", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 609.85, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "REF ING 0020001151", "bvargas"],
+["2020-01-04", "0020003020", "EQM0004042", "GUIA", "3115 5045 01", "REPUESTOS", "", 1.0, "UNI", 810.0, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"],
+["2020-01-04", "0020003020", "EQM0001190", "BUSHING", "3115 1881 00", "REPUESTOS", "", 1.0, "UNI", 300.0, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"],
+["2020-01-04", "0020003020", "EQM0001171", "DIAFHARGM (DIAFRAGMA RETORNO)", "3115 1926 02", "REPUESTOS", "", 2.0, "UNI", 180.0, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"]
+]}

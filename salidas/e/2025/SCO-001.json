@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2025-01-01", "0070012129", "EQM0000764", "FILTRO SEPARADOR DE AGUA | FS19730", "P550460", "FILTROS", "EQM - FILTROS COMBUSTIBLE, AIRE, ACEITE", 4.0, "UNI", 63.2, "SALIDA POR CONSUMO", "", "CMH - VER - CD OPER", "HORIZONTE", "PORRAS QUISPE WILMER", "", "", "", "logihori"],
+["2025-01-01", "0070012129", "EQM0000763", "FILTRO PRIMARIO DE AIRE | AF421M | P182041", "P181041", "FILTROS", "EQM - FILTROS COMBUSTIBLE, AIRE, ACEITE", 4.0, "UNI", 267.6, "SALIDA POR CONSUMO", "", "CMH - VER - CD OPER", "HORIZONTE", "PORRAS QUISPE WILMER", "", "", "", "logihori"]
+]}

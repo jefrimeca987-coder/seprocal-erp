@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2019-04-05", "0020000616", "EQM0005302", "FLUSHING HEAD", "3115 5044 05", "REPUESTOS", "", 1.0, "UNI", 1400.0, "SALIDA CONSUMO TALLER", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"],
+["2019-04-05", "0020000616", "EQM0004145", "STOP RING", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 759.99, "SALIDA CONSUMO TALLER", "", "LIM - TALLER COSTO", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"]
+]}

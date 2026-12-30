@@ -1,0 +1,5 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2020-07-23", "0020004360", "EQM0004058", "KIT DE SELLOS", "3115 3473 90", "CONSUMIBLES Y MATERIALES", "", 1.0, "UNI", 180.0, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"],
+["2020-07-01", "0020004427", "EQM0004046", "RODAMIENTO DE RODILLO", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 40.0, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"],
+["2020-07-01", "0020004427", "EQM0004045", "RODAMIENTO DE RODILLO", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 40.0, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "bvargas"]
+]}

@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2023-03-18", "0020016396", "MAT0000069", "LIMPIA CONTACTO ELECTRICO EN SPRAY", "", "CONSUMIBLES Y MATERIALES", "MAT - OTROS MATERIALES", 2.0, "UNI", 7.09, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "VILLANUEVA VALLE ELVIS", "", "", "", "JZARABIA"],
+["2023-03-18", "0020016396", "EQM0017349", "FUSIBLE 10 AMP RESETIABLE", "", "REPUESTOS", "NO DEFINIDO", 10.0, "UNI", 145.4, "SALIDA CONSUMO LIMA", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "VILLANUEVA VALLE ELVIS", "", "", "", "JZARABIA"]
+]}

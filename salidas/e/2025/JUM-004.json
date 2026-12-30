@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2025-05-12", "0100104434", "EQM0002495", "MALLA P/CABLE 3X2/0AWG / 3X4/0AWG Ø (4.44-5.05 CM)", "0704 36161", "REPUESTOS", "", 1.0, "UNI", 371.17, "SALIDA POR CONSUMO", "", "PORV - D.E. - MANTTO REPUESTOS TRACK", "PORVENIR", "COLQUI BUENALAYA FREDY JONNATTAN", "", "006-07557", "CAMBIO POR DESGASTE", "rgonzales"]
+]}

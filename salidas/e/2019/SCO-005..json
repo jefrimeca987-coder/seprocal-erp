@@ -1,0 +1,4 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2019-12-10", "0020002162", "EQM0009049", "RETEN NATIONAL 415449R USA", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 20.0, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "FLORES YUFRA, RUBEN ALFREDO", "", "", "", "ALMLIMA"],
+["2019-12-02", "0020002066", "EQM0008862", "CARDAN SHAFT", "", "REPUESTOS", "NO DEFINIDO", 1.0, "UNI", 1968.82, "SALIDA CONSUMO TALLER", "", "LIM - MANTTO TRACK", "ALMACEN LIMA", "HUAIRA REYNA JUAN CARLOS", "", "", "", "bvargas"]
+]}

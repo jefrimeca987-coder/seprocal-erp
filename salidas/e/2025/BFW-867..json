@@ -1,0 +1,3 @@
+{"campos":["fecha", "salida", "codigo", "producto", "parte", "categoria", "familia", "cant", "unidad", "usd", "movimiento", "labor", "ccosto", "almacen", "trabajador", "pedido", "consumo", "obs", "usuario"],"filas":[
+["2025-12-18", "0020022148", "VER0001370", "LLANTA RADIAL WRANGLER WORKHORSE GOODYEAR 265/70R17", "", "LLANTAS", "VER - CAMIONETAS", 4.0, "UNI", 614.56, "SALIDA POR CONSUMO", "", "LIMA - COSTOS LIGEROS", "ALMACEN LIMA", "CALDERON CHUMBILE EUTEMIO", "", "", "SALIDA PARA CAMIONETA DEL ING EC.", "JBUSTAMANT"]
+]}
